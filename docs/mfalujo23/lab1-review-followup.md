@@ -33,9 +33,15 @@ A fresh isolated copy of all 122 tracked files at PR head `d6cb963` passed the f
 | `npm test` | Exit 0: 33 Vitest tests and 5 webhook tests |
 | `npm run build` | Exit 0; homepage and eight API routes built without external credentials |
 
-The follow-up changes source line endings and documentation, without changing application behavior. The final revision is also subject to the strict GitHub checks before merge. Existing missing-Upstash warnings concern the unconfigured later telephony integration; those services are not certified by these checks.
+The final normalized overlay also passed all four local commands. Each of the ten existing source files was verified byte-for-byte equal to the earlier source after CRLF-to-LF conversion. Existing missing-Upstash warnings concern the unconfigured later telephony integration; those services are not certified by these checks.
 
-Anonymous HTTPS probes through Codex returned 200 for the production alias. Its current headings were BarrioList, Explore your neighborhood, Listings, Neighborhood sponsors, and Text assistance. That observation does not establish the required Voice help card. The historical immutable deployment redirected to Vercel sign-in, so its HTTP 200 was a login page and is not public app evidence. The updated app deployment must be checked separately.
+A host-local production server at `http://127.0.0.1:3018/` returned HTTP 200 without cookies. It rendered the BarrioList purpose, one project h1, the feature-section h2, and exactly three article cards with h3 headings Listings, Neighborhood sponsors, and Voice help. All six referenced CSS/JavaScript assets returned 200. An unauthenticated `/api/admin/bookings` request returned 401. This is terminal-driven HTTP/HTML verification, not a browser-console or student private-window check.
+
+The [GitHub run for cleanup commit 66515f1](https://github.com/mfalujo23/neighborhood-listing-platform/actions/runs/46506365206) passed its fresh locked install, strict lint, TypeScript, tests, and production build. Vercel reported the corresponding preview Ready, but an anonymous request redirected to Vercel login. The final documentation revision must also pass checks before merge; publication and final public-URL checks are recorded in [PR 4](https://github.com/mfalujo23/neighborhood-listing-platform/pull/4).
+
+The required branch `setup/app-shell` was created from the reviewed Lab 1 revision. PR 4 retains its original `setup/mfalujo23-lab1-remediation` head to preserve its commits and partner discussion. This records the present branch setup without claiming the original workflow used a different historical name.
+
+Anonymous HTTPS probes through Codex returned 200 for the production alias. Its current headings were BarrioList, Explore your neighborhood, Listings, Neighborhood sponsors, and Text assistance. That observation does not establish the required Voice help card. The historical immutable deployment redirected to Vercel sign-in, so its HTTP 200 was a login page and is not public app evidence. This initial observation is retained to explain the URL correction; final production checks are recorded in PR 4.
 
 ## Remaining student actions
 
