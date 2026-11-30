@@ -150,12 +150,14 @@ output, verification, and implementation commit links. The
 | Tool | Prompt | Output used | Output rejected or qualified | Verification | Commit |
 | --- | --- | --- | --- | --- | --- |
 | Codex | Repair the inherited shell, setup, authorization initialization, and checks. | Purpose, three accessible cards, pinned tooling, lazy privileged client, strict CI. | Earlier team evidence was not credited to this account; fake credentials and tolerated failures were rejected. | Actual local responsive/Fast Refresh checks and successful hosted lint/types/33 Vitest + 5 webhook tests/build. | `fae1a1e`, `0790888`, `4fd8974`, `716883f`; full links in the personal journal. |
-| ChatGPT website, Instant; exact version not exposed | App Shell Architect; same complete prompt as Gemini. | Plain-language stack explanation, src layout, inherited-history safety, and planned-voice honesty used to critique existing work. | Tablet-three-column example; no command-result or student-check claims accepted. | Captured completed rendered response compared with source/course requirements and actual 375/768/1280 evidence. | Critique of source `fae1a1e`; new docs tracked in PR 4, exact new SHA pending publication. |
-| Gemini 4 Hydrogen, AI Studio, High thinking | Same App Shell Architect prompt; temporary chat. | Fresh/inherited workflow distinction, tool explanations, and proposed 1/2/3-column verification. | No-src-dir flag conflicts with the course; nested section/card headings require h3 cards; sample missing routes were not copied. | Actual Markdown capture compared with source/specification; no suggested generator commands executed. | Critique of source `fae1a1e`; new docs tracked in PR 4, exact new SHA pending publication. |
+| ChatGPT website, Instant; exact version not exposed | App Shell Architect; same complete prompt as Gemini. | Plain-language stack explanation, src layout, inherited-history safety, and planned-voice honesty used to critique existing work. | Tablet-three-column example; no command-result or student-check claims accepted. | Captured completed rendered response compared with source/course requirements and actual 375/768/1280 evidence. | Critique of source `fae1a1e`; prompt, captures, and comparison published in [d6cb963](https://github.com/mfalujo23/neighborhood-listing-platform/commit/d6cb963558c375d66b3eac218d4f76ea812c40a0). |
+| Gemini 4 Hydrogen, AI Studio, High thinking | Same App Shell Architect prompt; temporary chat. | Fresh/inherited workflow distinction, tool explanations, and proposed 1/2/3-column verification. | No-src-dir flag conflicts with the course; nested section/card headings require h3 cards; sample missing routes were not copied. | Actual Markdown capture compared with source/specification; no suggested generator commands executed. | Critique of source `fae1a1e`; prompt, captures, and comparison published in [d6cb963](https://github.com/mfalujo23/neighborhood-listing-platform/commit/d6cb963558c375d66b3eac218d4f76ea812c40a0). |
 
-The model experiments followed the implementation and are documented as critique,
-not retroactive generation history. AI Studio Drive access was not granted;
-no persisted saved prompt title is claimed. Student understanding, personal
-checks, required review or a documented instructor-approved solo alternative,
-and any required AI Studio prompt persistence remain pending. No merge,
-Canvas submission, or instructor credit is asserted by this record.
+The model experiments followed implementation and are documented as critique.
+The prompt and captures were published in commit `d6cb963`. AI Studio used a
+temporary chat; a saved reusable AI Studio prompt is not claimed. [Gabriela's November 26 review feedback](https://github.com/mfalujo23/neighborhood-listing-platform/pull/4#issuecomment-7186245283)
+is recorded in PR 4 and is an attributable discussion contribution, rather than
+a formal approval. The [November 30 follow-up](mfalujo23/lab1-review-followup.md)
+records the responses to that feedback and current verification. Student
+explanation and personal checks, and saving the titled prompt in AI Studio,
+remain outstanding.

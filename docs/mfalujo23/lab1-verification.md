@@ -136,13 +136,11 @@ output. No command output or deployment result was fabricated.
   The actual matching ChatGPT/Gemini comparison and temporary AI Studio run are
   now documented in [the personal AI log](lab1-ai-log.md); Drive access was not
   granted and no saved prompt title is claimed.
-- Required review or documented instructor-approved solo alternative. Issue #1,
-  PR #4, four attributable implementation commits, hosted test success, and the
-  actual source deployment are recorded in the linked verification documents.
+- [Gabriela's November 26 review feedback](https://github.com/mfalujo23/neighborhood-listing-platform/pull/4#issuecomment-7186245283) is recorded. The [November 30 follow-up](lab1-review-followup.md) documents the scope, evidence, and required-check responses. That discussion contribution is not a formal approval.
 - Instructor repository access, if not already granted, and the user's reported
   solo-work exception applied to the remaining collaboration requirements.
 
-This follow-up changes documentation only. Its link/content checks do not
+The November 18 documentation follow-up changed documentation only. Its link/content checks do not
 represent a new code build, a new deployment, student manual testing, PR review,
 merge, Canvas submission, or instructor credit.
 The [documentation check record](lab1-evidence/documentation-followup-checks.json)

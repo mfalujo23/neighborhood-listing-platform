@@ -13,7 +13,7 @@ Use Node.js 24 and npm 11.21.3. Direct dependencies are pinned in `package.json`
 `package-lock.json` records the complete resolved dependency tree.
 
 ```sh
-git clone --branch setup/mfalujo23-lab1-remediation https://github.com/mfalujo23/neighborhood-listing-platform.git
+git clone https://github.com/mfalujo23/neighborhood-listing-platform.git
 cd neighborhood-listing-platform
 node --version
 npm --version
@@ -79,13 +79,15 @@ implementation, tests, or reviews to this account.
 - [Matching ChatGPT/Gemini experiment captures](docs/mfalujo23/ai-experiments/README.md)
 - [Issue 1](https://github.com/mfalujo23/neighborhood-listing-platform/issues/1)
 - [Lab 1 PR 4](https://github.com/mfalujo23/neighborhood-listing-platform/pull/4)
-- [Successful GitHub Actions run](https://github.com/mfalujo23/neighborhood-listing-platform/actions/runs/44420717814)
+- [Project checks](https://github.com/mfalujo23/neighborhood-listing-platform/actions/workflows/deploy.yml)
+- [November 30 review follow-up and evidence index](docs/mfalujo23/lab1-review-followup.md)
 
-Four new attributable implementation commits are recorded in the personal log:
-app shell, reproducible tooling/hygiene, deferred privileged clients, and strict
-CI. PR 4 remains open; student understanding and the required review or
-instructor-approved solo alternative still need evidence. The instructor
-`pdt605` invitation is pending acceptance.
+Four attributable implementation commits cover the app shell, reproducible
+tooling and hygiene, deferred privileged clients, and strict CI. Commit
+`d6cb963` adds the matching ChatGPT/Gemini experiment records. [Gabriela's November 26 review feedback](https://github.com/mfalujo23/neighborhood-listing-platform/pull/4#issuecomment-7186245283)
+is recorded in PR 4. The follow-up documents the scope, evidence, and required
+check responses. Student understanding and personal verification remain to be
+recorded. The public repository is readable without an instructor invitation.
 
 The successful hosted workflow checked the PR merge ref for head `d0db83a`
 against base `c36ccf8`: strict lint, TypeScript, 33 Vitest tests, 5 webhook tests,
@@ -99,17 +101,18 @@ Those links are historical evidence, not a new review of this remediation.
 
 ## Hosting
 
-- [Immutable verified Lab 1 deployment](https://neighborhood-listing-platform-3deuqbofy-mfalujo23.vercel.app/)
-- [Production alias at observation](https://neighborhood-listing-platform-sable.vercel.app/)
+- [Public deployment](https://neighborhood-listing-platform-sable.vercel.app/)
+- [Historical November 18 deployment](https://neighborhood-listing-platform-3deuqbofy-mfalujo23.vercel.app/) (now redirects anonymous requests to Vercel sign-in)
 - [Deployment source commit 716883f](https://github.com/mfalujo23/neighborhood-listing-platform/commit/716883ff822152390d0329d5e5602290d3688e5e)
 - [Hosting verification and raw evidence](docs/mfalujo23/lab1-deployment-verification.md)
 
 On 2026-11-18, Codex verified the deployed source in Vercel and the rendered
 public page. Actual HTTPS checks returned 200 for the homepage and 401 for an
 unauthenticated administrator-bookings request. The immutable URL identifies
-the verified source deployment; the production alias can change. Documentation
-follow-ups are separate commits and are not described as newly deployed without
-checking their hosting record.
+the historical verified source deployment; the production alias can change.
+A November 30 anonymous HTTP check found the production alias reachable, while
+the historical immutable URL redirected to Vercel sign-in. Current checks and
+any updated deployment are recorded in the November 30 follow-up.
 
 The team's earlier `neighborhood-listing-platform-lime.vercel.app` URL is
 historical and is not used as proof of this account's deployment. The verified
