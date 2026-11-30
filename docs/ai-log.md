@@ -161,3 +161,27 @@ a formal approval. The [November 30 follow-up](mfalujo23/lab1-review-followup.md
 records the responses to that feedback and current verification. Student
 explanation and personal checks, and saving the titled prompt in AI Studio,
 remain outstanding.
+
+---
+
+---
+
+## Midterm services and booking implementation
+
+| Step / Tool | Prompt Summary | Model Output Used | Model Output Rejected & Rationale | Verification Method | Associated Git Commit |
+| --- | --- | --- | --- | --- | --- |
+| Codex | Complete Version B services and booking UI using the exact required paths and grid. | Mounted /services, validated responses, shared booking schema, semantic cards, keyboard/focus handling, server-only supabaseServer.ts. | Unchecked runtime casts and event.currentTarget access after await could crash the interface. | DOM keyboard/API tests and exact isolated lint/type/test/build checks linked below. | Backend base 5a51dcb; implementation [f4ea7ab](https://github.com/mfalujo23/neighborhood-listing-platform/commit/f4ea7ab7adb0a4a50e7506f602bfda92282b2ae5). |
+| Codex | Enforce the four required roles while retaining existing data. | Fresh canonical profile table and forward 007 constraint that blocks all new legacy roles. | Broadening new role choices for historical rows would not meet the requirement; no silent legacy conversion. | Actual disposable PostgreSQL fresh/legacy assertions, raw 42501/23514/empty rows, preserved profile data and reapplication. | [f4ea7ab](https://github.com/mfalujo23/neighborhood-listing-platform/commit/f4ea7ab7adb0a4a50e7506f602bfda92282b2ae5). |
+| Codex | Verify administrator approval/suspension and privacy boundaries. | Strict authorized service status updates; receipt-only booking insertion. | Provider elevation, unknown update fields, contact-data echoes and hidden fixture fallback. | API/admin tests plus actual local SQL; optional fixture preview is clearly labeled and has no hosted Auth. | [f4ea7ab](https://github.com/mfalujo23/neighborhood-listing-platform/commit/f4ea7ab7adb0a4a50e7506f602bfda92282b2ae5). |
+| ChatGPT / Instant; exact version unavailable | Matching source-grounded midterm critique of f4ea7ab; exact prompt linked in the personal journal. | Anonymous booking abuse controls and request-size limits; explanation of trust boundaries. | Conditional provider-vetting and future-date rules were not adopted without requirements; mandated cascading foreign keys were retained. | Compared the retained response with the specification; actual local capacity/body-limit checks verify the accepted repairs. | Captures and follow-up repairs: [d6c3b3f](https://github.com/mfalujo23/neighborhood-listing-platform/commit/d6c3b3f93afd5b263d199bdcd70868535cb93103). |
+| Gemini / Gemini 4 Hydrogen, High thinking | Identical source-grounded critique prompt. | Profile-query outages distinguished from role denial; runtime/SQL email mismatch investigated; anonymous booking capacity controls. | Missing-trim allegation already addressed in migration 004; exclamation-mark email example did not reproduce; required draft/suspended edits and strict response validation remain. | Actual local email INSERT comparison and API/SQL regression tests; per-process capacity does not limit direct PostgREST. | Captures and follow-up repairs: [d6c3b3f](https://github.com/mfalujo23/neighborhood-listing-platform/commit/d6c3b3f93afd5b263d199bdcd70868535cb93103). |
+
+The [personal midterm journal](mfalujo23/midterm-ai-log.md),
+[implementation verification](mfalujo23/midterm-verification.md), and
+[follow-up verification](mfalujo23/exam-followup-verification.md) contain the
+source paths and actual local evidence. The matching ChatGPT/Gemini critiques
+were captured after implementation f4ea7ab and published with the repairs in
+d6c3b3f; they did not generate the original implementation or execute its tests.
+These entries do not attribute earlier teammate work to this account. Required
+AI Studio persistence, hosted migration/Auth, student personal verification,
+review and student defense remain separate evidence.

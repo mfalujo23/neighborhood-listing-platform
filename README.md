@@ -1,4 +1,8 @@
-# BarrioList - Neighborhood Listing Platform
+### Midterm practical: local services and bookings
+
+The open examination PR is [PR 11](https://github.com/mfalujo23/neighborhood-listing-platform/pull/11), from `exam/services-booking-eval` into `main`. See the [midterm setup and hosting guide](docs/mfalujo23/midterm-setup-and-hosting.md) and [November 30 repair review](docs/mfalujo23/midterm-repair-2026-11-30.md) for configuration, evidence, and outstanding external verification. Keep the exam PR open for grading.
+
+ BarrioList - Neighborhood Listing Platform
 
 BarrioList is a course project for exploring neighborhood property listings,
 clearly identified local sponsors, and voice assistance. The home page is the
