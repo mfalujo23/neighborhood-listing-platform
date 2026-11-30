@@ -1,0 +1,174 @@
+{
+  "reviewDate": "2026-11-30",
+  "verificationPerformedBy": "Codex",
+  "sourceExamBase": "d6c3b3f93afd5b263d199bdcd70868535cb93103",
+  "incorporatedMain": "a76da635eba783cfc0d3cca2df889d086a34b73d",
+  "testCounts": {
+    "unit": 117,
+    "webhook": 19,
+    "backendPostgreSQL": 45,
+    "midtermPostgreSQL": 50
+  },
+  "commands": {
+    "environment": {
+      "observedAt": "2026-11-30T22:14:15.059Z",
+      "sourceBase": "d6c3b3f93afd5b263d199bdcd70868535cb93103",
+      "sourceStateBefore": [
+        "M docs/ai-log.md",
+        " M docs/mfalujo23/midterm-ai-log.md"
+      ],
+      "node": "v24.22.3",
+      "npm": "11.21.3",
+      "git": "git version 2.56.0.windows.2",
+      "dependencyOrigin": "Ordinary copy of existing exam-services-followup-work/node_modules; package-lock.json SHA-256 matches exact examination checkout. No fresh installation claimed.",
+      "verificationScope": "Local source tests and disposable PostgreSQL only; no hosted Auth, migration, provider request, browser, or student testing claimed."
+    },
+    "results": [
+      {
+        "label": "lint",
+        "command": "npm run lint -- --max-warnings 0",
+        "startedAt": "2026-11-30T22:14:15.745Z",
+        "exitCode": 0,
+        "signal": null,
+        "elapsedMs": 35102
+      },
+      {
+        "label": "typecheck",
+        "command": "npm run typecheck",
+        "startedAt": "2026-11-30T22:14:50.856Z",
+        "exitCode": 0,
+        "signal": null,
+        "elapsedMs": 11909
+      },
+      {
+        "label": "test",
+        "command": "npm test",
+        "startedAt": "2026-11-30T22:15:02.772Z",
+        "exitCode": 0,
+        "signal": null,
+        "elapsedMs": 21710
+      },
+      {
+        "label": "build",
+        "command": "npm run build",
+        "startedAt": "2026-11-30T22:15:24.500Z",
+        "exitCode": 0,
+        "signal": null,
+        "elapsedMs": 43790
+      }
+    ]
+  },
+  "readOnlyPreflight": {
+    "observedAt": "2026-11-30T22:17:37.978Z",
+    "revision": "893c94d997e4adb20a9a1fa1d4ec3a9c1dc4232e",
+    "file": "supabase/audits/midterm-preflight.sql",
+    "sha256": "c2bb41513e68d177a934b47cc469d2aab47f5a7b8a8de856d1af8eef3429ac81",
+    "executedSuccessfully": true,
+    "outputSets": 9,
+    "outputRowCounts": [
+      0,
+      1,
+      5,
+      27,
+      50,
+      13,
+      36,
+      1,
+      0
+    ],
+    "examTablesReported": [
+      {
+        "table_name": "bookings",
+        "rls_enabled": true,
+        "rls_forced": false
+      },
+      {
+        "table_name": "profiles",
+        "rls_enabled": true,
+        "rls_forced": false
+      },
+      {
+        "table_name": "service_categories",
+        "rls_enabled": true,
+        "rls_forced": false
+      },
+      {
+        "table_name": "service_category_mappings",
+        "rls_enabled": true,
+        "rls_forced": false
+      },
+      {
+        "table_name": "services",
+        "rls_enabled": true,
+        "rls_forced": false
+      }
+    ],
+    "PostgreSQLVersion": "PostgreSQL 18.6 (PGlite 0.5.16) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.13 (e13ee988ce3d87a738dd8f3661d02223308c412a), 32-bit",
+    "localOnly": true,
+    "limitation": "Syntax and catalog-query execution verified against disposable PostgreSQL/PGlite with local Auth stubs. No hosted project inspected or modified; no customer/auth rows selected."
+  },
+  "currentSourceAndClientScan": {
+    "observedAt": "2026-11-30T22:18:03.228Z",
+    "sourceBase": "3d1add670d28b16dcc38b75f89320e4be26e8a92",
+    "filesScanned": 285,
+    "trackedCandidates": 255,
+    "clientBundleCandidates": 37,
+    "scope": "Current tracked text files and newly built .next/static text assets; no value printed or validated against a provider.",
+    "findings": [
+      {
+        "path": "src/test/examRouteGuards.test.ts",
+        "scope": "current tracked source",
+        "line": 54,
+        "format": "supabase-secret-format",
+        "classification": "explicit synthetic fixture/example string"
+      },
+      {
+        "path": "src/test/examRouteGuards.test.ts",
+        "scope": "current tracked source",
+        "line": 56,
+        "format": "supabase-secret-format",
+        "classification": "explicit synthetic fixture/example string"
+      },
+      {
+        "path": "src/test/examRouteGuards.test.ts",
+        "scope": "current tracked source",
+        "line": 49,
+        "format": "supabase-publishable-format",
+        "classification": "explicit synthetic fixture/example string"
+      }
+    ],
+    "historicalComparison": {
+      "knownSources": [
+        {
+          "source": "cc9698c5bb698f6071a7474eb380fb3489fce79b:.next/dev/cache/.rscinfo",
+          "extractedFields": 1
+        },
+        {
+          "source": "cc9698c5bb698f6071a7474eb380fb3489fce79b:.next/dev/server/server-reference-manifest.json",
+          "extractedFields": 1
+        },
+        {
+          "source": "cc9698c5bb698f6071a7474eb380fb3489fce79b:.next/dev/server/preview-props.json",
+          "extractedFields": 2
+        }
+      ],
+      "distinctValuesComparedOnlyInMemory": 3,
+      "matches": []
+    },
+    "clientCredentialNames": [],
+    "limitation": "Pattern and exact-value checks are bounded evidence, not exhaustive secret detection or an absolute zero-keys-in-history certification. Historical exposure findings remain independently documented."
+  },
+  "hostedStatus": {
+    "supabaseConnected": false,
+    "hostedMigrationsApplied": false,
+    "realAuthVerified": false,
+    "previewAnonymousAccess": "Redirected to Vercel login; not public app proof",
+    "instructorCollaboratorMembership": "Not independently established; public read permission is insufficient"
+  },
+  "limits": [
+    "Cached matching-lockfile dependencies; no fresh local installation claimed",
+    "Local Auth fixtures and disposable PostgreSQL are not hosted Auth/PostgREST evidence",
+    "Current source scans do not erase or certify all historical findings",
+    "No student-performed browser checks or Canvas submission claimed"
+  ]
+}

@@ -135,17 +135,53 @@
 
 ---
 
+## 2026-11-18 - mfalujo23 Lab 1 remediation and matching model critique
+
+This appended entry records new work prepared with Codex for `mfalujo23`.
+Earlier entries above remain historical team records and are not attributed to
+this account or re-certified by this entry. The user reports an instructor
+solo-work exception; no partner activity or peer review is invented.
+
+See the [personal Lab 1 AI journal](mfalujo23/lab1-ai-log.md) for the exact
+matching prompt, two observed ChatGPT/Gemini differences, useful and rejected
+output, verification, and implementation commit links. The
+[provider captures](mfalujo23/ai-experiments/README.md) preserve the actual output.
+
+| Tool | Prompt | Output used | Output rejected or qualified | Verification | Commit |
+| --- | --- | --- | --- | --- | --- |
+| Codex | Repair the inherited shell, setup, authorization initialization, and checks. | Purpose, three accessible cards, pinned tooling, lazy privileged client, strict CI. | Earlier team evidence was not credited to this account; fake credentials and tolerated failures were rejected. | Actual local responsive/Fast Refresh checks and successful hosted lint/types/33 Vitest + 5 webhook tests/build. | `fae1a1e`, `0790888`, `4fd8974`, `716883f`; full links in the personal journal. |
+| ChatGPT website, Instant; exact version not exposed | App Shell Architect; same complete prompt as Gemini. | Plain-language stack explanation, src layout, inherited-history safety, and planned-voice honesty used to critique existing work. | Tablet-three-column example; no command-result or student-check claims accepted. | Captured completed rendered response compared with source/course requirements and actual 375/768/1280 evidence. | Critique of source `fae1a1e`; prompt, captures, and comparison published in [d6cb963](https://github.com/mfalujo23/neighborhood-listing-platform/commit/d6cb963558c375d66b3eac218d4f76ea812c40a0). |
+| Gemini 4 Hydrogen, AI Studio, High thinking | Same App Shell Architect prompt; temporary chat. | Fresh/inherited workflow distinction, tool explanations, and proposed 1/2/3-column verification. | No-src-dir flag conflicts with the course; nested section/card headings require h3 cards; sample missing routes were not copied. | Actual Markdown capture compared with source/specification; no suggested generator commands executed. | Critique of source `fae1a1e`; prompt, captures, and comparison published in [d6cb963](https://github.com/mfalujo23/neighborhood-listing-platform/commit/d6cb963558c375d66b3eac218d4f76ea812c40a0). |
+
+The model experiments followed implementation and are documented as critique.
+The prompt and captures were published in commit `d6cb963`. AI Studio used a
+temporary chat; a saved reusable AI Studio prompt is not claimed. [Gabriela's November 26 review feedback](https://github.com/mfalujo23/neighborhood-listing-platform/pull/4#issuecomment-7186245283)
+is recorded in PR 4 and is an attributable discussion contribution, rather than
+a formal approval. The [November 30 follow-up](mfalujo23/lab1-review-followup.md)
+records the responses to that feedback and current verification. Student
+explanation and personal checks, and saving the titled prompt in AI Studio,
+remain outstanding.
+
+---
+
+---
+
 ## Midterm services and booking implementation
 
 | Step / Tool | Prompt Summary | Model Output Used | Model Output Rejected & Rationale | Verification Method | Associated Git Commit |
 | --- | --- | --- | --- | --- | --- |
-| Codex | Complete Version B services and booking UI using the exact required paths and grid. | Mounted /services, validated responses, shared booking schema, semantic cards, keyboard/focus handling, server-only supabaseServer.ts. | Unchecked runtime casts and event.currentTarget access after await could crash the interface. | DOM keyboard/API tests and exact isolated lint/type/test/build checks linked below. | Backend base5a51dcb; new exam commit pending publication. |
-| Codex | Enforce the four required roles while retaining existing data. | Fresh canonical profile table and forward007 constraint that blocks all new legacy roles. | Broadening new role choices for historical rows would not meet the requirement; no silent legacy conversion. | Actual disposable PostgreSQL fresh/legacy assertions, raw42501/23514/empty rows, preserved profile data and reapplication. | New exam commit pending publication. |
-| Codex | Verify administrator approval/suspension and privacy boundaries. | Strict authorized service status updates; receipt-only booking insertion. | Provider elevation, unknown update fields, contact-data echoes and hidden fixture fallback. | API/admin tests plus actual local SQL; optional fixture preview is clearly labeled and has no hosted Auth. | New exam commit pending publication. |
+| Codex | Complete Version B services and booking UI using the exact required paths and grid. | Mounted /services, validated responses, shared booking schema, semantic cards, keyboard/focus handling, server-only supabaseServer.ts. | Unchecked runtime casts and event.currentTarget access after await could crash the interface. | DOM keyboard/API tests and exact isolated lint/type/test/build checks linked below. | Backend base 5a51dcb; implementation [f4ea7ab](https://github.com/mfalujo23/neighborhood-listing-platform/commit/f4ea7ab7adb0a4a50e7506f602bfda92282b2ae5). |
+| Codex | Enforce the four required roles while retaining existing data. | Fresh canonical profile table and forward 007 constraint that blocks all new legacy roles. | Broadening new role choices for historical rows would not meet the requirement; no silent legacy conversion. | Actual disposable PostgreSQL fresh/legacy assertions, raw 42501/23514/empty rows, preserved profile data and reapplication. | [f4ea7ab](https://github.com/mfalujo23/neighborhood-listing-platform/commit/f4ea7ab7adb0a4a50e7506f602bfda92282b2ae5). |
+| Codex | Verify administrator approval/suspension and privacy boundaries. | Strict authorized service status updates; receipt-only booking insertion. | Provider elevation, unknown update fields, contact-data echoes and hidden fixture fallback. | API/admin tests plus actual local SQL; optional fixture preview is clearly labeled and has no hosted Auth. | [f4ea7ab](https://github.com/mfalujo23/neighborhood-listing-platform/commit/f4ea7ab7adb0a4a50e7506f602bfda92282b2ae5). |
+| ChatGPT / Instant; exact version unavailable | Matching source-grounded midterm critique of f4ea7ab; exact prompt linked in the personal journal. | Anonymous booking abuse controls and request-size limits; explanation of trust boundaries. | Conditional provider-vetting and future-date rules were not adopted without requirements; mandated cascading foreign keys were retained. | Compared the retained response with the specification; actual local capacity/body-limit checks verify the accepted repairs. | Captures and follow-up repairs: [d6c3b3f](https://github.com/mfalujo23/neighborhood-listing-platform/commit/d6c3b3f93afd5b263d199bdcd70868535cb93103). |
+| Gemini / Gemini 4 Hydrogen, High thinking | Identical source-grounded critique prompt. | Profile-query outages distinguished from role denial; runtime/SQL email mismatch investigated; anonymous booking capacity controls. | Missing-trim allegation already addressed in migration 004; exclamation-mark email example did not reproduce; required draft/suspended edits and strict response validation remain. | Actual local email INSERT comparison and API/SQL regression tests; per-process capacity does not limit direct PostgREST. | Captures and follow-up repairs: [d6c3b3f](https://github.com/mfalujo23/neighborhood-listing-platform/commit/d6c3b3f93afd5b263d199bdcd70868535cb93103). |
 
-The [personal midterm journal](mfalujo23/midterm-ai-log.md) and
-[verification record](mfalujo23/midterm-verification.md) contain the source paths
-and actual local evidence. These rows are new implementation work and do not
-attribute earlier teammate work to this account. No new ChatGPT/Gemini/AI Studio
-midterm experiment or student manual test is invented. Hosted migration/Auth,
-required model checkpoints, review and student defense remain separate evidence.
+The [personal midterm journal](mfalujo23/midterm-ai-log.md),
+[implementation verification](mfalujo23/midterm-verification.md), and
+[follow-up verification](mfalujo23/exam-followup-verification.md) contain the
+source paths and actual local evidence. The matching ChatGPT/Gemini critiques
+were captured after implementation f4ea7ab and published with the repairs in
+d6c3b3f; they did not generate the original implementation or execute its tests.
+These entries do not attribute earlier teammate work to this account. Required
+AI Studio persistence, hosted migration/Auth, student personal verification,
+review and student defense remain separate evidence.

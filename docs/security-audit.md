@@ -93,3 +93,10 @@ a deployment of the examination head, owner resolution of historical findings, s
 personal review and required review are not established by local tests. Actual
 browser keyboard and 375/768/1280 grid checks are recorded in the verification
 notes. A screen-reader audit and full WCAG certification have not been performed.
+
+
+## November 30 follow-up verification
+
+Fresh local verification passed strict lint, types, 117 unit tests, 19 webhook tests, and 95 actual disposable PostgreSQL checks (45 backend plus 50 midterm). The read-only hosted-schema preflight was syntax/execution-tested locally, not run on a hosted project. The [redacted verification record](mfalujo23/midterm-repair-evidence/verification.json) also records bounded current-source/client scans and their limits.
+
+The examination preview redirected anonymous requests to Vercel login at observation. Hosted migrations, real Supabase Auth/PostgREST role tests, and current instructor collaborator membership remain unverified. Existing reachable-history findings are retained; no zero-keys-throughout-history statement is made. See the [setup and hosting sequence](mfalujo23/midterm-setup-and-hosting.md) and [repair review](mfalujo23/midterm-repair-2026-11-30.md).
