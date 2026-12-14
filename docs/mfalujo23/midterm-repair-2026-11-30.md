@@ -1,5 +1,7 @@
 # Midterm repair review - November 30, 2026
 
+This dated record is retained. See the [December 14 follow-up](midterm-followup-2026-12-14.md) for later hosted-database and browser checks.
+
 This follow-up reviews the existing examination work without claiming that new cloud actions or student-performed checks occurred.
 
 ## Confirmed implementation
@@ -23,4 +25,4 @@ Existing `timestamptz DEFAULT now()` columns represent the correct instant. The 
 
 The authorized Supabase project and Vercel deployment must be connected and selected before applying/auditing cloud changes. Instructor collaborator membership is not proven by public read permission. Historical scanner findings prevent an absolute clean-history statement. A local clean-history alternative can be reviewed without rewriting the original team repository, but publication requires a chosen, instructor-acceptable destination.
 
-Student understanding, personal keyboard/console/private-window checks, and any required persisted AI Studio prompt remain student evidence. No instructor credit, email, collaborator acceptance, cloud migration or Canvas submission is invented.
+These checks are not represented as student-performed verification. No instructor credit, email, collaborator acceptance, cloud migration or Canvas submission is inferred from this November 30 record.

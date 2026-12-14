@@ -1,0 +1,58 @@
+{
+  "sourceCommit": "d2b06a7360aeda0979c8d71a8e16a732de63c6f0",
+  "origin": "http://127.0.0.1:3051/services",
+  "checkedAt": "2026-12-14T19:52:28.038Z",
+  "steps": [
+    {
+      "check": "Tab twice and Enter opens request; focus moves to heading",
+      "observed": {
+        "id": "booking-heading",
+        "tag": "H2",
+        "text": "Request a booking: Fictional home inspection"
+      }
+    },
+    {
+      "check": "Empty submission shows errors and focuses email",
+      "observed": {
+        "active": "client_email",
+        "errors": [
+          "Enter an email address in the supported format.",
+          "Invalid string: must match pattern /^\\d{4}-\\d{2}-\\d{2}$/",
+          "Too small: expected string to have >=10 characters"
+        ],
+        "invalid": "true"
+      }
+    },
+    {
+      "check": "Keyboard cancel returns focus to booking button",
+      "observed": {
+        "label": "Request a booking for Fictional home inspection",
+        "tag": "BUTTON"
+      }
+    },
+    {
+      "check": "375px mobile grid and overflow",
+      "observed": {
+        "columns": "311px",
+        "documentWidth": 375,
+        "viewport": 375
+      }
+    },
+    {
+      "check": "1280px desktop grid and overflow",
+      "observed": {
+        "columns": "362.656px 362.672px 362.672px",
+        "documentWidth": 1280,
+        "viewport": 1280
+      }
+    },
+    {
+      "check": "320px narrow reflow without horizontal overflow",
+      "observed": {
+        "columns": "256px",
+        "documentWidth": 320,
+        "viewport": 320
+      }
+    }
+  ]
+}

@@ -182,6 +182,15 @@ The [personal midterm journal](mfalujo23/midterm-ai-log.md),
 source paths and actual local evidence. The matching ChatGPT/Gemini critiques
 were captured after implementation f4ea7ab and published with the repairs in
 d6c3b3f; they did not generate the original implementation or execute its tests.
-These entries do not attribute earlier teammate work to this account. Required
-AI Studio persistence, hosted migration/Auth, student personal verification,
-review and student defense remain separate evidence.
+These entries do not attribute earlier teammate work to this account. Later
+executed checks retain their own source and date; no student-performed testing
+or public deployment is inferred from the model critiques.
+
+## Midterm follow-up — December 14, 2026
+
+The [personal journal](mfalujo23/midterm-ai-log.md#december-14-follow-up) records
+the narrow booking-message change in aa09d6d, its used/rejected decisions and
+verification. The [dated evidence note](mfalujo23/midterm-followup-2026-12-14.md)
+separates the 38 real hosted-database checks at d2b06a7 through a local server
+from the corrected source tests and browser checks. Earlier teammate entries
+and raw model responses remain unchanged.

@@ -1,5 +1,9 @@
 # Services and Bookings Authorization Audit
 
+The tables and November 30 notes below retain their original local scope.
+The [December 14 follow-up](mfalujo23/midterm-followup-2026-12-14.md) adds actual
+hosted Auth/database checks through a local application and the booking-message repair.
+
 ## Anonymous, provider, client and administrator matrix
 
 | Context | SQL operation | Verified outcome |
@@ -88,9 +92,11 @@ zero-keys-in-history claim is made. The concrete
 [remediation plan](mfalujo23/security-history-remediation.md) identifies owner
 actions, current-deployment verification, and retained sanitized evidence.
 
-Hosted Supabase migration/Auth/PostgREST, real signed-in provider/admin requests,
-a deployment of the examination head, owner resolution of historical findings, student
-personal review and required review are not established by local tests. Actual
+Local fixture tests alone do not establish hosted behavior. The December 14
+follow-up separately verifies real Supabase Auth/database requests through a
+local server. The separate public 31-case phase and Vercel source observation now verify
+the deployed aa09d6d application. Exact migration-execution receipts and
+resolution of historical findings remain separate evidence. Actual
 browser keyboard and 375/768/1280 grid checks are recorded in the verification
 notes. A screen-reader audit and full WCAG certification have not been performed.
 

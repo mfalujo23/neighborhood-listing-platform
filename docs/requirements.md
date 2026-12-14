@@ -81,6 +81,7 @@ Trace: [server-only compatibility module](../src/lib/supabaseServer.ts),
 [admin booking API](../src/app/api/admin/bookings/route.ts),
 [exact-role forward constraint](../supabase/migrations/20261118000700_midterm_profile_roles.sql).
 
-Suspending offerings is implemented. Disabling an actual Supabase Auth account,
-cloud deployment, hosted authentication and hosted database migration require
-separate provider-side execution and evidence.
+Suspending offerings is implemented; disabling a Supabase Auth account is not.
+The [December 14 follow-up](mfalujo23/midterm-followup-2026-12-14.md) records real
+hosted authentication and database checks through a local application. The public aa09d6d deployment was checked separately; exact migration
+execution retains its separate evidence scope.

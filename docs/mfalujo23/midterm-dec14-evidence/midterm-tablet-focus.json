@@ -1,0 +1,12 @@
+{
+  "commit": "aa09d6df603a21c9805f685ffe69edea01e9a34b",
+  "checkedAt": "2026-12-14T19:58:52.720Z",
+  "columns": "340px 340px",
+  "documentWidth": 768,
+  "focus": {
+    "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, oklch(0.511 0.262 276.966) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+    "label": "Request a booking for Fictional home inspection",
+    "outline": "rgb(29, 78, 216) solid 3px"
+  },
+  "viewport": 768
+}

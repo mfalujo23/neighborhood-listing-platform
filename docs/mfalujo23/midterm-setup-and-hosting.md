@@ -33,9 +33,11 @@ Run `npm run dev` and open `http://localhost:3000/services`. The app must displa
 
 ## Evidence and current limits
 
+- [December 14 verification](midterm-followup-2026-12-14.md) records the booking-message repair, fresh local checks and the separate 38-case local-application/hosted-database run.
+
 - [Requirements and traceability](../requirements.md) contains three sized Given/When/Then stories.
 - [Security audit](../security-audit.md) and [follow-up verification](exam-followup-verification.md) retain the actual local results and their limits.
 - [AI journal](midterm-ai-log.md) and [team journal](../ai-log.md) distinguish implementation from retained postimplementation critiques and link published commits.
 - [History classification](security-history-remediation.md) documents inherited findings. Current-source ignore rules do not erase committed historical build keys; a zero-keys-throughout-history statement is not currently supported.
-- Instructor `pdt605` was previously recorded as invited, pending acceptance. The current public-repository read permission does not establish accepted collaborator membership. Current invitation/membership must be verified in the repository access settings.
-- Hosted migrations, real Auth/PostgREST tests and the final public examination deployment require the authorized Supabase/Vercel connections. They are not inferred from local fixtures, test counts, public repository visibility, or a CI badge.
+- Instructor `pdt605` was invited again on December 14 and is pending acceptance. This is an invitation record, not accepted membership or proof of access before the original deadline.
+- Real hosted Auth/PostgREST behavior is recorded in the 38-case local-application phase and overlapping 31-case public phase. Vercel separately maps the working public services page to aa09d6d. These checks do not record executing a new migration; retain the actual schema/migration receipts.

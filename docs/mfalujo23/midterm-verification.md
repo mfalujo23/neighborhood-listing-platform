@@ -120,6 +120,7 @@ generated-directory permission errors inside it. No fake production credential
 was added. Existing Upstash configuration and Node module-format warnings remain
 visible; those legacy integrations were not exercised.
 
-Hosted migration, actual Supabase Auth, published exam/services-booking-eval PR,
-hosted examination deployment, student personal review, required peer/solo
-review, and any unperformed AI-provider checkpoints remain separate evidence.
+These implementation results keep their original source and date. The later
+[December 14 follow-up](midterm-followup-2026-12-14.md) records real hosted
+Auth/database behavior through a local application. The later public phase and separate Vercel observation establish deployment
+source aa09d6d. The history statement remains separate from test results.

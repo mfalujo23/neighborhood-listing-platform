@@ -1,0 +1,11 @@
+{
+  "commit": "aa09d6df603a21c9805f685ffe69edea01e9a34b",
+  "change": "Plain-language booking validation errors",
+  "pullRequest": "https://github.com/mfalujo23/neighborhood-listing-platform/pull/11",
+  "workflow": "https://github.com/mfalujo23/neighborhood-listing-platform/actions/runs/49378612825",
+  "ciConclusion": "success",
+  "productionDeployment": "D2GSEkWf912V7tdJiT2wJCv6sQYC",
+  "publicServices": "https://neighborhood-listing-platform-sable.vercel.app/services",
+  "deploymentStatus": "Ready, Production",
+  "verifiedDate": "2026-12-14"
+}

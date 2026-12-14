@@ -8,9 +8,8 @@
 
 No new ChatGPT, Gemini or Google AI Studio midterm experiment was performed in
 this implementation pass. Prior team/model records remain historical; the
-separate Lab 1 comparison is not relabeled as a midterm experiment. Student
-personal verification and model-specific checkpoints remain pending where
-required.
+separate Lab 1 comparison is not relabeled as a midterm experiment. These
+implementation checks are not represented as student-performed verification.
 
 
 ## Post-publication model review
@@ -28,10 +27,23 @@ contract differences. The 16 KiB body limit and 30-per-60-second capacity guard
 are implementation choices verified locally, not exact thresholds supplied by
 either model. The retained responses remain unchanged.
 
-Required Google AI Studio persistence, personal verification, hosted Auth/cloud application and student defense are not established by these reviews.
+These model critiques do not establish student-performed testing or a public deployment. Later executed checks are recorded separately.
 
 ## Isolated services and bookings follow-up
 
 The accepted midterm review repairs were applied separately on the exact published exam head f4ea7ab7adb0a4a50e7506f602bfda92282b2ae5. This adds no analytics, media, voice, sponsor or release-feature imports. The five-table exam migrations and existing role rules are preserved unchanged. A bounded JSON reader also protects authenticated administrator PATCH after authorization, using the same request contract.
 
 Verification for the published [d6c3b3f follow-up](https://github.com/mfalujo23/neighborhood-listing-platform/commit/d6c3b3f93afd5b263d199bdcd70868535cb93103) is recorded separately under [exam-followup-evidence](exam-followup-evidence/commands.json) and in the [verification summary](exam-followup-verification.md). The email comparison uses actual anonymous INSERTs into the migrated bookings table and rolls back each example. Production Next HTTP uses disposable fictional PostgreSQL and explicit synthetic local session responses; it does not verify hosted Supabase Auth, cloud migration, account deactivation or real customer activity. Publication of source and evidence does not establish a Canvas submission or student-performed verification.
+
+## December 14 follow-up
+
+| Step / Tool | Prompt Summary | Model Output Used | Model Output Rejected & Rationale | Verification Method | Associated Git Commit |
+| --- | --- | --- | --- | --- | --- |
+| AI coding assistant | Make booking date and notes errors clear without weakening validation. | Plain date and notes messages; existing format, calendar and length checks retained. | No separate rejected model response is claimed; the existing validation limits were retained. | Lint, types, 117 unit tests, 19 webhook tests, 45 backend and 50 midterm PostgreSQL checks, build, corrected browser errors and 768-pixel focus/layout check. | [aa09d6d](https://github.com/mfalujo23/neighborhood-listing-platform/commit/aa09d6df603a21c9805f685ffe69edea01e9a34b) |
+
+The separate earlier 38-case run used d2b06a7, a local application and real
+Supabase Auth/database access. It verified one new owned draft and one private
+booking. It is not a public-deployment check. The later public phase passed
+31 overlapping read/denial checks without inserts; Vercel independently mapped
+that deployment to aa09d6d. See the
+[dated verification note](midterm-followup-2026-12-14.md).
