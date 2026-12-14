@@ -37,4 +37,22 @@ if (process.argv[1] && relative(root, resolve(process.argv[1])).replaceAll('\\',
   await mkdir(resolve(root, 'config'), { recursive: true })
   await writeFile(resolve(root, 'config/release-source.json'), JSON.stringify(manifest, null, 2) + '\n')
   console.log('Release source digest: ' + manifest.digest)
+  const total = Math.ceil(manifest.files.length / 16)
+  for (let offset = 0; offset < manifest.files.length; offset += 16) {
+    const files = manifest.files.slice(offset, offset + 16)
+    console.log('Release source inputs chunk: ' + JSON.stringify({ part: offset / 16 + 1, total, count: files.length, files }))
+  }
+  try {
+    const config = JSON.parse(await readFile(resolve(root, 'vercel.json'), 'utf8'))
+    const canonical = value => Array.isArray(value) ? value.map(canonical)
+      : value !== null && typeof value === 'object'
+        ? Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key])])) : value
+    console.log('Release Vercel config metadata: ' + JSON.stringify({
+      topLevelKeys: Object.keys(config).sort(),
+      canonicalSha256: createHash('sha256').update(JSON.stringify(canonical(config))).digest('hex'),
+      installCommandMatches: config.installCommand === 'npm ci --ignore-scripts',
+    }))
+  } catch {
+    console.log('Release Vercel config metadata: ' + JSON.stringify({ available: false }))
+  }
 }
