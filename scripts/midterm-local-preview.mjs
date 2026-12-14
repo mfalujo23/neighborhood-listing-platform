@@ -24,6 +24,11 @@ function json(response, status, data) {
 const server = createServer(async (request, response) => {
   const url = new URL(request.url ?? '/', 'http://127.0.0.1')
   if (url.pathname === '/_fixture' && request.method === 'GET') return json(response, 200, { localOnly: true, database: 'disposable fictional PostgreSQL', services: 3 })
+  // This fixture-only endpoint reports counts, never booking/contact rows.
+  if (url.pathname === '/_release-state' && request.method === 'GET' && process.env.RELEASE_FIXTURE_AUDIT === 'true') {
+    const result = await db.query("select count(*) as total, count(*) filter (where service_id='bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb6' and client_email='release-browser@example.test' and requested_date=$1 and notes='Fictional release-gate appointment request.') as controlled from public.bookings", [process.env.RELEASE_TEST_DATE])
+    return json(response, 200, { totalBookings: Number(result.rows[0].total), controlledBookings: Number(result.rows[0].controlled) })
+  }
   if (request.headers.apikey !== 'synthetic-midterm-public-key') return json(response, 403, { code: '42501', message: 'Local fixture key required.' })
   // Synthetic session/profile responses exist only for local route-status tests.
   // They are not hosted Supabase Auth, real users, or a production auth bypass.
@@ -40,6 +45,13 @@ const server = createServer(async (request, response) => {
     return json(response, 403, { code: '42501', message: 'Synthetic session required.' })
   }
   try {
+    if (url.pathname === '/rest/v1/properties' && request.method === 'GET') {
+      const result = await db.transaction(async (tx) => {
+        await tx.exec('set local role anon')
+        return tx.query('select id,title,description,street,city,state,zip_code,price,bedrooms,bathrooms,square_feet,amenities,image_url,approved,created_at from public.properties where approved is true order by created_at desc,id')
+      })
+      return json(response, 200, result.rows.map(row => ({ ...row, price: Number(row.price), bathrooms: Number(row.bathrooms) })))
+    }
     if (url.pathname === '/rest/v1/services' && request.method === 'GET') {
       const result = await db.transaction(async (tx) => {
         await tx.exec('set local role anon')
@@ -57,10 +69,13 @@ const server = createServer(async (request, response) => {
       }
       const body = JSON.parse(Buffer.concat(chunks).toString('utf8'))
       if (!body || Array.isArray(body) || Object.keys(body).sort().join(',') !== 'client_email,notes,requested_date,service_id') return json(response, 400, { message: 'Invalid fixture payload.' })
-      await db.transaction(async (tx) => {
-        await tx.exec('set local role anon')
-        await tx.query('insert into public.bookings(service_id,client_email,requested_date,notes) values ($1,$2,$3,$4)', [body.service_id,body.client_email,body.requested_date,body.notes])
-      })
+      // Deliberate false-positive transport used only by the negative browser gate.
+      // The application route is unchanged; the browser test must catch missing persistence.
+      const controlledFailure = process.env.RELEASE_FIXTURE_AUDIT === 'true' && process.env.RELEASE_FIXTURE_DROP_BOOKING === 'true'
+      if (!controlledFailure) await db.transaction(async (tx) => {
+          await tx.exec('set local role anon')
+          await tx.query('insert into public.bookings(service_id,client_email,requested_date,notes) values ($1,$2,$3,$4)', [body.service_id,body.client_email,body.requested_date,body.notes])
+        })
       response.writeHead(201); response.end()
       return
     }
