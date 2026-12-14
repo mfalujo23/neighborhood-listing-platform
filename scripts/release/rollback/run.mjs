@@ -77,7 +77,9 @@ try {
         fetchImpl = stagedFetch({ stagedOrigin, oidcToken: token })
       }
       const report = await smoke({ ...request, ...(fetchImpl ? { fetchImpl } : {}) })
-      smokeReports.push({ origin: request.base, ...report })
+      const evidence = { origin: request.base, ...report }
+      smokeReports.push(evidence)
+      console.log('Release smoke: ' + JSON.stringify(evidence))
       return report
     },
   }

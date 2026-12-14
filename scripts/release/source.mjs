@@ -37,9 +37,4 @@ if (process.argv[1] && relative(root, resolve(process.argv[1])).replaceAll('\\',
   await mkdir(resolve(root, 'config'), { recursive: true })
   await writeFile(resolve(root, 'config/release-source.json'), JSON.stringify(manifest, null, 2) + '\n')
   console.log('Release source digest: ' + manifest.digest)
-  const total = Math.ceil(manifest.files.length / 16)
-  for (let offset = 0; offset < manifest.files.length; offset += 16) {
-    const files = manifest.files.slice(offset, offset + 16)
-    console.log('Release source inputs chunk: ' + JSON.stringify({ part: offset / 16 + 1, total, count: files.length, files }))
-  }
 }
