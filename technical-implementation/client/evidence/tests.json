@@ -1,0 +1,7 @@
+{
+  "scope": "React Testing Library in jsdom with mocked HTTP; no screen-reader or Docker execution.",
+  "exitCode": 0,
+  "command": "node node_modules/vitest/vitest.mjs run",
+  "finishedAt": "2026-12-14T20:17:29.1266504Z",
+  "startedAt": "2026-12-14T20:17:11.1104718Z"
+}

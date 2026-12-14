@@ -1,0 +1,91 @@
+{
+  "checkedAt": "2026-12-14T20:18:25.1476450Z",
+  "typecheck": "passed",
+  "tests": 15,
+  "testFiles": 2,
+  "build": "passed",
+  "browserVerified": false,
+  "dockerVerified": false,
+  "limitations": [
+    "Component tests use mocked HTTP. Earlier browser receipts are retained; the latest semantic/focus changes await the browser evidence update.",
+    "No screen-reader, Docker, hosted deployment or human peer test is claimed."
+  ],
+  "sourceFiles": [
+    {
+      "path": "index.html",
+      "sha256": "5a66676c05100be54b68754ad8b2ed326dd887bfb52d54aae4646333ace6b180"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "113a82bb86a24c5f77ec142c51827d0fa88ac933d66b9a5e34304b1138107ef4"
+    },
+    {
+      "path": "package.json",
+      "sha256": "da033c6bdbb9cc74d385048699a797c9a11e2e83a82cb22869289fb03e5473f3"
+    },
+    {
+      "path": "postcss.config.cjs",
+      "sha256": "1874295adb189d24a1e8fe6ea629afc38e0463e4ec4dbb3436a3b8792ca87157"
+    },
+    {
+      "path": "src/App.tsx",
+      "sha256": "153d7d8ba7a2649f3ef95dda2552225269bdceb11f5cfcedd8f6e7b005d346cb"
+    },
+    {
+      "path": "src/api.ts",
+      "sha256": "f3db89e3eb038bd7081736cfd9a72ada6d4d7a97d2bfbb7c003b5407854d0dc8"
+    },
+    {
+      "path": "src/components/PropertyCard.tsx",
+      "sha256": "e3101e7db67ee04c2f53e90b631b8a35e3e93e545e83cd175de48250fc7b25e3"
+    },
+    {
+      "path": "src/components/PropertyDetails.tsx",
+      "sha256": "9113c2eb038141aef7f9dedb95a18ee84e839098fde7bd8f4b8e57d0ac9603b9"
+    },
+    {
+      "path": "src/components/SearchFilters.tsx",
+      "sha256": "960a2d84c7affd6b431348deef3bced4afdebb7c5f8012d3c9d28e72c4d3eecc"
+    },
+    {
+      "path": "src/components/SponsorBanner.tsx",
+      "sha256": "a9466eda3446b34b1b32da188d13907ee9d35e2d3af901636a70e091d7825918"
+    },
+    {
+      "path": "src/main.tsx",
+      "sha256": "775a932d76a0d923982e2af5ab186c11ae8bedc8ebb00396292ff897f7b84f2b"
+    },
+    {
+      "path": "src/styles.css",
+      "sha256": "d920a7c22790e7946597cf8acda21e87b9a92a7d5ed3413a256a82833462ab00"
+    },
+    {
+      "path": "src/test/AccessibilityReview.test.tsx",
+      "sha256": "5925642090238bd81dfcf8ebf4e2a57a4e746bd02a030f24e9a76f0b03fadaa9"
+    },
+    {
+      "path": "src/test/App.test.tsx",
+      "sha256": "05b8d8d160b04588d651ffcf3f571d11fa5b6dc6b320d9036f8952e5596f6865"
+    },
+    {
+      "path": "src/test/setup.ts",
+      "sha256": "35119cb0079ba1a312b84de2c5c331d193fc89cb5a791aff6093c92556c46fc0"
+    },
+    {
+      "path": "tailwind.config.cjs",
+      "sha256": "c455f545914d6e9dbbf8dcb5759a324397c3d5553947a4646bb29de7540ae764"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "1795f845a7624a3e934b851dda2a8a73975d67386fc2b0c03ddbd86ba2b5551b"
+    },
+    {
+      "path": "vite.config.ts",
+      "sha256": "916498f933b767fcad07691212cf3fb9cbc98518e6c87edbe439b9d4deace7ee"
+    }
+  ],
+  "followupRecordedAt": "2026-12-14T20:07:59.475713+00:00",
+  "latestBuildReceipt": "build.json",
+  "browserEvidence": "../../evidence/browser-verification.json",
+  "browserScope": "Local keyboard, filters, favorites, image labels and responsive layout only."
+}

@@ -1,0 +1,7 @@
+{
+  "command": "node --import tsx --test test/api.test.ts",
+  "startedAt": "2026-12-14T20:05:28.4083404Z",
+  "finishedAt": "2026-12-14T20:05:30.8992889Z",
+  "scope": "Disposable sample PGlite and loopback Express HTTP, not Docker.",
+  "exitCode": 0
+}
