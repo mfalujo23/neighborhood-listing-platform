@@ -10,6 +10,8 @@ After promotion, the same source-bound checks run on the public production origi
 
 The deployment install command is `npm ci --ignore-scripts` so installation preserves the verified lockfile. The temporary CLI configuration is outside the source tree; the hosted smoke check must still match the exact CI source digest before promotion.
 
+The source digest includes every value in `vercel.json` using recursively key-sorted JSON. Whitespace and object-key order do not change this configuration hash; changed values or array order do. Invalid JSON and non-object root configurations stop verification. All other source files keep exact-byte hashes.
+
 ## Modes
 
 | Mode | Result |
