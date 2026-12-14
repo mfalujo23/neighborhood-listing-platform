@@ -13,7 +13,7 @@
     "start": "next start",
     "lint": "eslint src",
     "typecheck": "node scripts/release/source.mjs && tsc --noEmit",
-    "test": "vitest run src/test && node --test tests/webhook.test.js tests/release-gates.test.mjs && node scripts/verify-local-backend.mjs && node scripts/verify-local-midterm.mjs",
+    "test": "vitest run src/test && node --test tests/webhook.test.js tests/release-gates.test.mjs tests/rollback/*.test.mjs && node scripts/verify-local-backend.mjs && node scripts/verify-local-midterm.mjs",
     "test:release": "node scripts/release/run.mjs --demonstrate-failures",
     "test:db": "node scripts/verify-local-backend.mjs",
     "test:midterm:db": "node scripts/verify-local-midterm.mjs"

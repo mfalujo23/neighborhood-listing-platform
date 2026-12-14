@@ -21,7 +21,7 @@ export async function sourceManifest() {
   paths.push(...rootFiles)
   // Include optional build/runtime configuration if it is later introduced.
   for (const entry of await readdir(root, { withFileTypes: true })) {
-    if (entry.isFile() && /^(?:next\.config\..+|.+\.config\.(?:js|mjs|cjs|ts|json)|(?:middleware|proxy)\.(?:js|ts))$/.test(entry.name)) paths.push(entry.name)
+    if (entry.isFile() && /^(?:next\.config\..+|.+\.config\.(?:js|mjs|cjs|ts|json)|(?:middleware|proxy)\.(?:js|ts)|vercel\.(?:json|ts|toml)|now\.json)$/.test(entry.name)) paths.push(entry.name)
   }
   const files = await Promise.all(paths.sort().map(async path => ({ path, sha256: createHash('sha256').update(await readFile(resolve(root, path))).digest('hex') })))
   const workflows = []

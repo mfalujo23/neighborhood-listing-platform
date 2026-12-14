@@ -6,6 +6,7 @@ on:
   pull_request:
     branches: [main, exam/services-booking-eval]
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
