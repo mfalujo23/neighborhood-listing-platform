@@ -1,0 +1,15 @@
+{
+  "checkedAt": "2026-12-14T20:51:33.382Z",
+  "devProject": "cis3610-technical-49389216033-1-dev",
+  "target": "http://127.0.0.1:3000/",
+  "originalHeading": "Featured Real Estate",
+  "changedHeading": "Featured Real Estate - CI ff961ea77eba6d52",
+  "propertyResponseStatus": 200,
+  "propertyCount": 3,
+  "headingUpdatedWithoutReload": true,
+  "originalHeadingRestoredWithoutReload": true,
+  "sourceSha256Before": "84f0e8221a1c82892ca9ef8a392b795e7fd23c87de731c391c29ff39c6cde2c9",
+  "sourceSha256After": "84f0e8221a1c82892ca9ef8a392b795e7fd23c87de731c391c29ff39c6cde2c9",
+  "additionalNavigations": 0,
+  "hotReloadWebsocketObserved": true
+}

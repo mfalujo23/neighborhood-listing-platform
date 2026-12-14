@@ -1,0 +1,26 @@
+{
+  "checkedAt": "2026-12-14T20:43:16.330Z",
+  "scope": "Local browser using the real API with disposable sample data.",
+  "opened": "http://127.0.0.1:3053/#property-prop-101",
+  "focus": {
+    "tag": "H2",
+    "text": "Mid-Century Modern Villa"
+  },
+  "back": {
+    "url": "http://127.0.0.1:3053/#main-content",
+    "dialogCount": 0,
+    "focus": "property-link-prop-101"
+  },
+  "forward": {
+    "url": "http://127.0.0.1:3053/#property-prop-101",
+    "dialogCount": 1
+  },
+  "reload": {
+    "url": "http://127.0.0.1:3053/#property-prop-101",
+    "dialogCount": 1
+  },
+  "close": {
+    "url": "http://127.0.0.1:3053/",
+    "focus": "property-link-prop-101"
+  }
+}

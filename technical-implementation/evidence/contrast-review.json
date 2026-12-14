@@ -1,0 +1,41 @@
+{
+  "checkedAt": "2026-12-14T21:02:00.004904+00:00",
+  "sourceHead": "f7d05484d0713c93d5af7acb141797bbfba75ad0",
+  "ciCheckout": "ed11b9a41b21b135a8363ab4daa8233a993e7ea2",
+  "ciRun": 49389216033,
+  "scope": "Visual review of the actual Technical Lighthouse full-page image, the three axe affected nodes, and matching CSS/markup; calculated specified-color contrast. This is not a screen-reader test or a claim that axe completed the rule.",
+  "axeRule": "color-contrast",
+  "axeIncompleteNodeCount": 3,
+  "affectedMarkup": "<span aria-hidden=\"true\">\u2661</span>",
+  "targets": [
+    [
+      "article:nth-child(1) > .card-body > .favorite[type=\"button\"] > span"
+    ],
+    [
+      "article:nth-child(2) > .card-body > .favorite[type=\"button\"] > span"
+    ],
+    [
+      "article:nth-child(3) > .card-body > .favorite[type=\"button\"] > span"
+    ]
+  ],
+  "visibleText": "Save",
+  "stateAttribute": "aria-pressed",
+  "foreground": "#171717",
+  "normalBackground": "#ffffff",
+  "hoverBackground": "#e5e5e5",
+  "normalRatio": 17.9278402530276,
+  "hoverRatio": 14.231935591755258,
+  "minimumChecked": 4.5,
+  "specifiedColorsPass": true,
+  "visualObservation": "All three property cards show an outlined heart beside the visible Save text on white buttons. The glyph is hidden from assistive technology; the button retains its text label and pressed state.",
+  "imageSource": "evidence/ci/49389216033/lighthouse.json fullPageScreenshot.screenshot.data",
+  "imageSha256": "95f8185ad0de5ce833a46a7eb95e5d7babbcd587b47a6fd88aa8ca2492d2b9ec",
+  "cssSha256": "d920a7c22790e7946597cf8acda21e87b9a92a7d5ed3413a256a82833462ab00",
+  "axeReportSha256": "59ea0eb5dc1d3d500f430e674e6a8f348ce258ac12f5960d6bd501f1ea0e26d0",
+  "axeReportUnchanged": true,
+  "remaining": [
+    "Actual screen-reader observations",
+    "Peer PR review",
+    "Project sign-off"
+  ]
+}
