@@ -98,9 +98,9 @@ A separate local HTTP matrix captured actual response headers and bodies:
 
 Sanitized transcripts preserving the actual response header values and bodies are saved alongside this runbook in `evidence/lab9-local-http.txt` and `evidence/lab9-simulator.txt`. The workspace retains the unabridged local terminal captures in `work/lab9-evidence/next-http-responses.txt`, `next-http-results.json`, and `simulator-output.txt`. The publishable transcripts omit the Node warning containing local filesystem paths, and the HTTP transcript begins at the first response case; no response values were changed. No real provider, real phone number, outbound SMS, or hosted database was involved.
 
-## Remaining credit/evidence steps
+## Remaining evidence
 
-Publish this work through a branch and PR attributable to the selected `mfalujo23` account, identify Codex assistance, obtain the instructor-required peer review or record the instructor's solo exception, and include real issue/PR/commit URLs in the Canvas submission. Do not describe this retrospective remediation as a review performed before PR #33 was merged. Individual credit and acceptance of late work remain the instructor's decision.
+The evidence must identify attributable `mfalujo23` commits and PRs, Codex assistance, and the instructor-required peer review or approved solo exception, with actual issue/PR/commit URLs. This retrospective remediation does not establish a review performed before PR #33 was merged.
 
 ## Reference checks
 
