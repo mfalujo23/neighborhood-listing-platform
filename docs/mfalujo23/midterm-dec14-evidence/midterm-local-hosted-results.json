@@ -1,0 +1,197 @@
+{
+  "expectedSource": "d2b06a7360aeda0979c8d71a8e16a732de63c6f0",
+  "sourceVerification": "Deployment source is checked separately; HTTP cases do not prove a Git commit.",
+  "base": "http://127.0.0.1:3051",
+  "project": "emzgyjdasctljwnbcuov",
+  "startedAt": "2026-12-14T19:49:16.776Z",
+  "cases": [
+    {
+      "name": "approved_service_response_has_exact_five_fields",
+      "passed": true,
+      "status": 200,
+      "rows": 1
+    },
+    {
+      "name": "real_signin_provider_a",
+      "passed": true
+    },
+    {
+      "name": "verified_session_provider_a",
+      "passed": true
+    },
+    {
+      "name": "verified_profile_role_provider_a",
+      "passed": true
+    },
+    {
+      "name": "real_signin_provider_b",
+      "passed": true
+    },
+    {
+      "name": "verified_session_provider_b",
+      "passed": true
+    },
+    {
+      "name": "verified_profile_role_provider_b",
+      "passed": true
+    },
+    {
+      "name": "real_signin_admin",
+      "passed": true
+    },
+    {
+      "name": "verified_session_admin",
+      "passed": true
+    },
+    {
+      "name": "verified_profile_role_admin",
+      "passed": true
+    },
+    {
+      "name": "real_signin_client",
+      "passed": true
+    },
+    {
+      "name": "verified_session_client",
+      "passed": true
+    },
+    {
+      "name": "verified_profile_role_client",
+      "passed": true
+    },
+    {
+      "name": "real_signin_merchant",
+      "passed": true
+    },
+    {
+      "name": "verified_session_merchant",
+      "passed": true
+    },
+    {
+      "name": "verified_profile_role_merchant",
+      "passed": true
+    },
+    {
+      "name": "fixture_identities_are_distinct",
+      "passed": true
+    },
+    {
+      "name": "booking_target_is_known_classroom_fixture",
+      "passed": true
+    },
+    {
+      "name": "classroom_fixture_present_in_public_response",
+      "passed": true
+    },
+    {
+      "name": "anonymous_cannot_read_drafts",
+      "passed": true
+    },
+    {
+      "name": "provider_can_read_own_drafts",
+      "passed": true,
+      "rows": 1
+    },
+    {
+      "name": "provider_cannot_read_other_drafts",
+      "passed": true
+    },
+    {
+      "name": "anonymous_booking_read_denied",
+      "passed": true,
+      "sqlstate": "42501"
+    },
+    {
+      "name": "client_booking_read_denied",
+      "passed": true
+    },
+    {
+      "name": "provider_admin_route_denied",
+      "passed": true,
+      "status": 403
+    },
+    {
+      "name": "admin_booking_route_allowed",
+      "passed": true,
+      "status": 200,
+      "rows": 3
+    },
+    {
+      "name": "unsigned_service_creation_denied",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "name": "client_service_creation_denied",
+      "passed": true,
+      "status": 403
+    },
+    {
+      "name": "invalid_service_rejected",
+      "passed": true,
+      "status": 400
+    },
+    {
+      "name": "extra_service_field_rejected",
+      "passed": true,
+      "status": 400
+    },
+    {
+      "name": "invalid_booking_rejected",
+      "passed": true,
+      "status": 400
+    },
+    {
+      "name": "new_service_marker_unused",
+      "passed": true
+    },
+    {
+      "name": "new_booking_marker_unused",
+      "passed": true
+    },
+    {
+      "name": "provider_creates_owned_draft",
+      "passed": true,
+      "status": 201
+    },
+    {
+      "name": "created_draft_persisted",
+      "passed": true
+    },
+    {
+      "name": "new_draft_hidden_from_public",
+      "passed": true
+    },
+    {
+      "name": "anonymous_booking_created",
+      "passed": true,
+      "status": 201
+    },
+    {
+      "name": "booking_persisted_without_public_contact_echo",
+      "passed": true
+    }
+  ],
+  "writeAttempts": [
+    {
+      "table": "services",
+      "purpose": "Classroom service check 2026-12-14"
+    },
+    {
+      "table": "bookings",
+      "purpose": "Classroom booking check 2026-12-14"
+    }
+  ],
+  "insertions": [
+    {
+      "table": "services",
+      "purpose": "Classroom service check 2026-12-14"
+    },
+    {
+      "table": "bookings",
+      "purpose": "Classroom booking check 2026-12-14"
+    }
+  ],
+  "status": "passed",
+  "finishedAt": "2026-12-14T19:49:23.454Z"
+}

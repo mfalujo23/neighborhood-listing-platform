@@ -128,7 +128,7 @@ See the adjacent `lab1-evidence/` directory for exact environment, clean-install
 baseline command, development-server, HTTP, authorization, and ignore-check
 output. No command output or deployment result was fabricated.
 
-## Outstanding before a complete Lab 1 submission
+## Remaining verification
 
 - Student review and explanation of the code and verification evidence.
 - Student personal verification of the source, running page, and evidence.
@@ -141,8 +141,7 @@ output. No command output or deployment result was fabricated.
   solo-work exception applied to the remaining collaboration requirements.
 
 The November 18 documentation follow-up changed documentation only. Its link/content checks do not
-represent a new code build, a new deployment, student manual testing, PR review,
-merge, Canvas submission, or instructor credit.
+represent a new code build, a new deployment, student manual testing, or PR review.
 The [documentation check record](lab1-evidence/documentation-followup-checks.json)
 verifies local links, exact retained provider responses, matching prompts,
 unchanged source bytes, and preservation of the earlier team-log byte prefix.

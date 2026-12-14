@@ -1,0 +1,10 @@
+{
+  "commit": "aa09d6df603a21c9805f685ffe69edea01e9a34b",
+  "checkedAt": "2026-12-14T19:56:43.402Z",
+  "errors": [
+    "Enter an email address in the supported format.",
+    "Choose a valid calendar date.",
+    "Describe your request in at least 10 characters."
+  ],
+  "focus": "client_email"
+}

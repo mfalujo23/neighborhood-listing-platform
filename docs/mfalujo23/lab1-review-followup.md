@@ -48,4 +48,4 @@ Anonymous HTTPS probes through Codex returned 200 for the production alias. Its 
 - Review the implementation and explain it in your own words; personally check the page and console.
 - Open the final public deployment in a private browser window. Codex HTTPS requests are anonymous network checks, not a claim that the student used a private browser.
 - In Google AI Studio, save the retained prompt with the title **App Shell Architect**. The repository preserves its exact text and the temporary Gemini response; saving a prompt inside AI Studio is not available through this Codex GitHub/local workflow.
-- Submit the repository, PR, deployment, individual contribution, and evidence links in Canvas. No Canvas submission or instructor credit is claimed.
+- Required evidence: repository, PR, deployment, individual contribution, and verification links.
