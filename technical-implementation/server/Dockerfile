@@ -16,4 +16,4 @@ RUN npm ci --omit=dev
 COPY --from=build /app/server/dist ./dist
 USER node
 EXPOSE 5000
-CMD ["npm", "start"]
+CMD ["node", "dist/server/src/index.js"]

@@ -1,0 +1,142 @@
+{
+  "scope": "Actual local checks after heading-link and image fallback corrections. No Docker or human screen-reader result.",
+  "checks": [
+    {
+      "name": "lint",
+      "directory": ".",
+      "command": "node node_modules/eslint/bin/eslint.js server/src server/test client/src shared --max-warnings 0",
+      "startedAt": "2026-12-14T20:47:48.885999+00:00",
+      "finishedAt": "2026-12-14T20:48:12.416332+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "server-types",
+      "directory": "server",
+      "command": "node node_modules/typescript/bin/tsc --noEmit",
+      "startedAt": "2026-12-14T20:47:48.887001+00:00",
+      "finishedAt": "2026-12-14T20:47:56.579358+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "client-types",
+      "directory": "client",
+      "command": "node node_modules/typescript/bin/tsc --noEmit",
+      "startedAt": "2026-12-14T20:47:48.889011+00:00",
+      "finishedAt": "2026-12-14T20:48:00.085388+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "client-tests",
+      "directory": "client",
+      "command": "node node_modules/vitest/vitest.mjs run",
+      "startedAt": "2026-12-14T20:47:48.890007+00:00",
+      "finishedAt": "2026-12-14T20:48:04.856074+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "server-build",
+      "directory": "server",
+      "command": "node node_modules/typescript/bin/tsc",
+      "startedAt": "2026-12-14T20:48:12.419340+00:00",
+      "finishedAt": "2026-12-14T20:48:18.062492+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "client-build",
+      "directory": "client",
+      "command": "node node_modules/vite/bin/vite.js build",
+      "startedAt": "2026-12-14T20:48:12.419340+00:00",
+      "finishedAt": "2026-12-14T20:48:29.781263+00:00",
+      "exitCode": 0
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "client/src/api.ts",
+      "sha256": "f3db89e3eb038bd7081736cfd9a72ada6d4d7a97d2bfbb7c003b5407854d0dc8"
+    },
+    {
+      "path": "client/src/App.tsx",
+      "sha256": "84f0e8221a1c82892ca9ef8a392b795e7fd23c87de731c391c29ff39c6cde2c9"
+    },
+    {
+      "path": "client/src/components/PropertyCard.tsx",
+      "sha256": "dfb60b338de74f10fa195f49fdf28aa3555de18fb5cd6d75c124aae06dae8e30"
+    },
+    {
+      "path": "client/src/components/PropertyDetails.tsx",
+      "sha256": "e6a09c4e56e77a34fc65489f236ba09872ec5700df14ee5af17fe1e2225b4bdc"
+    },
+    {
+      "path": "client/src/components/SearchFilters.tsx",
+      "sha256": "960a2d84c7affd6b431348deef3bced4afdebb7c5f8012d3c9d28e72c4d3eecc"
+    },
+    {
+      "path": "client/src/components/SponsorBanner.tsx",
+      "sha256": "a9466eda3446b34b1b32da188d13907ee9d35e2d3af901636a70e091d7825918"
+    },
+    {
+      "path": "client/src/main.tsx",
+      "sha256": "775a932d76a0d923982e2af5ab186c11ae8bedc8ebb00396292ff897f7b84f2b"
+    },
+    {
+      "path": "client/src/styles.css",
+      "sha256": "d920a7c22790e7946597cf8acda21e87b9a92a7d5ed3413a256a82833462ab00"
+    },
+    {
+      "path": "client/src/test/AccessibilityReview.test.tsx",
+      "sha256": "377930e989bc6c4d6bc61f4204de8b69a6dfb15b3f69016a7202bbe20c5a8195"
+    },
+    {
+      "path": "client/src/test/App.test.tsx",
+      "sha256": "5204cc8dc630f843040cd609074f8430f9af9a8b7ec67ef22d1a6b7ce6cdfe1d"
+    },
+    {
+      "path": "client/src/test/ChaosRecovery.test.tsx",
+      "sha256": "c20a88e6f310054d19a7d1c180f873f05f0724dc401c9ca38f7921272c93ed15"
+    },
+    {
+      "path": "client/src/test/setup.ts",
+      "sha256": "35119cb0079ba1a312b84de2c5c331d193fc89cb5a791aff6093c92556c46fc0"
+    },
+    {
+      "path": "server/src/app.ts",
+      "sha256": "6d11f4eec18f9adea612b076cdd8bc2f11eda124007517cd0eccfb217433f522"
+    },
+    {
+      "path": "server/src/index.ts",
+      "sha256": "ad2ef76bb537ce0d3e230ed0d9ca527295e6dad778b1350da452dc9477b39bc7"
+    },
+    {
+      "path": "server/src/ingestion/fetchListings.ts",
+      "sha256": "35d34d2586690dc40c3d5cf435a00f368fe5741c66e2f3335c4caa08016bcd05"
+    },
+    {
+      "path": "server/src/ingestion/inspectQueue.ts",
+      "sha256": "758a278de7d509cdfd080c52a75e34f62cb5a30930e8a47c31e0abb4fed9e68b"
+    },
+    {
+      "path": "server/src/ingestion/syncWorker.ts",
+      "sha256": "a41a6de3e0c1ec1d8f0a0c087cb87d7a3304a34ebbb6ac594fde6d2d6958bc1a"
+    },
+    {
+      "path": "server/test/api.test.ts",
+      "sha256": "99d16d512b2982314818d960bce3098952dcdeb44a9169549e1db07488a876ce"
+    },
+    {
+      "path": "server/test/ingestion.test.ts",
+      "sha256": "208b0c94d0462ab30e52d67a42c0d2e4f67a37dcd470d8d8f70c2ae7d986477b"
+    },
+    {
+      "path": "server/test/security.test.ts",
+      "sha256": "3471b1fe1f02f13b2975f9b2e7ab56f833332ca6c448707a9591d6e162776fd4"
+    },
+    {
+      "path": "shared/types.ts",
+      "sha256": "cec61ac0c0247f3da8a74f8b8f1f9a8af52849ae1fba047c14e00db103313429"
+    }
+  ],
+  "passed": true,
+  "clientTests": 21,
+  "corrections": "Verified real heading links, direct load, Back/Forward, excluded-filter detail lookup, safe missing-record message, and focus return after data has rendered. The initial focus races were corrected and the final 21-client-test run passed."
+}

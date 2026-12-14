@@ -28,11 +28,64 @@ beforeEach(() => {
 });
 
 describe('accessibility review regressions', () => {
+  it('reloads a detail link even when the listing is excluded by the current filters', async () => {
+    window.history.replaceState(null, '', '/?minPrice=1000000#property-prop-101');
+    vi.stubGlobal('fetch', vi.fn((url: string) => url.includes('/sponsors') ? response(null, 404)
+      : response(url.includes('minPrice=1000000') ? [] : [{ ...property, price: 789000 }])));
+    render(<App />);
+    const dialog = await screen.findByRole('dialog', { name: property.title });
+    expect(within(dialog).getByText('$789,000')).toBeInTheDocument();
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Close property details' }));
+    expect(window.location.search).toBe('?minPrice=1000000');
+    expect(window.location.hash).toBe('');
+    expect(screen.getByLabelText('Min Price')).toHaveValue('1000000');
+    expect(screen.getByText('No properties match these filters.')).toBeInTheDocument();
+    expect(document.getElementById('main-content')).toHaveFocus();
+  });
+
+  it('explains an unavailable detail link and lets the user clear it', async () => {
+    window.history.replaceState(null, '', '/#property-missing');
+    vi.stubGlobal('fetch', vi.fn((url: string) => url.includes('/sponsors') ? response(null, 404) : response([property])));
+    render(<App />);
+    expect(await screen.findByText('This property is unavailable.')).toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Clear property link' }));
+    expect(window.location.hash).toBe('');
+    expect(screen.queryByText('This property is unavailable.')).not.toBeInTheDocument();
+    expect(document.getElementById('main-content')).toHaveFocus();
+  });
+
+  it('opens a directly loaded property link and clears it on close', async () => {
+    window.history.replaceState(null, '', '/#property-prop-101');
+    vi.stubGlobal('fetch', vi.fn((url: string) => url.includes('/sponsors') ? response(null, 404) : response([property])));
+    render(<App />);
+    const dialog = await screen.findByRole('dialog', { name: property.title });
+    await waitFor(() => expect(within(dialog).getByRole('heading', { name: property.title })).toHaveFocus());
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Close property details' }));
+    expect(window.location.hash).toBe('');
+    expect(screen.getByRole('link', { name: property.title })).toHaveFocus();
+  });
+
+  it('uses a real heading link and follows browser Back and Forward', async () => {
+    vi.stubGlobal('fetch', vi.fn((url: string) => url.includes('/sponsors') ? response(null, 404) : response([property])));
+    render(<App />);
+    const link = await screen.findByRole('link', { name: property.title });
+    expect(link).toHaveAttribute('href', '#property-prop-101');
+    await userEvent.click(link);
+    expect(window.location.hash).toBe('#property-prop-101');
+    expect(screen.getByRole('dialog', { name: property.title })).toBeInTheDocument();
+    window.history.back();
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    expect(link).toHaveFocus();
+    window.history.forward();
+    expect(await screen.findByRole('dialog', { name: property.title })).toBeInTheDocument();
+  });
+
   it('handles Tab and Escape even when focus leaves the dialog', async () => {
     const user = userEvent.setup();
     vi.stubGlobal('fetch', vi.fn((url: string) => url.includes('/sponsors') ? response(null, 404) : response([property])));
     render(<App />);
-    const trigger = await screen.findByRole('button', { name: property.title });
+    const trigger = await screen.findByRole('link', { name: property.title });
     await user.click(trigger);
     const dialog = screen.getByRole('dialog', { name: property.title });
     const heading = within(dialog).getByRole('heading', { name: property.title });
@@ -53,12 +106,12 @@ describe('accessibility review regressions', () => {
     vi.stubGlobal('fetch', vi.fn((url: string) => url.includes('/sponsors') ? response(null, 404)
       : response(url.includes('minPrice=1000000') ? [] : [property])));
     render(<App />);
-    const trigger = await screen.findByRole('button', { name: property.title });
+    const trigger = await screen.findByRole('link', { name: property.title });
     fireEvent.change(screen.getByLabelText('Min Price'), { target: { value: '1000000' } });
     fireEvent.click(trigger);
     await waitFor(() => expect(trigger.isConnected).toBe(false));
     const dialog = screen.getByRole('dialog', { name: property.title });
-    expect(within(dialog).getByRole('heading', { name: property.title })).toHaveFocus();
+    await waitFor(() => expect(within(dialog).getByRole('heading', { name: property.title })).toHaveFocus());
     await user.keyboard('{Escape}');
     expect(document.getElementById('main-content')).toHaveFocus();
     expect(screen.getByLabelText('Min Price')).toHaveValue('1000000');

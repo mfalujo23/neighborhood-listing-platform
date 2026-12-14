@@ -1,6 +1,6 @@
 {
-  "startedAt": "2026-12-14T20:17:22.1375925Z",
-  "exitCode": 0,
   "command": "node node_modules/typescript/bin/tsc --noEmit",
-  "finishedAt": "2026-12-14T20:17:34.4522677Z"
+  "finishedAt": "2026-12-14T20:26:53.1208702Z",
+  "startedAt": "2026-12-14T20:26:46.6098725Z",
+  "exitCode": 0
 }

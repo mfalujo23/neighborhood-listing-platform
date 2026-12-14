@@ -1,10 +1,12 @@
 {
   "recordedAt": "2026-12-14T20:07:59.475713+00:00",
   "runtime": "Technical Express/Vite preview with disposable PGlite, not Docker.",
-  "scope": "Technical stack browser observations.",
+  "scope": "Shared client only, observed in the Technical preview. Hardened backend/runtime not browser-tested.",
   "keyboardFiltersFavorites": "Passed; see initial receipt. Its initial grid failure is preserved.",
   "responsiveLayout": "Passed at 1280, 768, 375 and 320 CSS pixels after portable configuration fix.",
   "imageDescriptions": "Corrected in the sample seeds and matching fixture; confirmed in the browser.",
   "screenReaderVerified": false,
-  "dockerVerified": false
+  "dockerVerified": false,
+  "reviewFixesReceipt": "model-fixes-browser.json",
+  "reviewFixesScope": "Technical preview: dialog keyboard/focus loss, stable Save label and320x480 narrow dialog passed. Not a hardened backend or screen-reader test."
 }

@@ -1,0 +1,61 @@
+{
+  "checkedAt": "2026-12-14T20:18:31.159Z",
+  "runtime": "Local Express/Vite with disposable sample data; not Docker",
+  "checks": [
+    {
+      "check": "Space opens the details button and focuses heading",
+      "observed": {
+        "activeId": "details-title",
+        "activeTag": "H2",
+        "modal": "true"
+      }
+    },
+    {
+      "check": "Tab moves to close button",
+      "observed": "Close property details"
+    },
+    {
+      "check": "Escape closes after backdrop click and restores property button",
+      "observed": {
+        "activeTag": "BUTTON",
+        "activeText": "Mid-Century Modern Villa",
+        "dialogs": 0
+      }
+    },
+    {
+      "check": "Favorite toggle keeps visible and accessible Save label",
+      "observed": {
+        "name": "Save 1428 Elm Avenue to favorites",
+        "pressed": "false",
+        "text": "♡ Save"
+      }
+    },
+    {
+      "check": "Selected favorite keeps Save label with pressed state",
+      "observed": {
+        "name": "Save 1428 Elm Avenue to favorites",
+        "pressed": "true",
+        "text": "♥ Save"
+      }
+    },
+    {
+      "check": "Initial narrow-viewport attempt did not apply (observed 1280px); retest required",
+      "observed": {
+        "documentWidth": 1280,
+        "focus": "details-title",
+        "headingTop": 182.359375,
+        "viewportWidth": 1280
+      }
+    },
+    {
+      "check": "Verified 320x480 viewport opens dialog at heading without horizontal overflow",
+      "observed": {
+        "documentWidth": 320,
+        "focus": "details-title",
+        "headingTop": 48,
+        "viewportHeight": 480,
+        "viewportWidth": 320
+      }
+    }
+  ]
+}

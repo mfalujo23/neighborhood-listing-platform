@@ -1,0 +1,6 @@
+{
+  "finishedAt": "2026-12-14T20:18:31.3717984Z",
+  "exitCode": 0,
+  "command": "node node_modules/eslint/bin/eslint.js server/src server/test client/src shared --max-warnings 0",
+  "startedAt": "2026-12-14T20:18:03.2619238Z"
+}

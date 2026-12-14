@@ -1,43 +1,37 @@
-# Technical Implementation
+# Security & Production Hardening Audit
+# Chaos & Resilience Testing
 
 Michael Falujo
 
-PostgreSQL, an Express API and a React/TypeScript client for the professor's property and sponsor examples. These are classroom records, not verified listings or financial offers.
+This Express, PostgreSQL and React application preserves the professor's three sample properties and sponsor. These are classroom records, not verified offers.
 
-From the repository root, run `cd technical-implementation` before the commands below.
+Only inaccurate image descriptions were corrected to match the sample photos. The shared client passed local browser checks for keyboard navigation, filters, favorites and responsive layout; the hardened runtime, Docker drills and screen-reader checks remain pending.
 
-## Run with Docker
+## Run
 
-1. Copy `.env.example` to `.env` and replace the local password placeholder. Keep `.env` private.
-2. Run `docker compose up --build -d`.
-3. Run `docker compose ps` and `curl -i http://localhost:5000/health`.
-4. Open `http://localhost:3000`. Search by minimum price and property type, open a property, and toggle its favorite button.
+Run these commands from `technical-implementation/` in this repository.
 
-`docker compose down` stops the development stack without deleting its named database volume. Restart with `docker compose up -d`. The seed runs when a new empty database volume is created; it does not overwrite existing records.
+With Node 24 and npm, run `npm ci`, `npm run install:all`, `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`.
 
-The production configuration is `docker compose -f docker-compose.prod.yml up --build -d`, available at `http://localhost:8080`. It builds the API and static client separately; NGINX forwards `/api` requests to the API service.
+For Docker, run `node tools/create-local-env.mjs` once. It creates private random database and admin credentials without printing them or overwriting an existing `.env`. Keep that file out of Git and attachments.
 
-## Source and checks
+Run `docker compose -f docker-compose.prod.yml up --build -d`, then `docker compose -f docker-compose.prod.yml ps`. Open `http://localhost:8080`. The API uses `http://localhost:5000`. Both ports bind only to this computer. PostgreSQL and Redis have no published ports and share a private data network. The API uses `node`; the static client uses unprivileged NGINX.
 
-- `shared/types.ts`: property, sponsor and filter types with response validation.
-- `server/db/init.sql`: the professor's three properties and sponsor; repeatable seed and basic constraints.
-- `server/src/`: database health, parameterized property filters and sponsor API.
-- `client/src/`: semantic cards, sponsored banner, labeled filters, result announcements, favorites and recovery states.
-- `client/Dockerfile*`, `server/Dockerfile*`: development and production builds.
+Development uses `docker compose up --build -d` and port 3000. `docker compose -f docker-compose.prod.yml down` stops production without deleting named data volumes. Restart with `up -d`; do not add `-v` when preserving data.
 
-With Node 24 and npm installed:
+## Security and recovery
 
-```sh
-npm ci
-npm run install:all
-npm run lint
-npm run typecheck
-npm test
-npm run build
-```
+- Helmet protects API responses; NGINX also sets static-page headers.
+- CORS admits the configured frontend origin and requests without Origin; other origins receive 403.
+- API requests are limited to 100 per 15 minutes. Sync allows five requests per hour and requires a private admin key. Forwarded IP headers are not trusted; users behind one local proxy share its allowance.
+- Filters are validated, SQL uses parameters and returns at most 50 properties. JSON is limited to 10 KB. Sync accepts no user-supplied feed URL or payload.
+- Listing failures retain the page and filters with an alert and Retry Connection button. Broken photos use the required gray SVG in a 16:9 box, retain the original alt text and add an unavailable-photo description.
+- BullMQ uses three total attempts, with 2-second and 4-second waits before retries. Failed jobs are retained. Writes use one transaction; failures and empty responses do not delete existing listings.
 
-For a local API without Docker, set `DATABASE_URL` in the private root `.env`, then run `npm --prefix server run dev`. In another terminal, run `npm --prefix client run dev`.
+`RESO_API_BASE_URL` accepts only the local classroom fixture in this version. No licensed MLS/RESO endpoint or token was supplied or tested. A real feed needs a separately verified authorized adapter.
 
-The repository workflow `.github/workflows/technical-implementation.yml` runs this project's source checks and prepared Docker/accessibility checks. The new workflow has not run yet. See `EVIDENCE.md` for actual results and remaining verification.
+See `EVIDENCE.md` for actual results and `DRILLS.md` for remaining container exercises.
 
-Local browser checks passed for keyboard navigation, filters, favorites and responsive layout from 320 to 1280 pixels. Image descriptions were corrected to match the professor's sample photos. Docker, screen-reader, hosted deployment and required review checks remain pending.
+The Security and Chaos workflow runs the source checks and bounded Docker drills in a new GitHub runner project. It saves sanitized logs, browser screenshots, queue timing and full Lighthouse/axe reports. It checks only that temporary stack, not Vercel or Supabase. A configured workflow is not a passing result; the run and its reports must be inspected.
+
+Whole-repository Git-history confirmation remains unresolved because inherited signing/encryption material needs review. A clean source folder does not clear earlier history. No history was rewritten. The real operator/observer screen-reader tasks also remain pending.

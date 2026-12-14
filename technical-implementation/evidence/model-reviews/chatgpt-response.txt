@@ -1,0 +1,308 @@
+Semantic HTML and React Component Review
+Defects
+
+Severity
+
+
+
+File
+
+
+
+Finding
+
+
+
+Smallest fix
+
+
+
+
+Medium
+
+
+
+PropertyCard.tsx
+
+
+
+The property title uses an anchor with a fragment destination that does not exist in the supplied markup. Its actual purpose is to open a modal rather than navigate.
+
+
+
+Replace the anchor with a button type="button" styled as a link. Update the trigger types in App.tsx and PropertyDetails.tsx.
+
+
+
+
+Medium
+
+
+
+PropertyCard.tsx
+
+
+
+The favorite button displays “Saved” when selected, but its accessible name remains “Save [address] to favorites.” The accessible name no longer contains the visible label.
+
+
+
+Use a consistent visible label such as “Save” in both states and retain aria-pressed to communicate selection.
+
+
+
+
+Medium
+
+
+
+PropertyCard.tsx, PropertyDetails.tsx
+
+
+
+The <address> element represents contact information, not an arbitrary property's physical location.
+
+
+
+Replace it with a <p className="property-address"> and update the corresponding CSS selector.
+
+
+
+
+Medium
+
+
+
+App.tsx, PropertyDetails.tsx
+
+
+
+A pending filter request or debounce can remove the original modal trigger while the dialog is open. Calling trigger.focus() on a disconnected element will not restore focus.
+
+
+
+Check trigger.isConnected and provide a fallback focus target, such as the main content element.
+
+
+
+
+Low
+
+
+
+PropertyCard.tsx
+
+
+
+The failed-image placeholder uses the original photo description as its accessible name, masking the visible unavailable-photo message.
+
+
+
+Remove role="img" and aria-label from the fallback so its visible text remains accessible.
+
+
+
+
+Low
+
+
+
+App.tsx
+
+
+
+The session-only favorites notification is dynamically displayed without live-region semantics.
+
+
+
+Keep a persistent role="status" container and conditionally populate its message.
+
+
+
+
+Low
+
+
+
+SearchFilters.tsx
+
+
+
+Reset calls both onChange(defaultFilters) and onReset(). The first schedules a debounced update that the second immediately cancels.
+
+
+
+Call onReset() alone because the parent already resets both draft and applied filters.
+
+
+
+
+Low
+
+
+
+App.tsx
+
+
+
+Favorites are limited to 1,000 entries when read from storage but are not limited when updated. This can produce inconsistent state after reloading if the limit is exceeded.
+
+
+
+Apply a consistent limit when updating favorites, or remove the arbitrary read-time truncation.
+
+Optional improvements
+
+These are improvements or conditional concerns, not confirmed functional failures.
+
+Severity
+
+
+
+File
+
+
+
+Finding
+
+
+
+Smallest fix
+
+
+
+
+Optional
+
+
+
+App.tsx
+
+
+
+The property results section has an accessible name separate from its visible heading.
+
+
+
+Give the Properties heading an ID and reference it using aria-labelledby on the results section.
+
+
+
+
+Optional
+
+
+
+App.tsx
+
+
+
+A property-loading failure updates the polite status region and creates a separate alert, potentially producing redundant announcements.
+
+
+
+Use one live region for the failure announcement while retaining the visible retry panel.
+
+
+
+
+Optional
+
+
+
+App.tsx
+
+
+
+The sponsor error status region is mounted only when an error occurs, which can make announcements unreliable across assistive technologies.
+
+
+
+Keep the status region mounted and update its content.
+
+
+
+
+Optional
+
+
+
+PropertyDetails.tsx
+
+
+
+The Tab handler always redirects focus to the close button. This is sufficient for the current single-button dialog but would prevent access to additional interactive controls.
+
+
+
+Update the focus-trapping logic if more interactive controls are introduced.
+
+
+
+
+Optional
+
+
+
+PropertyDetails.tsx
+
+
+
+Initially focusing the close button may scroll past introductory content when the dialog overflows vertically.
+
+
+
+Consider initially focusing the dialog heading using tabIndex={-1}.
+
+
+
+
+Optional
+
+
+
+SearchFilters.tsx
+
+
+
+Filters automatically apply after 300 milliseconds, while a separate Search button is also provided.
+
+
+
+Add brief instructions explaining that filters update automatically.
+
+
+
+
+Optional
+
+
+
+PropertyCard.tsx, styles.css
+
+
+
+The stretched-link overlay covers the entire card and may interfere with selecting property text.
+
+
+
+Limit the interactive area or remove the overlay if text selection is important.
+
+
+
+
+Optional
+
+
+
+App.tsx
+
+
+
+The inert: '' attribute representation is React-version-sensitive.
+
+
+
+Verify the installed React version and use its supported inert syntax. No runtime defect is established from this source alone.
+
+Review scope: Static source inspection only. No tests, browser sessions, or screen readers were executed as part of this review. The reported passing browser checks and four previously corrected photo descriptions are accepted as supplied, not independently verified.

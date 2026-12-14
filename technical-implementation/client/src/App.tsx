@@ -31,9 +31,61 @@ export function App() {
   const [sponsorRetry, setSponsorRetry] = useState(0);
   const [favorites, setFavorites] = useState<string[]>(readFavorites);
   const [sessionOnly, setSessionOnly] = useState(false);
-  const [selected, setSelected] = useState<{ property: Property; trigger: HTMLButtonElement } | null>(null);
+  const [detailMessage, setDetailMessage] = useState('');
+  const [selected, setSelected] = useState<{ property: Property; trigger: HTMLElement } | null>(null);
   const timer = useRef<number>();
-  const closeDetails = useCallback(() => setSelected(null), []);
+  const closeDetails = useCallback(() => {
+    if (window.location.hash.startsWith('#property-')) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    setDetailMessage('');
+    setSelected(null);
+  }, []);
+
+  useEffect(() => {
+    let controller: AbortController | undefined;
+    function syncDetails() {
+      controller?.abort();
+      setDetailMessage('');
+      let id: string | null = null;
+      if (window.location.hash.startsWith('#property-')) {
+        try { id = decodeURIComponent(window.location.hash.slice('#property-'.length)); }
+        catch { id = null; }
+      }
+      if (!id) { setSelected(null); return; }
+      const requestedId = id;
+      const show = (property: Property | undefined) => {
+        const trigger = document.getElementById(`property-link-${requestedId}`) || document.getElementById('main-content');
+        setSelected((current) => !property ? null : current?.property.id === requestedId ? current
+          : property && trigger ? { property, trigger } : null);
+      };
+      if (loading) return;
+      const property = properties.find((item) => item.id === requestedId);
+      if (property) { show(property); return; }
+      // A shared detail link must still resolve when its listing is outside the current filters.
+      const request = new AbortController();
+      controller = request;
+      const current = () => !request.signal.aborted
+        && window.location.hash === `#property-${encodeURIComponent(requestedId)}`;
+      setDetailMessage('Loading property details…');
+      void getProperties(defaultFilters, request.signal).then((data) => {
+        if (!current()) return;
+        const detail = data.find((item) => item.id === requestedId);
+        show(detail);
+        setDetailMessage(detail ? '' : 'This property is unavailable.');
+      }).catch(() => {
+        if (current()) setDetailMessage('Property details are temporarily unavailable.');
+      });
+    }
+    syncDetails();
+    window.addEventListener('popstate', syncDetails);
+    window.addEventListener('hashchange', syncDetails);
+    return () => {
+      controller?.abort();
+      window.removeEventListener('popstate', syncDetails);
+      window.removeEventListener('hashchange', syncDetails);
+    };
+  }, [properties, loading]);
 
   function apply(value: Filters) {
     window.clearTimeout(timer.current);
@@ -105,6 +157,8 @@ export function App() {
           <p>Explore properties and neighborhood sponsors.</p>
           <p className="muted">Classroom demonstration using the professor’s sample records. Listings and offers are not verified.</p>
         </header>
+        {detailMessage && <div><p role="status">{detailMessage}</p>
+          <button type="button" className="secondary" onClick={() => { closeDetails(); document.getElementById('main-content')?.focus(); }}>Clear property link</button></div>}
         <SearchFilters value={draft} onChange={change} onSubmit={() => apply(draft)}
           onReset={() => { setDraft(defaultFilters); apply(defaultFilters); }} />
         {sponsor && <SponsorBanner key={sponsor.id} sponsor={sponsor} />}
@@ -123,7 +177,11 @@ export function App() {
         <section aria-labelledby="results-title" aria-busy={loading} className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {!loading && !error && properties.map((property) => <PropertyCard key={property.id} property={property}
             favorite={favorites.includes(property.id)} onToggle={toggleFavorite}
-            onOpen={(value, trigger) => setSelected({ property: value, trigger })} />)}
+            onOpen={(value, trigger) => {
+              window.history.pushState(null, '', `#property-${encodeURIComponent(value.id)}`);
+              setDetailMessage('');
+              setSelected({ property: value, trigger });
+            }} />)}
         </section>
       </main>
     </div>

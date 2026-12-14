@@ -1,42 +1,70 @@
-# Technical Implementation Evidence
+# Security & Production Hardening Audit
+# Chaos & Resilience Testing
 
 Michael Falujo
 
-Checked December 14, 2026.
+Local source checks: December 14, 2026.
 
-| Check | Actual result |
+| Check | Observed result |
 | --- | --- |
-| TypeScript, API and client | Passed. |
-| Strict source lint | Passed with zero warnings. |
-| API tests | 11 passed using an actual loopback Express server and disposable PGlite PostgreSQL. |
-| Client tests | 15 passed in jsdom/React Testing Library. |
-| API production compilation | Passed. |
-| Vite production build | Passed; generated JavaScript and CSS are recorded in `client/evidence/build.txt`. |
-| Earlier local browser checkpoint | Keyboard focus, details dialog, favorites, combined filters and empty results passed. Corrected grid showed 3 columns at 1280px, 2 at 768px and 1 at 375/320px, without horizontal overflow. |
-| Sample image descriptions | Four descriptions corrected after viewing the linked photos; the browser confirmed the corrected labels and loaded images. |
-| Dependency audit | npm reported zero vulnerabilities for the final root, API and client dependency sets. This is a dependency advisory check, not a full security audit. |
+| API and client TypeScript | Passed. |
+| Strict source lint | Passed with no warnings. |
+| API, security and ingestion tests | 25 passed against temporary loopback HTTP servers and disposable PGlite databases. |
+| Client tests | 21 passed in jsdom/React Testing Library, including heading-link and review-fix regressions. |
+| API compilation and client production build | Passed. |
+| Shared client in the Technical preview | Keyboard, filters, favorites and corrected responsive layout passed at 320, 375, 768 and 1280 pixels. This was not a browser test of the hardened backend or containers. |
+| Dependency audit | npm reported zero vulnerabilities in the installed sets; this is not a full security audit. |
 
-The API tests verify seed repeatability, database constraints, health, combined filters, empty results, rejected malformed input, sponsor mapping and safe failures. Client tests cover loaded, empty, invalid and failed responses; retry; filter/URL behavior; favorites; and dialog keyboard focus. Exact client command results and hashes are in `client/evidence/client-verification.json`.
+Security tests checked headers, blocked origins, invalid filters, 100 allowed requests then five 429 responses, five admin requests then a 429, missing/wrong keys, oversized JSON and safe queue errors.
 
-The first local HTTP test attempt was blocked by the execution sandbox. The same tests passed after loopback access was allowed. These are local checks, not hosted or Docker results.
+The initial preview grid failure was fixed by using explicit Tailwind configuration paths. Four image descriptions were corrected after viewing the professor's sample photos; the seeds and matching fixture use the same corrected descriptions. The Technical preview confirmed the labels and loaded images. Browser receipts in `evidence/` retain the initial failure and corrected results.
 
-## Required checks still pending
+## Chaos & Resilience Drill Log
 
-- Container build/startup, network health, mounted hot reload and volume persistence have not been executed. The prepared GitHub workflow adds bounded Docker smoke, persistence and accessibility checks; results remain pending until it runs.
-- Actual screen-reader announcements and broken-image fallback dimensions remain unchecked. Local browser results are in `evidence/browser-verification.json`.
-- Lighthouse and axe execution inside Docker, peer review and production deployment/sign-off remain pending. Scanner CI is prepared, not yet verified by a workflow run.
+| Check | Observed result |
+| --- | --- |
+| Controlled upstream HTTP 500 | An actual local server returned 500; sync rejected it and all disposable database rows stayed unchanged. |
+| Invalid, duplicate and oversized responses | Rejected before writes. |
+| Empty upstream | Existing rows stayed unchanged. |
+| Failed transaction | A later invalid update rolled back the whole batch, including an earlier valid update. |
+| Client outage/retry | Mocked HTTP test passed: loaded cards, later 503 alert with filters retained, then keyboard retry restored cards. This is not a stopped-container test. |
+| Broken/repaired image | Component tests check the original alt text, visible SVG failure message, accessible unavailable description and recovery after a repaired URL. Rendered fallback dimensions remain to be checked. |
+| BullMQ retries | Settings verified by unit test. Actual Redis execution, 2/4-second timing and failed-job retention evidence remain pending. |
+| Docker database disconnect/restart | Pending container execution and browser observation. |
 
-No participant testing, partner contribution or completed deployment is claimed.
+### Screen-reader defense
 
-## Implementation decisions
+Automated DOM tests do not replace the required real operator and observer.
 
-- Kept the professor's sample records and URLs, correcting only four inaccurate image descriptions after viewing the photos. The page identifies the records as classroom examples.
-- The first preview had no responsive grid because Tailwind looked for configuration in the launch directory. Explicit configuration paths and relative content paths fixed it; the failed and corrected observations are retained in `evidence/`.
-- Used one shared contract, parameterized queries, safe errors and response validation.
-- Kept shared source inside each Docker build context and used the correct compiled API entry path.
-- Used a same-origin `/api` proxy so browser requests work with Docker service names without exposing database settings to the client.
-- Replaced the tutorial's vulnerable Vite/Vitest tooling with patched compatible versions. The initial install reported six advisories; the final install reported none. React 18 and Tailwind 3 remain as in the tutorial.
+| Required task | Result |
+| --- | --- |
+| Landmark navigation | Pending. |
+| Filter labels and submit control | Pending. |
+| Sponsored label and CTA announcement | Pending. |
+| Property price, title, address and facts | Pending. |
+| Favorite toggle announcement | Pending. |
 
-AI assistance was used to prepare code and tests. Accepted changes are listed above; unchecked casts, raw database error exposure and unsupported test/deployment claims were rejected. ChatGPT and Gemini source reviews were completed. Their prompts, responses and decision notes are being added to this draft; they are not runtime or screen-reader test results.
+### Other required evidence
 
-The latest source review corrected semantic controls, labels and focus behavior. Fifteen client tests, types, lint and build passed; see `evidence/review-change-checks.json`. The latest browser evidence update and the first Docker workflow run are pending.
+- Docker build/startup, API/client `whoami`, network isolation and container curl/rate-limit checks remain pending.
+- This stack is prepared on a separate repository branch. Its Docker workflow has not yet run. Targeted checks found no tracked root/nested `.env` and no commits matching `postgres_secure_pass`; those searches do not confirm the entire history. Whole-repository Git-history confirmation remains unresolved because inherited signing/encryption material needs review; a clean new source folder does not clear that history. No history was rewritten.
+- Private credentials are generated only when `tools/create-local-env.mjs` runs; none are included here.
+- No real RESO feed, hosted deployment, human test or team contribution is claimed.
+
+The prepared workflow uses only a new GitHub runner Compose project, randomized temporary credentials and the professor's sample records. It will collect actual headers, origin/input/rate checks, private-network inspection, stopped-database browser retry, image fallback, BullMQ retry timing and full Lighthouse/axe reports. These checks remain pending until that run succeeds; Technical Implementation's earlier container result is not evidence for this hardened version.
+
+Exact source hashes and local command results are in `evidence/hardening-local-verification.json` and `client/evidence/client-verification.json`.
+
+## Shared client review corrections
+
+ChatGPT and Google AI Studio (Gemini 4 Hydrogen) reviewed the shared frontend source on December 14, 2026. The exact prompts/responses are in `evidence/model-reviews/`; these reviews did not execute tests or inspect the hardened backend.
+
+Accepted heading-first dialog focus, document-level Tab/Escape, focus fallback after filtering removes the trigger, consistent Save labels, plain property addresses, visible photo-failure text, persistent status messages and a single failure announcement. Reset now uses one callback; saved favorites are no longer silently truncated only when read. Regression tests passed.
+
+Chaos requires the original image alt text to remain intact. For this assignment, the fallback therefore uses the required gray SVG, keeps the original `alt`, and adds an accessible unavailable-photo description. This specific requirement takes priority over the general suggestion to remove the image description; both the failure and original description remain available.
+
+The shared client was retested in the Technical preview: keyboard dialog controls, Escape after lost focus, consistent Save labels and a 320×480 dialog passed. `evidence/model-fixes-browser.json` preserves the earlier resize attempt and successful narrow retest. This is not a browser test of the hardened backend or a screen-reader result.
+
+Kept the required debounce and Search button, stretched card target and working React 18 `inert` behavior. Did not cancel pending filters when opening a dialog because that could leave the form inconsistent with the URL/results. Decorative border/focus suggestions were optional and left unchanged.
+
+The rubric requires heading links. Property titles now link to real fragments, open on direct load and follow browser Back/Forward; closing clears the fragment. This replaces the earlier button interpretation. The final local type, strict-lint, build and 21-client-test results are in `evidence/heading-links-verification.json`.

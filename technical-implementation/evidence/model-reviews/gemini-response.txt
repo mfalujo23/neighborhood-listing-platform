@@ -1,0 +1,105 @@
+Defects
+1. Modal keyboard handling (Escape / Tab) breaks if focus leaves <section>
+
+Severity: High
+
+File: client/src/components/PropertyDetails.tsx
+
+Explanation: onKeyDown is attached to <section className="details-dialog">, while .dialog-backdrop sits outside <section>. If a pointer user clicks the backdrop (or otherwise moves focus outside <section> to document.body), Escape no longer closes the dialog and Tab is no longer trapped inside the modal.
+
+Smallest fix: Attach the Escape and Tab keydown listener to document inside useEffect (and optionally close on backdrop click when event.target === event.currentTarget).
+
+2. Favorite button violates Label in Name (WCAG 2.5.3) when saved
+
+Severity: Medium
+
+File: client/src/components/PropertyCard.tsx
+
+Explanation: When favorite is true, the button visibly reads "Saved", but its aria-label remains `Save ${property.address.street} to favorites`. Because "Saved" is not in the accessible name, voice-control users saying “Click Saved” will not match the button, and screen readers announce "Save … pressed" instead of reflecting the saved state.
+
+Smallest fix: Match aria-label to the visible text, e.g.:
+
+code
+Tsx
+download
+content_copy
+expand_less
+aria-label={favorite ? `Saved ${property.address.street} in favorites` : `Save ${property.address.street} to favorites`}
+3. Property modal trigger uses a fake-hash <a href> instead of a <button>
+
+Severity: Medium
+
+Files: client/src/components/PropertyCard.tsx, client/src/App.tsx, client/src/components/PropertyDetails.tsx, client/src/styles.css
+
+Explanation: <a className="stretched-link" href={#property-${encodeURIComponent(property.id)}}> opens an in-page modal dialog via preventDefault(), and no #property-... element exists in the DOM. Assistive tech announces it as a navigation link rather than a dialog trigger, and browser link actions (e.g., “Open in new tab” or middle-click) navigate to a dead hash without opening details.
+
+Smallest fix: Replace the <a> with <button type="button" className="stretched-link card-title-button" aria-haspopup="dialog" onClick={(event) => onOpen(property, event.currentTarget)}>, update the trigger type from HTMLAnchorElement to HTMLButtonElement, and reset button background/border/padding on .card-title-button.
+
+4. Modal opens with focus on the bottom button inside a scrollable container
+
+Severity: Medium
+
+Files: client/src/components/PropertyDetails.tsx, client/src/styles.css
+
+Explanation: close.current?.focus() focuses <button>Close property details</button> at the end of .details-dialog, which has max-height: 90dvh; overflow-y: auto and no tabIndex. On narrow, zoomed, or short viewports where the dialog scrolls, opening the modal scrolls past the <h2> title, <address>, and <dl> details, drops screen reader users at the end of the dialog, and prevents focusing the scrollable region itself from the top.
+
+Smallest fix: Add tabIndex={-1} and a ref to <section> (or <h2 id="details-title" tabIndex={-1}>) and focus it on mount so scroll and reading order start at the top while Tab moves to/stays on close.current.
+
+5. Dynamically mounted sponsor error uses role="status"
+
+Severity: Low
+
+File: client/src/App.tsx
+
+Explanation: {sponsorError && <div className="error-panel"><p role="status">Sponsor information is temporarily unavailable.</p>...} inserts the role="status" element into the DOM only after an error occurs. Live regions mounted already containing text are not reliably announced across browser/screen-reader combinations.
+
+Smallest fix: Keep a persistent status container in the DOM (populating its text when sponsorError is true), or change the <p> from role="status" to role="alert".
+
+6. Competing live announcements and role="alert" on an interactive error section
+
+Severity: Low
+
+File: client/src/App.tsx
+
+Explanation: When error becomes true, the persistent <p role="status"> updates to "Properties could not be loaded." at the same time <section role="alert" className="error-panel"> mounts with a heading, paragraph, and Retry Connection button. This produces two competing live-region announcements, and role="alert" overrides <section> semantics around an interactive control and heading.
+
+Smallest fix: Remove role="alert" from <section> (give it aria-labelledby on its <h2> instead) and let the persistent results-status live region handle the error announcement, or place role="alert" only on the error <p> if assertive output is needed without duplicating it in status.
+
+7. Broken-image fallback hides “Property Photo Unavailable” from screen readers
+
+Severity: Low
+
+File: client/src/components/PropertyCard.tsx
+
+Explanation: <div role="img" aria-label={property.imageAlt} className="image-fallback">Property Photo Unavailable</div> overrides its visible text with aria-label, so screen readers announce the photo description as if the image loaded rather than "Property Photo Unavailable".
+
+Smallest fix: Remove role="img" and aria-label={property.imageAlt} so the visible fallback text is read, or set aria-label={Property photo unavailable: ${property.imageAlt}}.
+
+8. Debounced filter fetch can unmount the modal’s trigger before close
+
+Severity: Low
+
+Files: client/src/App.tsx, client/src/components/PropertyDetails.tsx
+
+Explanation: Changing a filter schedules a 300ms setTimeout (change in App.tsx). If a user opens a property modal within that 300ms window, the timer fires setProperties([]), detaching trigger from the DOM; closing the modal then calls trigger.focus() on a detached node, dropping focus to document.body.
+
+Smallest fix: Call window.clearTimeout(timer.current) when opening the modal, and in PropertyDetails cleanup fall back to focusing #main-content if !trigger.isConnected.
+
+Optional Suggestions
+
+Auto-apply <select> vs. explicit submit button (client/src/components/SearchFilters.tsx, client/src/App.tsx): onChange auto-searches after 300ms even though a "Search properties" submit button is present. In browsers where Arrow keys on a focused, collapsed <select> immediately fire change events, keyboard users stepping through options can trigger intermediate fetches and "Loading properties…" status announcements. Consider either applying filters only on submit or removing the redundant submit button.
+
+Skip link target vs. label (client/src/App.tsx): <a href="#main-content" className="skip-link">Skip to properties</a> moves focus to <main> above the search filters and sponsor banner. Rename to "Skip to main content" (or add a target on the properties heading if the goal is to bypass filters and sponsor content).
+
+Text selection over stretched card link (client/src/styles.css): .stretched-link::after { inset: 0; } intercepts clicks across the entire card, which prevents pointer users from selecting/copying the price or address. If copying text is desired, scope the trigger to the title/image rather than the full card.
+
+Focus-within ring on pointer clicks (client/src/styles.css): .property-card:focus-within shows the card’s 3px outline even when clicking the Favorite button with a mouse; .property-card:has(:focus-visible) would limit the card ring to keyboard focus in modern browsers. Also, the decorative card border #a3a3a3 on #f7f7f7 is ~2.35:1 contrast; darkening it (e.g., to #737373) would raise visual boundary contrast above 3:1.
+
+edit
+content_copy
+thumb_up
+thumb_down
+more_vert
+12:12 PM
+·
+1m33.8s

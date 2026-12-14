@@ -12,9 +12,12 @@
     "test": "tsx --test test/*.test.ts"
   },
   "dependencies": {
+    "bullmq": "^5.81.6",
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
     "express": "^4.19.2",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
     "pg": "^8.11.5"
   },
   "devDependencies": {
@@ -26,5 +29,7 @@
     "tsx": "^4.7.2",
     "typescript": "^5.4.5"
   },
-  "engines": {"node": ">=24"}
+  "engines": {
+    "node": ">=24"
+  }
 }
