@@ -37,4 +37,5 @@ if (process.argv[1] && relative(root, resolve(process.argv[1])).replaceAll('\\',
   await mkdir(resolve(root, 'config'), { recursive: true })
   await writeFile(resolve(root, 'config/release-source.json'), JSON.stringify(manifest, null, 2) + '\n')
   console.log('Release source digest: ' + manifest.digest)
+  console.log('Release source inputs: ' + JSON.stringify(manifest.files))
 }
