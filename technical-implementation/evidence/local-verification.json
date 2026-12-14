@@ -85,6 +85,25 @@
       "finishedAt": "2026-12-14T20:04:50.6923329Z",
       "command": "node node_modules/vite/bin/vite.js build",
       "startedAt": "2026-12-14T20:04:44.4368253Z"
+    },
+    "reviewFixesLint": {
+      "finishedAt": "2026-12-14T20:18:31.1893885Z",
+      "command": "node node_modules/eslint/bin/eslint.js server/src server/test client/src shared --max-warnings 0",
+      "startedAt": "2026-12-14T20:18:03.2182949Z",
+      "exitCode": 0
+    },
+    "reviewFixesClientTests": {
+      "scope": "React Testing Library in jsdom with mocked HTTP; no screen-reader or Docker execution.",
+      "exitCode": 0,
+      "command": "node node_modules/vitest/vitest.mjs run",
+      "finishedAt": "2026-12-14T20:17:29.1266504Z",
+      "startedAt": "2026-12-14T20:17:11.1104718Z"
+    },
+    "reviewFixesClientBuild": {
+      "command": "node node_modules/vite/bin/vite.js build",
+      "exitCode": 0,
+      "startedAt": "2026-12-14T20:18:13.9080994Z",
+      "finishedAt": "2026-12-14T20:18:36.0481243Z"
     }
   }
 }

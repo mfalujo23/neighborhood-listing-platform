@@ -4,8 +4,6 @@ Michael Falujo
 
 PostgreSQL, an Express API and a React/TypeScript client for the professor's property and sponsor examples. These are classroom records, not verified listings or financial offers.
 
-From the repository root, run `cd technical-implementation` before the commands below.
-
 ## Run with Docker
 
 1. Copy `.env.example` to `.env` and replace the local password placeholder. Keep `.env` private.
@@ -38,6 +36,8 @@ npm run build
 
 For a local API without Docker, set `DATABASE_URL` in the private root `.env`, then run `npm --prefix server run dev`. In another terminal, run `npm --prefix client run dev`.
 
-The repository workflow `.github/workflows/technical-implementation.yml` runs this project's source checks and prepared Docker/accessibility checks. The new workflow has not run yet. See `EVIDENCE.md` for actual results and remaining verification.
+The GitHub workflow runs source checks when this folder is used as a repository root. It has not run remotely. See `EVIDENCE.md` for actual results and remaining verification.
 
-Local browser checks passed for keyboard navigation, filters, favorites and responsive layout from 320 to 1280 pixels. Image descriptions were corrected to match the professor's sample photos. Docker, screen-reader, hosted deployment and required review checks remain pending.
+Local browser checks passed for keyboard navigation, filters, favorites and responsive layout from 320 to 1280 pixels. Image descriptions were corrected to match the professor's sample photos. The required ChatGPT/Gemini source reviews and resulting regression tests are recorded in `EVIDENCE.md`. Docker, screen-reader, mounted hot reload, peer review and project sign-off remain pending.
+
+The project is reviewed in [PR 19](https://github.com/mfalujo23/neighborhood-listing-platform/pull/19) under `technical-implementation/`. This source ZIP runs from its own root.

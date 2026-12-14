@@ -1,0 +1,326 @@
+Review this classroom React/TypeScript property page for accessibility and assistive-technology edge cases. Focus on semantics, labels, live result counts, keyboard/focus behavior, the single-button modal, favorites, responsive reflow, contrast and error states. Do not claim to have executed tests or used a screen reader. Return only concrete findings supported by this source, with severity, file, a short explanation and the smallest fix; distinguish optional suggestions from defects. The sample records and photos are professor-provided; four inaccurate photo descriptions have already been corrected. Actual browser checks passed skip link, modal open/Tab/Escape/focus return, favorites persistence, filters and 320/375/768/1280 reflow.
+
+FILE: client/src/App.tsx
+```
+import { useEffect, useRef, useState } from 'react';
+import { type Property, type Sponsor } from '../../shared/types';
+import { defaultFilters, getProperties, getSponsor, readFilters, syncFilters, type Filters } from './api';
+import { SearchFilters } from './components/SearchFilters';
+import { PropertyCard } from './components/PropertyCard';
+import { PropertyDetails } from './components/PropertyDetails';
+import { SponsorBanner } from './components/SponsorBanner';
+
+const favoriteKey = 'real-estate-favorites';
+
+function readFavorites(): string[] {
+  try {
+    const data: unknown = JSON.parse(localStorage.getItem(favoriteKey) || '[]');
+    return Array.isArray(data) && data.every((item) => typeof item === 'string') ? data.slice(0, 1000) : [];
+  } catch { return []; }
+}
+
+function sameFilters(left: Filters, right: Filters) {
+  return left.minPrice === right.minPrice && left.propertyType === right.propertyType;
+}
+
+export function App() {
+  const [draft, setDraft] = useState<Filters>(readFilters);
+  const [filters, setFilters] = useState<Filters>(readFilters);
+  const [properties, setProperties] = useState<Property[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [retry, setRetry] = useState(0);
+  const [sponsor, setSponsor] = useState<Sponsor | null>(null);
+  const [sponsorError, setSponsorError] = useState(false);
+  const [sponsorRetry, setSponsorRetry] = useState(0);
+  const [favorites, setFavorites] = useState<string[]>(readFavorites);
+  const [sessionOnly, setSessionOnly] = useState(false);
+  const [selected, setSelected] = useState<{ property: Property; trigger: HTMLAnchorElement } | null>(null);
+  const timer = useRef<number>();
+
+  function apply(value: Filters) {
+    window.clearTimeout(timer.current);
+    syncFilters(value);
+    setFilters((previous) => sameFilters(previous, value) ? previous : value);
+  }
+
+  function change(value: Filters) {
+    setDraft(value);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => apply(value), 300);
+  }
+
+  useEffect(() => {
+    const pop = () => {
+      window.clearTimeout(timer.current);
+      const value = readFilters();
+      setDraft(value);
+      setFilters((previous) => sameFilters(previous, value) ? previous : value);
+    };
+    window.addEventListener('popstate', pop);
+    return () => { window.clearTimeout(timer.current); window.removeEventListener('popstate', pop); };
+  }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setLoading(true);
+    setError(false);
+    setProperties([]);
+    syncFilters(filters);
+    void getProperties(filters, controller.signal).then((data) => {
+      if (!controller.signal.aborted) setProperties(data);
+    }).catch(() => {
+      if (!controller.signal.aborted) setError(true);
+    }).finally(() => {
+      if (!controller.signal.aborted) setLoading(false);
+    });
+    return () => controller.abort();
+  }, [filters, retry]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setSponsorError(false);
+    void getSponsor(controller.signal).then((data) => {
+      if (!controller.signal.aborted) setSponsor(data);
+    }).catch(() => {
+      if (!controller.signal.aborted) { setSponsor(null); setSponsorError(true); }
+    });
+    return () => controller.abort();
+  }, [sponsorRetry]);
+
+  useEffect(() => {
+    try { localStorage.setItem(favoriteKey, JSON.stringify(favorites)); setSessionOnly(false); }
+    catch { setSessionOnly(true); }
+  }, [favorites]);
+
+  function toggleFavorite(id: string) {
+    setFavorites((previous) => previous.includes(id) ? previous.filter((item) => item !== id) : [...previous, id]);
+  }
+
+  const status = loading ? 'Loading properties…' : error ? 'Properties could not be loaded.'
+    : `Showing ${properties.length} ${properties.length === 1 ? 'property' : 'properties'} matching your filters.`;
+
+  return <>
+    <div {...(selected ? { inert: '' } : {})} aria-hidden={selected ? true : undefined}>
+      <a href="#main-content" className="skip-link">Skip to properties</a>
+      <main id="main-content" className="page-shell" tabIndex={-1}>
+        <header className="page-header"><h1>Featured Real Estate</h1>
+          <p>Explore properties and neighborhood sponsors.</p>
+          <p className="muted">Classroom demonstration using the professor’s sample records. Listings and offers are not verified.</p>
+        </header>
+        <SearchFilters value={draft} onChange={change} onSubmit={() => apply(draft)}
+          onReset={() => { setDraft(defaultFilters); apply(defaultFilters); }} />
+        {sponsor && <SponsorBanner key={sponsor.id} sponsor={sponsor} />}
+        {sponsorError && <div className="error-panel"><p role="status">Sponsor information is temporarily unavailable.</p>
+          <button type="button" className="secondary" onClick={() => setSponsorRetry((value) => value + 1)}>Retry sponsor</button></div>}
+        <h2 className="results-heading">Properties</h2>
+        <p role="status" aria-live="polite" aria-atomic="true" className="results-status">{status}</p>
+        {sessionOnly && <p className="muted">Favorites are saved for this visit only because browser storage is unavailable.</p>}
+        {error && <section role="alert" className="error-panel"><h2>Service Temporarily Unavailable</h2>
+          <p>We could not load properties. Check your connection and try again.</p>
+          <button type="button" onClick={() => setRetry((value) => value + 1)}>Retry Connection</button></section>}
+        {!loading && !error && properties.length === 0 && <div className="empty-panel"><p>No properties match these filters.</p></div>}
+        <section aria-label="Property results" aria-busy={loading} className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {!loading && !error && properties.map((property) => <PropertyCard key={property.id} property={property}
+            favorite={favorites.includes(property.id)} onToggle={toggleFavorite}
+            onOpen={(value, trigger) => setSelected({ property: value, trigger })} />)}
+        </section>
+      </main>
+    </div>
+    {selected && <PropertyDetails property={selected.property} trigger={selected.trigger} onClose={() => setSelected(null)} />}
+  </>;
+}
+
+```
+
+FILE: client/src/components/PropertyCard.tsx
+```
+import { useEffect, useState } from 'react';
+import { type Property } from '../../../shared/types';
+
+interface Props {
+  property: Property;
+  favorite: boolean;
+  onToggle: (id: string) => void;
+  onOpen: (property: Property, trigger: HTMLAnchorElement) => void;
+}
+
+export function PropertyCard({ property, favorite, onToggle, onOpen }: Props) {
+  const [imageFailed, setImageFailed] = useState(false);
+  useEffect(() => { setImageFailed(false); }, [property.imageUrl]);
+  return (
+    <article className="property-card">
+      <div className="property-image">
+        {imageFailed ? <div role="img" aria-label={property.imageAlt} className="image-fallback">Property Photo Unavailable</div>
+          : <img src={property.imageUrl} alt={property.imageAlt} loading="lazy" width="800" height="450"
+            onError={() => setImageFailed(true)} />}
+      </div>
+      <div className="card-body">
+        <header>
+          <p className="price">{new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(property.price)}</p>
+          <h3><a className="stretched-link" href={`#property-${encodeURIComponent(property.id)}`}
+            onClick={(event) => { event.preventDefault(); onOpen(property, event.currentTarget); }}>{property.title}</a></h3>
+        </header>
+        <address>{property.address.street}<br />{property.address.city}, {property.address.state} {property.address.zipCode}</address>
+        <ul className="property-facts"><li>{property.bedrooms} beds</li><li>{property.bathrooms} baths</li><li>{property.squareFeet.toLocaleString('en-US')} sqft</li></ul>
+        <button type="button" className="favorite secondary" aria-pressed={favorite}
+          aria-label={`Save ${property.address.street} to favorites`} onClick={() => onToggle(property.id)}>
+          <span aria-hidden="true">{favorite ? '♥' : '♡'}</span> {favorite ? 'Saved' : 'Save'}
+        </button>
+      </div>
+    </article>
+  );
+}
+
+```
+
+FILE: client/src/components/PropertyDetails.tsx
+```
+import { useEffect, useRef } from 'react';
+import { type Property } from '../../../shared/types';
+
+export function PropertyDetails({ property, onClose, trigger }: {
+  property: Property;
+  onClose: () => void;
+  trigger: HTMLAnchorElement;
+}) {
+  const close = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    close.current?.focus();
+    const oldOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = oldOverflow; trigger.focus(); };
+  }, [trigger]);
+  return <div className="dialog-backdrop">
+    <section role="dialog" aria-modal="true" aria-labelledby="details-title" className="details-dialog"
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') { event.preventDefault(); onClose(); }
+        if (event.key === 'Tab') { event.preventDefault(); close.current?.focus(); }
+      }}>
+      <h2 id="details-title">{property.title}</h2>
+      <address>{property.address.street}<br />{property.address.city}, {property.address.state} {property.address.zipCode}</address>
+      <dl><dt>Price</dt><dd>${property.price.toLocaleString('en-US')}</dd><dt>Bedrooms</dt><dd>{property.bedrooms}</dd>
+        <dt>Bathrooms</dt><dd>{property.bathrooms}</dd><dt>Area</dt><dd>{property.squareFeet.toLocaleString('en-US')} sqft</dd>
+        <dt>Property type</dt><dd>{property.propertyType}</dd></dl>
+      <p className="muted">Professor-provided sample listing for classroom testing.</p>
+      <button ref={close} type="button" onClick={onClose}>Close property details</button>
+    </section>
+  </div>;
+}
+
+```
+
+FILE: client/src/components/SearchFilters.tsx
+```
+import { type FormEvent } from 'react';
+import { defaultFilters, priceChoices, type Filters } from '../api';
+
+interface Props {
+  value: Filters;
+  onChange: (filters: Filters) => void;
+  onSubmit: () => void;
+  onReset: () => void;
+}
+
+export function SearchFilters({ value, onChange, onSubmit, onReset }: Props) {
+  function submit(event: FormEvent) { event.preventDefault(); onSubmit(); }
+  return (
+    <form role="search" aria-label="Property search filters" onSubmit={submit} className="filters">
+      <div>
+        <label htmlFor="min-price">Min Price</label>
+        <select id="min-price" name="minPrice" value={value.minPrice}
+          onChange={(event) => onChange({ ...value, minPrice: event.target.value })}>
+          {priceChoices.map((price) => <option key={price} value={price}>
+            {price === '0' ? 'Any price' : `$${Number(price).toLocaleString('en-US')}`}
+          </option>)}
+        </select>
+      </div>
+      <div>
+        <label htmlFor="property-type">Property Type</label>
+        <select id="property-type" name="propertyType" value={value.propertyType}
+          onChange={(event) => onChange({ ...value, propertyType: event.target.value as Filters['propertyType'] })}>
+          <option value="all">All types</option><option value="single-family">Single-family</option>
+          <option value="condo">Condo</option><option value="townhouse">Townhouse</option>
+        </select>
+      </div>
+      <button type="submit">Search properties</button>
+      <button type="button" className="secondary" onClick={() => { onChange(defaultFilters); onReset(); }}>Reset filters</button>
+    </form>
+  );
+}
+
+```
+
+FILE: client/src/components/SponsorBanner.tsx
+```
+import { useState } from 'react';
+import { type Sponsor } from '../../../shared/types';
+import { safeExternalUrl } from '../api';
+
+export function SponsorBanner({ sponsor }: { sponsor: Sponsor }) {
+  const [imageFailed, setImageFailed] = useState(false);
+  const target = safeExternalUrl(sponsor.targetUrl);
+  return <aside aria-label="Sponsored Content" className="sponsor-banner">
+    {!imageFailed && <img src={sponsor.logoUrl} alt={sponsor.logoAlt} width="64" height="64" onError={() => setImageFailed(true)} />}
+    <div><p className="eyebrow">Sponsored · Classroom example</p><h2>{sponsor.businessName}</h2><p>{sponsor.headline}</p>
+      <p className="muted">Professor-provided sample copy. This is not a verified offer.</p></div>
+    {target && <a href={target} target="_blank" rel="noopener noreferrer" className="button secondary"
+      aria-label={`${sponsor.ctaText}: ${sponsor.businessName} (opens in a new tab)`}>{sponsor.ctaText} <span aria-hidden="true">↗</span></a>}
+  </aside>;
+}
+
+```
+
+FILE: client/src/styles.css
+```
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color: #171717; background: #f7f7f7; font-family: Arial, sans-serif; line-height: 1.5; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, select, .button { font: inherit; min-height: 44px; }
+button, .button { display: inline-flex; align-items: center; justify-content: center; padding: .55rem 1rem; border: 2px solid #171717; border-radius: .35rem; background: #171717; color: white; font-weight: 700; cursor: pointer; }
+.secondary { background: white; color: #171717; }
+button:hover, .button:hover { background: #e5e5e5; color: #171717; }
+a { text-decoration: underline; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid #171717; outline-offset: 4px; }
+.skip-link { position: absolute; top: -100px; left: 1rem; padding: .7rem; background: white; z-index: 20; }
+.skip-link:focus { top: .5rem; }
+.page-shell { max-width: 1200px; margin: auto; padding: 2rem 1rem 4rem; }
+.page-header { margin-bottom: 1.5rem; }
+h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.2; font-weight: 700; margin-bottom: .5rem; }
+h2 { font-size: 1.35rem; line-height: 1.3; font-weight: 700; }
+h3 { font-size: 1.15rem; line-height: 1.35; font-weight: 700; }
+.muted { color: #525252; font-size: .9rem; }
+.filters { display: flex; align-items: end; flex-wrap: wrap; gap: 1rem; padding: 1.25rem; background: white; border: 1px solid #a3a3a3; border-radius: .5rem; }
+.filters label { display: block; font-weight: 700; margin-bottom: .3rem; }
+.filters select { min-width: 12rem; max-width: 100%; border: 1px solid #525252; border-radius: .25rem; padding: .55rem 2rem .55rem .5rem; background: white; color: inherit; }
+.sponsor-banner { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; margin: 1.5rem 0; padding: 1.25rem; border: 2px solid #525252; border-radius: .5rem; background: white; }
+.sponsor-banner > div { flex: 1 1 16rem; }
+.sponsor-banner img { flex: 0 0 64px; object-fit: contain; }
+.eyebrow { font-weight: 700; text-transform: uppercase; font-size: .8rem; letter-spacing: .05em; }
+.results-heading { margin: 1.5rem 0 .25rem; }
+.results-status { min-height: 1.5rem; margin-bottom: 1rem; }
+.property-card { position: relative; min-width: 0; border: 1px solid #a3a3a3; border-radius: .5rem; overflow: hidden; background: white; }
+.property-card:focus-within { outline: 3px solid #171717; outline-offset: 4px; }
+.property-image { aspect-ratio: 16 / 9; background: #e5e5e5; }
+.property-image img { width: 100%; height: 100%; object-fit: cover; }
+.image-fallback { height: 100%; display: flex; align-items: center; justify-content: center; padding: 1rem; text-align: center; }
+.card-body { padding: 1rem; }
+.price { font-size: 1.35rem; font-weight: 700; margin-bottom: .2rem; }
+address { font-style: normal; margin: .75rem 0; overflow-wrap: anywhere; }
+.property-facts { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; padding-left: 1rem; list-style: disc; margin-bottom: 1rem; }
+.stretched-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.favorite { position: relative; z-index: 2; gap: .4rem; }
+.error-panel, .empty-panel { margin: 1rem 0; padding: 1.25rem; border: 2px solid #525252; background: white; border-radius: .5rem; }
+.error-panel button { margin-top: .8rem; }
+.dialog-backdrop { position: fixed; inset: 0; z-index: 10; background: rgb(0 0 0 / .65); display: grid; place-items: center; padding: 1rem; }
+.details-dialog { background: white; border-radius: .5rem; padding: 1.5rem; width: min(100%, 32rem); max-height: 90dvh; overflow-y: auto; }
+.details-dialog dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .5rem; margin: 1rem 0; }
+.details-dialog dt { font-weight: 700; }
+.details-dialog button { margin-top: 1rem; }
+@media (max-width: 480px) { .filters > div, .filters select, .filters button { width: 100%; min-width: 0; } .page-shell { padding-top: 1.25rem; } }
+
+```

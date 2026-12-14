@@ -1,13 +1,13 @@
 {
-  "checkedAt": "2026-12-14T20:18:25.1476450Z",
+  "checkedAt": "2026-12-14T19:41:22.3286007Z",
   "typecheck": "passed",
   "tests": 15,
   "testFiles": 2,
   "build": "passed",
-  "browserVerified": false,
+  "browserVerified": true,
   "dockerVerified": false,
   "limitations": [
-    "Component tests use mocked HTTP. Earlier browser receipts are retained; the latest semantic/focus changes await the browser evidence update.",
+    "Component tests use mocked HTTP responses.",
     "No screen-reader, Docker, hosted deployment or human peer test is claimed."
   ],
   "sourceFiles": [
@@ -28,12 +28,12 @@
       "sha256": "1874295adb189d24a1e8fe6ea629afc38e0463e4ec4dbb3436a3b8792ca87157"
     },
     {
-      "path": "src/App.tsx",
-      "sha256": "153d7d8ba7a2649f3ef95dda2552225269bdceb11f5cfcedd8f6e7b005d346cb"
-    },
-    {
       "path": "src/api.ts",
       "sha256": "f3db89e3eb038bd7081736cfd9a72ada6d4d7a97d2bfbb7c003b5407854d0dc8"
+    },
+    {
+      "path": "src/App.tsx",
+      "sha256": "153d7d8ba7a2649f3ef95dda2552225269bdceb11f5cfcedd8f6e7b005d346cb"
     },
     {
       "path": "src/components/PropertyCard.tsx",
@@ -87,5 +87,10 @@
   "followupRecordedAt": "2026-12-14T20:07:59.475713+00:00",
   "latestBuildReceipt": "build.json",
   "browserEvidence": "../../evidence/browser-verification.json",
-  "browserScope": "Local keyboard, filters, favorites, image labels and responsive layout only."
+  "browserScope": "Local keyboard, filters, favorites, image labels and responsive layout only.",
+  "reviewFixesVerifiedAt": "2026-12-14T20:20:23.216150+00:00",
+  "reviewFixesBrowserStatus": "Passed in the Technical preview; see evidence/model-fixes-browser.json. No screen-reader execution.",
+  "latestTypecheckReceipt": "typecheck.json",
+  "latestTestsReceipt": "tests.json",
+  "reviewFixesBrowserReceipt": "../../evidence/model-fixes-browser.json"
 }

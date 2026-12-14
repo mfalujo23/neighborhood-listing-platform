@@ -6,5 +6,7 @@
   "responsiveLayout": "Passed at 1280, 768, 375 and 320 CSS pixels after portable configuration fix.",
   "imageDescriptions": "Corrected in the sample seeds and matching fixture; confirmed in the browser.",
   "screenReaderVerified": false,
-  "dockerVerified": false
+  "dockerVerified": false,
+  "reviewFixesReceipt": "model-fixes-browser.json",
+  "reviewFixesScope": "Technical preview: dialog keyboard/focus loss, stable Save label and320x480 narrow dialog passed. Not a hardened backend or screen-reader test."
 }
