@@ -5,7 +5,7 @@ Michael Falujo
 
 This Express, PostgreSQL and React application preserves the professor's three sample properties and sponsor. These are classroom records, not verified offers.
 
-Only inaccurate image descriptions were corrected to match the sample photos. The shared client passed local browser checks for keyboard navigation, filters, favorites and responsive layout; the hardened runtime, Docker drills and screen-reader checks remain pending.
+Only inaccurate image descriptions were corrected to match the sample photos. The shared client passed local browser checks for keyboard navigation, filters, favorites and responsive layout; the hardened Docker security and recovery checks passed in GitHub. The real screen-reader test remains pending.
 
 ## Run
 
@@ -30,8 +30,8 @@ Development uses `docker compose up --build -d` and port 3000. `docker compose -
 
 `RESO_API_BASE_URL` accepts only the local classroom fixture in this version. No licensed MLS/RESO endpoint or token was supplied or tested. A real feed needs a separately verified authorized adapter.
 
-See `EVIDENCE.md` for actual results and `DRILLS.md` for remaining container exercises.
+See `EVIDENCE.md` for the passing run and remaining requirements. `DRILLS.md` explains how to reproduce the checks.
 
-The Security and Chaos workflow runs the source checks and bounded Docker drills in a new GitHub runner project. It saves sanitized logs, browser screenshots, queue timing and full Lighthouse/axe reports. It checks only that temporary stack, not Vercel or Supabase. A configured workflow is not a passing result; the run and its reports must be inspected.
+The Security and Chaos workflow runs the source checks and bounded Docker drills in a new GitHub runner project. It saves sanitized logs, browser screenshots, queue timing and full Lighthouse/axe reports. It checks only that temporary stack, not Vercel or Supabase. Run 49389621743 passed; the source and tested merge commits are recorded in `EVIDENCE.md`.
 
 Whole-repository Git-history confirmation remains unresolved because inherited signing/encryption material needs review. A clean source folder does not clear earlier history. No history was rewritten. The real operator/observer screen-reader tasks also remain pending.

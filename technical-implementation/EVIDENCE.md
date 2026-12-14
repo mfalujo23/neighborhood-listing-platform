@@ -1,70 +1,67 @@
-# Security & Production Hardening Audit
-# Chaos & Resilience Testing
+# Security & Production Hardening Audit - Assignment
+# Chaos & Resilience Testing ("Break the System") - Assignment
 
 Michael Falujo
 
-Local source checks: December 14, 2026.
+Verified December 14, 2026 in temporary GitHub runner containers using the professor's sample records.
 
-| Check | Observed result |
+- Source: `3bd16ae33ea5f5875fc7aab9eb19af390e1f4033`.
+- Tested PR merge: `9de1e764e556b610ea403e6db961ccef04ccf7d9`.
+- [Passing run](https://github.com/mfalujo23/neighborhood-listing-platform/actions/runs/49389621743).
+- [Saved reports and screenshots](evidence/ci-49389621743/).
+
+## Security verification
+
+| Check | Actual result |
 | --- | --- |
-| API and client TypeScript | Passed. |
-| Strict source lint | Passed with no warnings. |
-| API, security and ingestion tests | 25 passed against temporary loopback HTTP servers and disposable PGlite databases. |
-| Client tests | 21 passed in jsdom/React Testing Library, including heading-link and review-fix regressions. |
-| API compilation and client production build | Passed. |
-| Shared client in the Technical preview | Keyboard, filters, favorites and corrected responsive layout passed at 320, 375, 768 and 1280 pixels. This was not a browser test of the hardened backend or containers. |
-| Dependency audit | npm reported zero vulnerabilities in the installed sets; this is not a full security audit. |
+| Lint, types and builds | Passed. API/security/ingestion: 25 tests; client: 21 tests; report evaluators: 9 tests. |
+| Non-root users | API: `node`; client: `nginx`. |
+| Database and Redis | No published ports; both use the private internal network. |
+| Headers and CORS | `nosniff`, `SAMEORIGIN`, no `X-Powered-By`; allowed origin 200, blocked origin 403. |
+| Validation and guard | Five invalid filters: 400; missing/wrong admin key: 401; arbitrary sync input: 400; oversized JSON: 413. |
+| Public rate limit | 100 allowed requests, followed by five 429 responses. |
+| Admin rate limit | Five allowed requests, followed by 429. |
+| Credentials | Fresh random CI credentials were masked and removed; none were committed. |
+| Targeted Git checks | No tracked root/nested `.env`; no commit matched `postgres_secure_pass`. These searches do not clear the entire history. |
 
-Security tests checked headers, blocked origins, invalid filters, 100 allowed requests then five 429 responses, five admin requests then a 429, missing/wrong keys, oversized JSON and safe queue errors.
+The actual HTTP probes used Node fetch and assertions. Container users were checked with `whoami`. The separate evidence ZIP includes the original GitHub terminal-log screenshot.
 
-The initial preview grid failure was fixed by using explicit Tailwind configuration paths. Four image descriptions were corrected after viewing the professor's sample photos; the seeds and matching fixture use the same corrected descriptions. The Technical preview confirmed the labels and loaded images. Browser receipts in `evidence/` retain the initial failure and corrected results.
+Whole-repository history review remains incomplete because inherited signing/encryption material needs review. No shared history was rewritten.
 
 ## Chaos & Resilience Drill Log
 
-| Check | Observed result |
+| Check | Actual result |
 | --- | --- |
-| Controlled upstream HTTP 500 | An actual local server returned 500; sync rejected it and all disposable database rows stayed unchanged. |
-| Invalid, duplicate and oversized responses | Rejected before writes. |
-| Empty upstream | Existing rows stayed unchanged. |
-| Failed transaction | A later invalid update rolled back the whole batch, including an earlier valid update. |
-| Client outage/retry | Mocked HTTP test passed: loaded cards, later 503 alert with filters retained, then keyboard retry restored cards. This is not a stopped-container test. |
-| Broken/repaired image | Component tests check the original alt text, visible SVG failure message, accessible unavailable description and recovery after a repaired URL. Rendered fallback dimensions remain to be checked. |
-| BullMQ retries | Settings verified by unit test. Actual Redis execution, 2/4-second timing and failed-job retention evidence remain pending. |
-| Docker database disconnect/restart | Pending container execution and browser observation. |
+| Database disconnect | The database container stopped. The browser retained the header and filters and showed Service Temporarily Unavailable. |
+| Keyboard recovery | After the database restarted, Tab and Enter activated Retry Connection. Three cards returned without a page reload. |
+| Broken photo | A temporary invalid URL displayed the gray SVG with the original alt text and an unavailable-photo description. The 16:9 box stayed aligned with neighboring cards. |
+| Photo restoration | The original URL and rendered image returned. |
+| Browser errors | No unhandled error was recorded during the controlled faults. |
+| Upstream HTTP 500 | Three actual BullMQ attempts; observed waits were 2.142 and 4.021 seconds. The failed job remained in Redis; database rows were unchanged. |
+| Sync recovery | Restoring the local fixture completed a three-record sync. The earlier failed job remained available. |
+| Database recreation | A marker, three properties and one sponsor survived container recreation in the named volume. |
+| Cleanup | Only this new CI project's containers and volumes were removed. |
 
-### Screen-reader defense
+The upstream failure came from the local classroom fixture. No licensed RESO feed, Vercel or Supabase service was changed or tested by this run.
 
-Automated DOM tests do not replace the required real operator and observer.
+## Accessibility
 
-| Required task | Result |
+Full Lighthouse and axe reports are saved with the run. Lighthouse accessibility scored 100. Axe reported zero violations and one incomplete color-contrast rule affecting three heart glyphs. The original report is unchanged. A separate image/source review checked the visible Save labels and specified normal/hover colors at 17.93:1 and 14.23:1; see `contrast-review.json` and its W3C reference.
+
+The required real operator/observer screen-reader test remains unfinished:
+
+| Task | Result |
 | --- | --- |
-| Landmark navigation | Pending. |
-| Filter labels and submit control | Pending. |
-| Sponsored label and CTA announcement | Pending. |
-| Property price, title, address and facts | Pending. |
-| Favorite toggle announcement | Pending. |
+| Landmark navigation | Pending real observation. |
+| Filter labels and submit control | Pending real observation. |
+| Sponsored label and CTA | Pending real observation. |
+| Property price, title, address and facts | Pending real observation. |
+| Favorite toggle announcement | Pending real observation. |
 
-### Other required evidence
+## Required review process
 
-- Docker build/startup, API/client `whoami`, network isolation and container curl/rate-limit checks remain pending.
-- This stack is prepared on a separate repository branch. Its Docker workflow has not yet run. Targeted checks found no tracked root/nested `.env` and no commits matching `postgres_secure_pass`; those searches do not confirm the entire history. Whole-repository Git-history confirmation remains unresolved because inherited signing/encryption material needs review; a clean new source folder does not clear that history. No history was rewritten.
-- Private credentials are generated only when `tools/create-local-env.mjs` runs; none are included here.
-- No real RESO feed, hosted deployment, human test or team contribution is claimed.
+ChatGPT and Google AI Studio (Gemini 4 Hydrogen) reviewed the shared frontend. Prompts and responses are in `evidence/model-reviews/`. These were source reviews, not executed tests.
 
-The prepared workflow uses only a new GitHub runner Compose project, randomized temporary credentials and the professor's sample records. It will collect actual headers, origin/input/rate checks, private-network inspection, stopped-database browser retry, image fallback, BullMQ retry timing and full Lighthouse/axe reports. These checks remain pending until that run succeeds; Technical Implementation's earlier container result is not evidence for this hardened version.
+Accepted heading-first dialog focus, keyboard/Escape handling, stable Save labels, visible failures and persistent status messages. The rubric requires real heading links, so the earlier button suggestion was replaced with fragment links supporting direct load, Back/Forward and Close. A filtered-out detail link now resolves through the existing approved API. Focus returns after the page has rendered. Chaos keeps the original image alt text with its required SVG fallback.
 
-Exact source hashes and local command results are in `evidence/hardening-local-verification.json` and `client/evidence/client-verification.json`.
-
-## Shared client review corrections
-
-ChatGPT and Google AI Studio (Gemini 4 Hydrogen) reviewed the shared frontend source on December 14, 2026. The exact prompts/responses are in `evidence/model-reviews/`; these reviews did not execute tests or inspect the hardened backend.
-
-Accepted heading-first dialog focus, document-level Tab/Escape, focus fallback after filtering removes the trigger, consistent Save labels, plain property addresses, visible photo-failure text, persistent status messages and a single failure announcement. Reset now uses one callback; saved favorites are no longer silently truncated only when read. Regression tests passed.
-
-Chaos requires the original image alt text to remain intact. For this assignment, the fallback therefore uses the required gray SVG, keeps the original `alt`, and adds an accessible unavailable-photo description. This specific requirement takes priority over the general suggestion to remove the image description; both the failure and original description remain available.
-
-The shared client was retested in the Technical preview: keyboard dialog controls, Escape after lost focus, consistent Save labels and a 320×480 dialog passed. `evidence/model-fixes-browser.json` preserves the earlier resize attempt and successful narrow retest. This is not a browser test of the hardened backend or a screen-reader result.
-
-Kept the required debounce and Search button, stretched card target and working React 18 `inert` behavior. Did not cancel pending filters when opening a dialog because that could leave the form inconsistent with the URL/results. Decorative border/focus suggestions were optional and left unchanged.
-
-The rubric requires heading links. Property titles now link to real fragments, open on direct load and follow browser Back/Forward; closing clears the fragment. This replaces the earlier button interpretation. The final local type, strict-lint, build and 21-client-test results are in `evidence/heading-links-verification.json`.
+Earlier local receipts remain as dated checkpoints. Current container results are the run and reports listed above; no participant or screen-reader result is invented.

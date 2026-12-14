@@ -2,7 +2,7 @@
 
 Michael Falujo
 
-Run only against this local classroom stack. Record actual observations in `EVIDENCE.md`; these instructions are not completed test evidence.
+Run only against this local classroom stack. These commands reproduce the checks; the completed December 14 CI results and unfinished human test are recorded in `EVIDENCE.md`.
 
 ## Security
 

@@ -1,0 +1,58 @@
+{
+  "checkedAt": "2026-12-14T20:53:18.912Z",
+  "passed": true,
+  "scope": "Automated Chromium/WebDriver on isolated classroom containers; not a human screen-reader or participant session.",
+  "checks": [
+    {
+      "name": "Initial cards",
+      "passed": true,
+      "detail": {
+        "count": 3
+      }
+    },
+    {
+      "name": "Database outage retains page and labeled filters",
+      "passed": true,
+      "detail": {
+        "alert": "Service Temporarily Unavailable",
+        "staleCards": 0
+      }
+    },
+    {
+      "name": "Keyboard retry restores cards without reload",
+      "passed": true,
+      "detail": {
+        "count": 3,
+        "documentUnchanged": true
+      }
+    },
+    {
+      "name": "Broken photo renders the SVG fallback with its original description",
+      "passed": true,
+      "detail": {
+        "height": 208.859375,
+        "loaded": true,
+        "neighborHeights": [
+          208.859375,
+          208.875
+        ],
+        "width": 371.328125,
+        "originalAltPreserved": true
+      }
+    },
+    {
+      "name": "Original photo URL and rendered image restored",
+      "passed": true,
+      "detail": {
+        "restored": true
+      }
+    },
+    {
+      "name": "No unhandled browser errors during controlled faults",
+      "passed": true,
+      "detail": {
+        "unhandledErrors": 0
+      }
+    }
+  ]
+}

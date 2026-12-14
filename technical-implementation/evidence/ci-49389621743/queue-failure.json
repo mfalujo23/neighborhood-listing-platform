@@ -1,0 +1,12 @@
+{
+  "totalAttempts": 3,
+  "observedRetryWaitsMs": [
+    2142,
+    4021
+  ],
+  "failedJobRetained": true,
+  "reason": "UPSTREAM_HTTP_500",
+  "jobId": "6",
+  "rowsUnchanged": true,
+  "upstream": "Isolated controlled-upstream service, HTTP 500; no real RESO feed."
+}
