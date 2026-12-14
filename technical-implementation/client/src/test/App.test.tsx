@@ -106,11 +106,11 @@ describe('property search', () => {
     expect(fetcher.mock.calls.some(([url]) => url.includes('minPrice=500000'))).toBe(false);
   });
 
-  it('opens details by keyboard at the heading, traps focus and restores the originating button', async () => {
+  it('opens details by keyboard at the heading, traps focus and restores the originating link', async () => {
     const user = userEvent.setup();
     vi.stubGlobal('fetch', vi.fn((url: string) => url.includes('/sponsors') ? response(null, 404) : response([property])));
     render(<App />);
-    const title = await screen.findByRole('button', { name: property.title });
+    const title = await screen.findByRole('link', { name: property.title });
     expect(title).toHaveAttribute('aria-haspopup', 'dialog');
     title.focus();
     await user.keyboard('{Enter}');

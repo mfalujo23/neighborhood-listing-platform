@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
-import { mkdir, writeFile, unlink } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, unlink } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 const project = process.env.COMPOSE_PROJECT_NAME;
@@ -21,11 +21,11 @@ const redact = text => text.replaceAll(password, '[redacted]');
 const childEnv = { ...process.env, DOCKER_CONTEXT: 'default' };
 delete childEnv.DOCKER_HOST;
 
-function command(args, { timeout = 60000, cleanup = false, allowFailure = false, input } = {}) {
+function command(args, { timeout = 60000, cleanup = false, allowFailure = false, input, environment = {} } = {}) {
   const remaining = deadline - Date.now();
   if (!cleanup && remaining <= 0) throw new Error('Container check time budget exceeded.');
   const result = spawnSync('docker', args, {
-    encoding: 'utf8', input, env: childEnv, maxBuffer: 12 * 1024 * 1024,
+    encoding: 'utf8', input, env: { ...childEnv, ...environment }, maxBuffer: 12 * 1024 * 1024,
     timeout: cleanup ? timeout : Math.min(timeout, remaining),
   });
   const output = redact((result.stdout || '') + (result.stderr || ''));
@@ -68,6 +68,193 @@ async function waitForHealth() {
     try { health(); return; } catch { await new Promise(resolve => setTimeout(resolve, 1000)); }
   }
   throw new Error('API did not recover database connectivity.');
+}
+
+async function developmentBrowserProbe() {
+  const assert = (await import('node:assert/strict')).default;
+  const { spawn } = await import('node:child_process');
+  const { readFile, writeFile } = await import('node:fs/promises');
+  const { createHash, randomBytes } = await import('node:crypto');
+  const file = '/probe/App.tsx';
+  const original = await readFile(file);
+  const originalHeading = 'Featured Real Estate';
+  const needle = `<h1>${originalHeading}</h1>`;
+  const source = original.toString('utf8');
+  assert.equal(source.split(needle).length, 2, 'Expected exactly one heading marker target.');
+  const suffix = randomBytes(8).toString('hex');
+  const changedHeading = `${originalHeading} - CI ${suffix}`;
+  const modified = source.replace(needle, `<h1>${changedHeading}</h1>`);
+  const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+  const expires = Date.now() + 90000;
+  const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+  let browserError;
+  const browser = spawn('/usr/bin/chromium', [
+    '--headless', '--no-sandbox', '--disable-dev-shm-usage', '--no-first-run',
+    '--no-default-browser-check', '--disable-background-networking',
+    '--remote-debugging-address=127.0.0.1', '--remote-debugging-port=9222',
+    `--user-data-dir=/tmp/hmr-${suffix}`, 'about:blank',
+  ], { stdio: 'ignore' });
+  browser.on('error', error => { browserError = error; });
+  let socket;
+  let sequence = 0;
+  const pending = new Map();
+  let mainNavigations = 0;
+  let websocketHandshakes = 0;
+  let touched = false;
+  let detail;
+  async function until(task, label, limit = 20000) {
+    const stop = Math.min(expires, Date.now() + limit);
+    let last;
+    while (Date.now() < stop) {
+      if (browserError) throw browserError;
+      try { const result = await task(); if (result) return result; } catch (error) { last = error; }
+      await pause(250);
+    }
+    throw new Error(`${label} timed out${last ? `: ${last.message}` : ''}`);
+  }
+  function call(method, params = {}) {
+    assert.ok(Date.now() < expires, 'Browser probe time budget exceeded.');
+    const id = ++sequence;
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => { pending.delete(id); reject(new Error(`${method} timed out`)); }, 5000);
+      pending.set(id, { resolve, reject, timer });
+      socket.send(JSON.stringify({ id, method, params }));
+    });
+  }
+  async function evaluate(expression) {
+    const result = await call('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
+    if (result.exceptionDetails) throw new Error('Browser evaluation failed.');
+    return result.result.value;
+  }
+  async function headingEquals(value, requireToken = false) {
+    return until(async () => {
+      const state = await evaluate(`({ heading: document.querySelector('h1')?.textContent, token: window.__cisHmrToken })`);
+      if (requireToken) assert.equal(state.token, suffix, 'The document reloaded instead of updating in place.');
+      return state.heading === value && state;
+    }, `Heading ${value}`);
+  }
+  try {
+    const target = await until(async () => {
+      const response = await fetch('http://127.0.0.1:9222/json/list', { signal: AbortSignal.timeout(1500) });
+      return (await response.json()).find(item => item.type === 'page' && item.webSocketDebuggerUrl);
+    }, 'Chromium startup', 15000);
+    socket = new WebSocket(target.webSocketDebuggerUrl);
+    await new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error('Browser connection timed out')), 5000);
+      socket.addEventListener('open', () => { clearTimeout(timer); resolve(); }, { once: true });
+      socket.addEventListener('error', () => { clearTimeout(timer); reject(new Error('Browser connection failed')); }, { once: true });
+    });
+    socket.addEventListener('message', event => {
+      const message = JSON.parse(event.data);
+      if (message.id && pending.has(message.id)) {
+        const item = pending.get(message.id);
+        pending.delete(message.id); clearTimeout(item.timer);
+        if (message.error) item.reject(new Error(message.error.message));
+        else item.resolve(message.result);
+      }
+      if (message.method === 'Page.frameNavigated' && !message.params.frame.parentId) mainNavigations++;
+      if (message.method === 'Network.webSocketHandshakeResponseReceived' && message.params.response.status === 101) websocketHandshakes++;
+    });
+    await call('Page.enable');
+    await call('Runtime.enable');
+    await call('Network.enable');
+    await until(async () => {
+      const response = await fetch('http://127.0.0.1:3000/', { signal: AbortSignal.timeout(1500) });
+      return response.status === 200;
+    }, 'Development frontend startup');
+    await call('Page.navigate', { url: 'http://127.0.0.1:3000/' });
+    await headingEquals(originalHeading);
+    await until(async () => websocketHandshakes > 0, 'Development hot-reload websocket');
+    const properties = await evaluate(`fetch('/api/properties').then(async response => ({ status: response.status, ids: (await response.json()).map(row => row.id).sort() }))`);
+    assert.deepEqual(properties, { status: 200, ids: ['prop-101', 'prop-102', 'prop-103'] });
+    await evaluate(`window.__cisHmrToken = ${JSON.stringify(suffix)}`);
+    const before = mainNavigations;
+    touched = true;
+    await writeFile(file, modified, 'utf8');
+    await headingEquals(changedHeading, true);
+    assert.equal(mainNavigations, before, 'Hot update caused a navigation.');
+    await writeFile(file, original);
+    await headingEquals(originalHeading, true);
+    assert.equal(mainNavigations, before, 'Restoration caused a navigation.');
+    assert.deepEqual(await readFile(file), original, 'Source was not restored byte for byte.');
+    detail = {
+      target: 'http://127.0.0.1:3000/', originalHeading, changedHeading,
+      propertyResponseStatus: properties.status, propertyCount: properties.ids.length,
+      headingUpdatedWithoutReload: true, originalHeadingRestoredWithoutReload: true,
+      sourceSha256Before: hash(original), sourceSha256After: hash(await readFile(file)),
+      additionalNavigations: mainNavigations - before,
+      hotReloadWebsocketObserved: websocketHandshakes > 0,
+    };
+  } finally {
+    if (touched) await writeFile(file, original);
+    for (const item of pending.values()) { clearTimeout(item.timer); item.reject(new Error('Probe closed')); }
+    pending.clear();
+    socket?.close();
+    browser.kill('SIGKILL');
+  }
+  console.log(JSON.stringify(detail));
+}
+
+async function verifyDevelopmentHotReload() {
+  const devProject = `${project}-dev`;
+  const browserName = `${devProject}-browser`;
+  const devCompose = ['compose', '-p', devProject, '-f', 'docker-compose.yml'];
+  const devEnvironment = { POSTGRES_PORT: '0', PORT: '0', CLIENT_PORT: '0', FRONTEND_URL: 'http://127.0.0.1:3000' };
+  const dd = (args, options = {}) => command([...devCompose, ...args], { ...options, environment: devEnvironment });
+  const sourceFile = resolve('client/src/App.tsx');
+  const original = await readFile(sourceFile);
+  let started = false;
+  let browserStarted = false;
+  let cleanupError;
+  try {
+    assert.equal(command(['ps', '--all', '--quiet', '--filter', `label=com.docker.compose.project=${devProject}`]).output.trim(), '', 'Development project already has containers.');
+    assert.equal(command(['volume', 'ls', '--quiet', '--filter', `label=com.docker.compose.project=${devProject}`]).output.trim(), '', 'Development project already has volumes.');
+    assert.equal(command(['ps', '--all', '--quiet', '--filter', `name=^/${browserName}$`]).output.trim(), '', 'Development browser name already exists.');
+    dd(['config', '--quiet']);
+    await writeFile(resolve(reports, 'development-project-created.txt'), devProject + '\n', { flag: 'wx' });
+    started = true;
+    const startup = dd(['up', '--build', '--detach', '--wait', '--wait-timeout', '90'], { timeout: 240000 });
+    await writeFile(resolve(reports, 'development-build.txt'), startup.output);
+    const containerId = dd(['ps', '-q', 'client']).output.trim();
+    const mounts = JSON.parse(command(['inspect', '--format', '{{json .Mounts}}', containerId]).output);
+    assert.ok(mounts.some(mount => mount.Type === 'bind' && mount.Source === resolve('client') && mount.Destination === '/app/client'), 'Development client source is not bind-mounted.');
+    const health = dd(['exec', '-T', 'api', 'node', '--input-type=module', '-e', "const r=await fetch('http://127.0.0.1:5000/health',{signal:AbortSignal.timeout(5000)});if(r.status!==200)process.exit(1);console.log(JSON.stringify(await r.json()));"]);
+    assert.deepEqual(JSON.parse(health.output), { status: 'healthy', database: 'connected' });
+    browserStarted = true;
+    const browser = command(['run', '--rm', '--interactive', '--name', browserName,
+      '--label', `com.docker.compose.project=${devProject}`, '--network', `container:${containerId}`,
+      '--user', `${process.getuid()}:${process.getgid()}`, '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
+      '--memory', '1g', '--cpus', '2', '--env', 'HOME=/tmp',
+      '--mount', `type=bind,src=${sourceFile},dst=/probe/App.tsx`,
+      `${project}-a11y`, 'node', '--input-type=module', '-'], {
+      timeout: 110000,
+      input: `(${developmentBrowserProbe.toString()})().catch(error => { console.error(error.message); process.exitCode = 1; });`,
+    });
+    const detail = JSON.parse(browser.output.trim());
+    assert.deepEqual(await readFile(sourceFile), original, 'Probe did not restore its mounted source.');
+    await writeFile(resolve(reports, 'development-hot-reload.json'), JSON.stringify({ checkedAt: new Date().toISOString(), devProject, ...detail }, null, 2) + '\n');
+    return { devProject, developmentHealth: 'healthy', sourceBindMountVerified: true, ...detail };
+  } finally {
+    // Stop the only writer before restoring the host backup, including timeout failures.
+    if (browserStarted) command(['rm', '--force', browserName], { cleanup: true, allowFailure: true, timeout: 10000 });
+    if (browserStarted) {
+      try {
+        await writeFile(sourceFile, original);
+        assert.deepEqual(await readFile(sourceFile), original, 'Host source restoration failed.');
+      } catch (error) { cleanupError = error; }
+    }
+    if (started) {
+      const status = dd(['ps', '--all', '--format', 'json'], { cleanup: true, allowFailure: true, timeout: 10000 });
+      const logs = dd(['logs', '--no-color', '--timestamps'], { cleanup: true, allowFailure: true, timeout: 10000 });
+      const cleanup = dd(['down', '--volumes', '--timeout', '10'], { cleanup: true, allowFailure: true, timeout: 30000 });
+      // The explicit project uses no external volumes. No global prune or unrelated removal.
+      if (cleanup.exitCode !== 0) cleanupError ||= new Error('Development project cleanup failed.');
+      await writeFile(resolve(reports, 'development-status.json'), status.output);
+      await writeFile(resolve(reports, 'development-logs.txt'), logs.output);
+      await writeFile(resolve(reports, 'development-cleanup.txt'), cleanup.output);
+    }
+    if (cleanupError) throw cleanupError;
+  }
 }
 
 try {
@@ -126,6 +313,7 @@ try {
     await writeFile(resolve(reports, 'scanner-run.txt'), scan.output);
     return { lighthouseAccessibilityMinimum: 90, axeCriticalMaximum: 0 };
   });
+  await record('Development containers and mounted-source hot reload', verifyDevelopmentHotReload);
   passed = true;
 } catch (error) {
   checks.push({ name: 'Container check failure', passed: false, message: redact(error.message) });

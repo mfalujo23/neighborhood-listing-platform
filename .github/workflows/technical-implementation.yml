@@ -69,7 +69,18 @@ jobs:
           [[ "$GITHUB_ACTIONS" == true && "$RUNNER_OS" == Linux ]]
           [[ "$COMPOSE_PROJECT_NAME" =~ ^cis3610-technical-[0-9]+-[0-9]+$ ]]
           docker rm --force "${COMPOSE_PROJECT_NAME}-scanner" 2>/dev/null || true
+          dev_cleanup_status=0
+          if [[ -f ci-results/development-project-created.txt ]]; then
+            read -r created_dev_project < ci-results/development-project-created.txt
+            if [[ "$created_dev_project" == "${COMPOSE_PROJECT_NAME}-dev" ]]; then
+              docker rm --force "${COMPOSE_PROJECT_NAME}-dev-browser" 2>/dev/null || true
+              POSTGRES_PASSWORD=unused-for-cleanup POSTGRES_PORT=0 PORT=0 CLIENT_PORT=0 docker compose -p "${COMPOSE_PROJECT_NAME}-dev" -f docker-compose.yml down --volumes --timeout 10 || dev_cleanup_status=$?
+            else
+              dev_cleanup_status=1
+            fi
+          fi
           POSTGRES_PASSWORD=unused-for-cleanup docker compose -p "$COMPOSE_PROJECT_NAME" -f docker-compose.prod.yml down --volumes --timeout 10
+          [[ "$dev_cleanup_status" == 0 ]]
       - name: Save container logs and scanner reports
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
