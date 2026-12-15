@@ -28,6 +28,19 @@ beforeEach(() => {
 });
 
 describe('accessibility review regressions', () => {
+  it('keeps the full address in one text node on the card and in the dialog', async () => {
+    const user = userEvent.setup();
+    vi.stubGlobal('fetch', vi.fn((url: string) => url.includes('/sponsors') ? response(null, 404) : response([property])));
+    render(<App />);
+    const address = '1428 Elm Avenue, Pasadena, CA 91104';
+    const card = await screen.findByRole('article');
+    expect(within(card).getByText(address).childNodes).toHaveLength(1);
+    within(card).getByRole('link', { name: property.title }).focus();
+    await user.keyboard('{Enter}');
+    const dialog = await screen.findByRole('dialog', { name: property.title });
+    expect(within(dialog).getByText(address).childNodes).toHaveLength(1);
+  });
+
   it('reloads a detail link even when the listing is excluded by the current filters', async () => {
     window.history.replaceState(null, '', '/?minPrice=1000000#property-prop-101');
     vi.stubGlobal('fetch', vi.fn((url: string) => url.includes('/sponsors') ? response(null, 404)
