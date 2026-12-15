@@ -1,9 +1,17 @@
+Contextual Sponsor Matching Engine
+Michael Falujo
 
- RUN  v5.1.0 C:/Users/mfalujo/Documents/Codex/2026-11-18/https-calstatela-instructure-com-https-calstatela/work/neighborhood-listing-platform
+npx vitest run src/test/sponsorMatcher.test.ts src/test/sponsorUrl.test.ts src/test/sponsorActions.test.ts src/test/sponsorRuntime.test.ts
+Test Files  4 passed (4)
+Tests  63 passed (63)
 
+npx tsx scripts/lab6-sponsor-evidence.ts
+90032  Exact ZIP sponsor, disclosed
+90033  Nearby sponsor, disclosed
+90034  House message, no paid sponsor
+Approved redirect 302, ineligible sponsor 404, unsafe stored URL 502.
+Impression fields were sponsor ID, placement, page type and timestamp.
 
- Test Files  4 passed (4)
-      Tests  58 passed (58)
-   Start at  15:23:32
-   Duration  718ms (import 76%, transform 14%, tests 7%, worker 3%)
-
+node scripts/verify-local-sponsors.mjs
+SPONSOR LOCAL POSTGRESQL UUID: C, B, A; pending D excluded; role/privacy/counter checks PASS; real outer and inner EXPLAIN captured.
+SPONSOR LOCAL POSTGRESQL TEXT: C, B, A; pending D excluded; role/privacy/counter checks PASS; real outer and inner EXPLAIN captured.

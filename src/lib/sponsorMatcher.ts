@@ -61,11 +61,11 @@ function compareIds(a: string, b: string): number {
 }
 
 export function explainSponsorEligibility(context: MatchingContext, candidate: SponsorCandidate) {
-  if (!context || !ZIP_PATTERN.test(context.zipCode) || !isValidDateOnly(context.currentDate) || !/^[a-z][a-z0-9_-]{0,79}$/.test(context.placement)) {
+  if (!context || typeof context.zipCode !== 'string' || !ZIP_PATTERN.test(context.zipCode) || !isValidDateOnly(context.currentDate) || typeof context.placement !== 'string' || !/^[a-z][a-z0-9_-]{0,79}$/.test(context.placement)) {
     return { eligible: false, reason: 'invalid_context', geography: 'none' }
   }
   if (!candidate || candidate.approved !== true) return { eligible: false, reason: 'not_approved', geography: 'none' }
-  if (!/^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/.test(candidate.id) || typeof candidate.name !== 'string' || candidate.name.trim() === '') {
+  if (typeof candidate.id !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/.test(candidate.id) || typeof candidate.name !== 'string' || candidate.name.trim() === '') {
     return { eligible: false, reason: 'invalid_identity', geography: 'none' }
   }
   if (candidate.active !== true) return { eligible: false, reason: 'inactive', geography: 'none' }
@@ -76,7 +76,7 @@ export function explainSponsorEligibility(context: MatchingContext, candidate: S
   if (context.currentDate < candidate.startDate || context.currentDate > candidate.endDate) {
     return { eligible: false, reason: 'outside_campaign_dates', geography: 'none' }
   }
-  if (!Object.hasOwn(TIER_RANK, candidate.tier) || !Array.isArray(candidate.zipCodes) || candidate.zipCodes.some((zip) => !ZIP_PATTERN.test(zip))) {
+  if (typeof candidate.tier !== 'string' || !Object.hasOwn(TIER_RANK, candidate.tier) || !Array.isArray(candidate.zipCodes) || candidate.zipCodes.some((zip) => typeof zip !== 'string' || !ZIP_PATTERN.test(zip))) {
     return { eligible: false, reason: 'invalid_campaign_scope', geography: 'none' }
   }
   if (!Number.isFinite(candidate.distanceMiles) || candidate.distanceMiles < 0

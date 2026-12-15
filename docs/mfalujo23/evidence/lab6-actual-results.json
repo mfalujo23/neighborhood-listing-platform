@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-18T23:27:42.567Z",
+  "generatedAt": "2026-12-15T21:01:09.482Z",
   "scope": "Actual local pure-function/Web Response/static-render execution. No Next HTTP server, cloud, sponsor site, or database called by this script.",
   "fixtureProvenance": "Teacher supplied A/B/C/D tier, distance, impressions, approval status and active dates for ZIP 90032. Fixed date, concrete dates, UUIDs, radius, placement and example.com URLs are explicitly chosen fictional fixture details.",
   "audit": {
