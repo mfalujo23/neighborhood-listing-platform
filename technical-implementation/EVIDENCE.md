@@ -69,7 +69,7 @@ One teammate uses only the keyboard with the screen covered. The other records t
 
 On December 15, Tab reached both filters, Search, Reset, the sponsor link, the listing link and Save in order. Space changed the favorite from off to on. It stayed on after a reload. The combined $1,000,000 minimum and Condo filters returned zero homes. Reset restored all three. These checks verified browser behavior only.
 
-Lighthouse scored 100 for accessibility. Axe found zero violations and left one contrast check open. The [contrast review](contrast-review.json) measured 17.93:1 normally and 14.23:1 on hover.
+Lighthouse scored 100 for accessibility. Axe found zero violations and left one contrast check open. The [contrast review](evidence/ci-49389621743/contrast-review.json) measured 17.93:1 normally and 14.23:1 on hover.
 
 ## Required review process
 
