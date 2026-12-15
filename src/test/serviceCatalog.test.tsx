@@ -44,7 +44,7 @@ describe('Mounted services catalog and booking interaction', () => {
     expect(article.querySelector('header h2')?.textContent).toBe(services[0].title)
     expect(article.querySelector('ul')?.textContent).toContain('$75.00')
     expect(article.querySelectorAll('li')).toHaveLength(3)
-    const grid = screen.getByLabelText('Available services')
+    const grid = screen.getByRole('region', { name: 'Available services' })
     for (const token of ['grid-cols-1', 'md:grid-cols-2', 'lg:grid-cols-3']) expect(grid.classList.contains(token)).toBe(true)
   })
   it('fails safely on malformed runtime data instead of calling toFixed on a string', async () => {

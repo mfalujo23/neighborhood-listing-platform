@@ -1,5 +1,7 @@
 node_modules
 .next
+config/release-source.json
+/artifacts/
 
 # Local credentials and environment-specific configuration.
 .env*

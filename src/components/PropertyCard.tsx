@@ -33,7 +33,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
         <button
           type="button"
           aria-pressed={saved}
-          aria-label={`${saved ? 'Remove' : 'Save'} the synthetic listing at ${property.street}${saved ? ' from' : ' to'} favorites`}
+          aria-label={`${saved ? 'Saved to favorites' : 'Save to favorites'}: ${property.street}`}
           onClick={() => setSaved((previous) => !previous)}
           className={styles.button}
         >

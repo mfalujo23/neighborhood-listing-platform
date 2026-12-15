@@ -131,9 +131,9 @@ export default function ServiceCatalog() {
       {!loading && !loadError && services.length === 0 && <p>No approved services are available right now.</p>}
       {bookingMessage && <p role="status" tabIndex={-1} ref={receipt} className="my-4 rounded border border-green-800 bg-white p-4">{bookingMessage}</p>}
       {services.length > 0 && (
-        <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3" aria-label="Available services">
+        <section className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3" aria-label="Available services">
           {services.map((service) => <ServiceCard key={service.id} service={service} onBook={chooseService} disabled={submitting} />)}
-        </div>
+        </section>
       )}
       {selectedService && (
         <section className="booking-panel" aria-labelledby="booking-heading">

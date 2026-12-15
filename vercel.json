@@ -1,0 +1,5 @@
+{
+  "installCommand": "npm ci --ignore-scripts",
+  "name": "neighborhood-listing-platform",
+  "version": 2
+}

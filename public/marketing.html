@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Los Angeles County homes | BarrioList demo</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#151515;background:#fff;font:16px/1.45 Arial,sans-serif}
+body{margin:0}
+header,main{max-width:1160px;width:91%;margin:auto}
+header,.row,.ad,.contact{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{min-height:76px;border-bottom:2px solid;padding-block:12px}
+.brand{font:bold 29px Georgia,serif;letter-spacing:-1.5px}
+.eyebrow,select,label,.tag{font:bold 12px/1.4 Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(32px,5.6vw,62px)/1.11 Georgia,serif;letter-spacing:-.035em;margin:32px 0 8px}
+h2{font:bold 24px/1.22 Georgia,serif;letter-spacing:-.02em}
+h3{font-size:17px}
+p{color:#414141}
+form{display:flex;align-items:end;gap:18px;margin:26px 0 18px;flex-wrap:wrap}
+label{flex:1 1 200px}
+button,select,a{border:1px solid #191919;min-height:44px;border-radius:5px;font:600 15px/1.4 Arial,sans-serif;letter-spacing:normal;text-transform:none;padding:10px 16px;cursor:pointer}
+button,a{background:#171717;color:white;text-align:center;text-decoration:none}
+button:hover,a:hover{background:#383838}
+select{display:block;color:#151515;background:white;font-weight:400;width:100%;margin-top:6px}
+button.alt{color:#151515;background:white}
+button.alt:hover{background:#eee}
+:focus-visible{outline:3px solid #111;outline-offset:4px}
+.ad{background:#f3f3f1;padding:18px 22px;border:1px solid #aaa;border-radius:7px}
+.ad h2{font-size:22px;margin:2px 0}
+.ad>div{flex:1}
+.ad p,.facts{font-size:14px}
+.row{margin:28px 0 15px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+article{border:1px solid #b4b4b4;border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+article[hidden]{display:none}
+.art{position:relative;background:#ebece8}
+.art svg{width:100%;height:auto;display:block}
+.tag{position:absolute;left:14px;top:14px;background:#141414;padding:4px 9px;border-radius:3px;color:white;font-size:11px}
+.info{padding:17px;flex:1;display:flex;flex-direction:column;align-items:start;gap:6px}
+.info button{margin-top:auto;width:100%}
+.facts{padding-bottom:12px}
+.note{margin:22px 0 45px;font-size:14px}
+dialog{width:min(520px,91%);padding:26px;border:1px solid;border-radius:10px;max-height:90vh;overscroll-behavior:contain}
+dialog::backdrop{background:#0009}
+dialog h2{margin:12px 0 4px;font-size:30px}
+dialog h3{margin:16px 0 3px}
+dialog .ad{margin-top:15px;display:block;padding:15px}
+dialog .ad a{display:inline-block;margin-top:10px}
+dialog .contact{gap:10px;flex-wrap:wrap;margin-top:14px}
+dialog .contact button{flex:auto}
+#destination{margin-top:15px}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}form{gap:10px}label{flex-basis:40%}.ad{flex-wrap:wrap}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.brand{font-size:25px}header .eyebrow{font-size:10px;text-align:right}h1{margin-top:22px}
+.ad{padding:16px;gap:11px}.ad>a{width:100%}.ad svg{width:38px}form{margin-top:18px}label{flex-basis:100%}
+form button{width:100%}.row{margin-top:23px;flex-wrap:wrap}.row h2{font-size:21px}.info{padding:15px}dialog{padding:18px}}
+@media(forced-colors:active){article,.ad,.tag{border:1px solid CanvasText}}
+</style>
+</head>
+<body>
+<header><div class="brand">BarrioList</div><span class="eyebrow">Classroom preview</span></header>
+<main>
+<h1>Los Angeles County homes</h1>
+<p>Sample listings and sponsor placements for a class project.</p>
+<form id="filters" aria-label="Filter homes">
+<label>Location
+<select id="place"><option value="">All locations</option><option>Pasadena</option><option>Los Angeles</option><option>Long Beach</option></select>
+</label>
+<label>Maximum price
+<select id="price"><option value="">Any price</option><option value="800000">$800,000</option><option value="1000000">$1,000,000</option><option value="1500000">$1,500,000</option></select>
+</label>
+<button class="alt" type="reset">Reset filters</button>
+</form>
+<aside class="ad" aria-label="Sample header sponsor">
+<svg width="51" height="51" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#181818"/><path d="M9 27 26 12 43 27M16 24V38H36V24M23 38V28H29V38" fill="none" stroke="white" stroke-width="2.2"/></svg>
+<div><span class="eyebrow">Sponsored · Sample lender</span><h2>Plan your home purchase</h2><p>Explore financing steps with the CFPB’s homebuying guide.</p></div>
+<a href="https://www.consumerfinance.gov/owning-a-home/" target="_blank" rel="noopener noreferrer" aria-label="View guide on the CFPB website (opens in a new tab)">View guide ↗</a>
+</aside>
+<div class="row"><h2 id="count" aria-live="polite">Featured homes</h2></div>
+<div class="grid" id="homes" aria-labelledby="count">
+<article data-city="Pasadena" data-price="1250000">
+<div class="art"><span class="tag">Featured</span>
+<svg viewBox="0 0 360 178" aria-hidden="true">
+<rect width="360" height="178" fill="#eeefec"/><circle cx="278" cy="43" r="25" fill="white"/>
+<path d="M0 100L68 56 133 84 206 39 269 71 314 56 360 80V178H0Z" fill="#d0d4d1"/>
+<path d="M0 112Q90 54 150 110T360 81V178H0Z" fill="#afb5af"/>
+<g fill="#fdfdfb" stroke="#161616" stroke-width="2"><path d="M55 92V150H307V85L202 66 123 87Z"/><path d="M24 91H122L202 62 325 84V90L202 68 124 98H24Z" fill="#171717"/>
+<path d="M80 107H156V149H80ZM206 99H288V134H206Z" fill="#444"/><path d="M175 106H194V149H175Z" fill="#333"/></g>
+<path d="M105 107V149M130 107V149M232 99V136M260 99V136" stroke="#fff" stroke-width="2"/>
+<path d="M0 151H360V178H0Z" fill="#e7e6e1"/><path d="M0 151H360M170 151L131 178M195 151L206 178M4 167H136M205 167H360" stroke="#666"/>
+<path d="M0 150Q10 114 30 136Q36 119 55 141Q75 121 91 150ZM250 150Q265 121 279 138Q299 117 311 132Q331 103 360 129V150Z" fill="#343935"/>
+</svg></div>
+<div class="info"><h2>$1,250,000</h2><h3>1428 Elm Avenue</h3><p>Pasadena, CA 91104</p><p class="facts">3 beds · 2 baths · 2,100 sq ft</p><button aria-haspopup="dialog" aria-label="View home at 1428 Elm Avenue">View home</button></div>
+</article>
+<article data-city="Los Angeles" data-price="789000">
+<div class="art"><span class="tag">Featured</span>
+<svg viewBox="0 0 360 178" aria-hidden="true">
+<rect width="360" height="178" fill="#dfe2df"/><path d="M0 85H25V67H54V178H0ZM300 97H326V61H333V51H357V178H300" fill="#afb4b3"/>
+<path d="M53 178V51L131 17 201 33V178ZM211 178V57L271 33 313 45V178Z" fill="#eee" stroke="#111" stroke-width="2"/>
+<path d="M132 18L201 34V178H132ZM271 35L313 46V178H271Z" fill="#343537"/>
+<g stroke="#161716" stroke-width="9" fill="none"><path d="M64 63L121 40M64 87L121 68M64 111L121 96M64 136L121 126M64 160L121 154M220 68L263 54M220 91L263 79M220 114L263 105M220 138L263 132M220 161L263 158"/></g>
+<g stroke="#fff" stroke-width="2" fill="none"><path d="M143 40L192 51M143 68L192 76M143 96L192 102M143 125L192 129M143 155L192 156M281 56L306 62M281 80L306 85M281 106L306 110M281 132L306 135M281 157L306 158"/></g>
+<path d="M76 54V177M95 46V177M113 39V177M238 58V176M253 50V176" stroke="#eee" stroke-width="3"/>
+<path d="M0 133Q17 104 30 126Q52 103 77 142L69 178H0ZM360 138Q344 96 322 123Q297 117 285 146L290 178H360Z" fill="#424744"/>
+</svg></div>
+<div class="info"><h2>$789,000</h2><h3>400 South Spring St #8B</h3><p>Los Angeles, CA 90013</p><p class="facts">1 bed · 1 bath · 950 sq ft</p><button aria-haspopup="dialog" aria-label="View home at 400 South Spring St #8B">View home</button></div>
+</article>
+<article data-city="Long Beach" data-price="915000">
+<div class="art"><span class="tag">Featured</span>
+<svg viewBox="0 0 360 178" aria-hidden="true">
+<rect width="360" height="178" fill="#eeefec"/><circle cx="66" cy="82" r="35" fill="#fff"/>
+<path d="M0 134Q10 77 44 100Q67 57 101 110Q150 66 165 120Q261 71 280 103Q296 52 330 87Q353 67 360 78V178H0Z" fill="#bcc1bb"/>
+<path d="M41 93H303V157H41Z" fill="#f7f7f5" stroke="#111" stroke-width="2"/>
+<path d="M23 96L90 54H263L325 96Z" fill="#333"/>
+<path d="M89 100V155H245V100L165 44Z" fill="white" stroke="#222" stroke-width="2"/>
+<path d="M72 103L165 37 261 103M84 106H250" stroke="#161616" fill="none" stroke-width="7"/>
+<path d="M148 70H181V93H148ZM50 109H77V140H50ZM263 108H292V140H263ZM98 113H235V155H98Z" fill="#474b49"/>
+<path d="M60 110V140M277 108V140M164 70V93M146 80H182M149 123H181V155H149Z" fill="none" stroke="white" stroke-width="2"/>
+<path d="M109 109V156M222 109V156" stroke="white" stroke-width="10"/><path d="M0 156Q10 128 36 144Q50 123 74 151Q106 128 125 156ZM203 156Q228 129 242 145Q255 116 279 145Q311 105 360 146V157Z" fill="#292e2a"/>
+<path d="M0 156H360M128 162H202M121 168H209M114 174H216" stroke="#555" stroke-width="2"/>
+</svg></div>
+<div class="info"><h2>$915,000</h2><h3>2214 Raymond Avenue</h3><p>Long Beach, CA 90806</p><p class="facts">4 beds · 3 baths · 2,450 sq ft</p><button aria-haspopup="dialog" aria-label="View home at 2214 Raymond Avenue">View home</button></div>
+</article>
+</div>
+<p class="note">Classroom demonstration only. No listings, offers or business affiliations are real.</p>
+<noscript>Turn on JavaScript to filter homes and view the contact example.</noscript>
+</main>
+<dialog id="detail" aria-labelledby="address">
+<div class="row" style="margin:0"><span class="eyebrow">Featured property</span><button class="alt" id="close" autofocus>Close</button></div>
+<h2 id="address"></h2><p id="overview"></p>
+<aside class="ad" aria-label="Sample financing sponsor"><span class="eyebrow">Sponsored · Sample lender</span>
+<h3>Explore your financing options</h3>
+<a href="https://www.consumerfinance.gov/owning-a-home/" target="_blank" rel="noopener noreferrer" aria-label="Open the CFPB homebuying guide (opens in a new tab)">Homebuying guide ↗</a></aside>
+<h3 id="agent"></h3>
+<p>Only the listing agent would receive your request.</p>
+<div class="contact"><button id="contact">Contact agent</button></div>
+<div id="options" hidden><div class="contact"><button id="tour" class="alt">Schedule tour</button><button id="message" class="alt">Message agent</button></div></div>
+<p id="destination" role="status"></p>
+</dialog>
+<script>
+const byId = id => document.getElementById(id);
+const homes = Array.from(document.querySelectorAll('article'));
+function refresh() {
+  let count = 0;
+  for (const home of homes) {
+    const city = byId('place').value;
+    const max = Number(byId('price').value);
+    home.hidden = Boolean((city && city !== home.dataset.city) || (max && Number(home.dataset.price) > max));
+    if (!home.hidden) count++;
+  }
+  byId('count').textContent = count ? count + ' featured ' + (count === 1 ? 'home' : 'homes') : 'No matches. Try resetting the filters.';
+}
+byId('filters').addEventListener('change', refresh);
+byId('filters').addEventListener('reset', event => {
+  event.preventDefault();
+  byId('place').value = '';
+  byId('price').value = '';
+  refresh();
+});
+const detail = byId('detail');
+for (const home of homes) {
+  home.querySelector('button').addEventListener('click', () => {
+    byId('address').textContent = home.querySelector('h3').textContent;
+    byId('overview').textContent = home.dataset.city + ' · ' + home.querySelector('h2').textContent + ' · ' + home.querySelector('.facts').textContent;
+    byId('agent').textContent = home.dataset.city + ' sample agent';
+    byId('contact').hidden = false;
+    byId('options').hidden = true;
+    byId('destination').textContent = '';
+    detail.showModal();
+  });
+}
+byId('contact').addEventListener('click', () => {
+  byId('options').hidden = false;
+  byId('contact').hidden = true;
+  byId('tour').focus();
+});
+for (const a of ['message','tour']) {
+  byId(a).addEventListener('click', () => {
+    const action = a === 'tour' ? 'Tour request' : 'Message';
+    byId('destination').textContent = action + ' for ' + byId('address').textContent + ' → ' + byId('agent').textContent + '. Demo only. Nothing was sent.';
+  });
+}
+byId('close').addEventListener('click', () => detail.close());
+refresh();
+</script>
+</body>
+</html>

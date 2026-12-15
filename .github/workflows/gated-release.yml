@@ -1,0 +1,96 @@
+name: Production release
+
+on:
+  push:
+    branches: [fix/release-verification]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cis3610-production-release
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: vars.CIS3610_RELEASE_ENABLED == 'true'
+    uses: ./.github/workflows/deploy.yml
+
+  release:
+    name: Guarded production release
+    needs: verify
+    if: vars.CIS3610_RELEASE_ENABLED == 'true' && github.ref == 'refs/heads/fix/release-verification'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: coursework-production
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    steps:
+      - name: Check out the verified source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '24'
+
+      - name: Download this run's verification evidence
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: release-gates-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/verified/
+
+      - name: Install the pinned deployment tool before authentication
+        run: npm install --prefix "$RUNNER_TEMP/vercel-cli" --ignore-scripts --no-audit --no-fund vercel@65.4.0
+
+      - name: Verify the pinned JavaScript CLI before authentication
+        run: node scripts/release/rollback/cli-preflight.mjs
+
+      - name: Exchange this job's workload identity
+        uses: vercel/authenticate-cli-action@1d60c0e74a487523ecfe0345df7d8045e187d70a # v1.0.0
+        with:
+          team: ${{ vars.VERCEL_TEAM_ID }}
+          policy: ${{ vars.VERCEL_CLI_POLICY_ID }}
+          audience: https://github.com/mfalujo23
+
+      - name: Inspect the existing production deployment without changing it
+        if: vars.CIS3610_RELEASE_MODE == 'cli-diagnostic'
+        run: node scripts/release/rollback/cli-diagnostic.mjs
+        env:
+          CIS3610_RELEASE_ENABLED: ${{ vars.CIS3610_RELEASE_ENABLED }}
+          CIS3610_RELEASE_MODE: ${{ vars.CIS3610_RELEASE_MODE }}
+          CIS3610_PREVIOUS_DEPLOYMENT: ${{ vars.CIS3610_PREVIOUS_DEPLOYMENT }}
+          CIS3610_PREVIOUS_COMMIT: ${{ vars.CIS3610_PREVIOUS_COMMIT }}
+          CIS3610_DIAGNOSTIC_DEPLOYMENT: ${{ vars.CIS3610_DIAGNOSTIC_DEPLOYMENT }}
+          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+          VERCEL_SCOPE: ${{ vars.VERCEL_SCOPE }}
+          GH_READ_TOKEN: ${{ github.token }}
+
+      - name: Stage, verify and release with automatic recovery
+        if: vars.CIS3610_RELEASE_MODE != 'cli-diagnostic'
+        run: node scripts/release/rollback/run.mjs
+        env:
+          CIS3610_RELEASE_ENABLED: ${{ vars.CIS3610_RELEASE_ENABLED }}
+          CIS3610_RELEASE_MODE: ${{ vars.CIS3610_RELEASE_MODE }}
+          CIS3610_PRODUCTION_BRANCH: ${{ vars.CIS3610_PRODUCTION_BRANCH }}
+          CIS3610_PREVIOUS_DEPLOYMENT: ${{ vars.CIS3610_PREVIOUS_DEPLOYMENT }}
+          CIS3610_PREVIOUS_COMMIT: ${{ vars.CIS3610_PREVIOUS_COMMIT }}
+          CIS3610_PREVIOUS_DIGEST: ${{ vars.CIS3610_PREVIOUS_DIGEST }}
+          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+          VERCEL_SCOPE: ${{ vars.VERCEL_SCOPE }}
+          GH_READ_TOKEN: ${{ github.token }}
+
+      - name: Save sanitized release evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: production-release-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/production-release/
+          if-no-files-found: warn
+          retention-days: 14
+
