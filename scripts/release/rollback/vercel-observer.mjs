@@ -81,17 +81,27 @@ export function createVercelObserver(config, { read, now = Date.now }) {
       && (!body.team || body.team.id === config.teamId) && body.plan === 'hobby' && sha.test(commit ?? '')
       && (!body.gitSource?.sha || !body.meta?.githubCommitSha || body.gitSource.sha === body.meta.githubCommitSha)
       && /^[a-z0-9][a-z0-9-]*\.vercel\.app$/.test(body.url ?? ''), 'DEPLOYMENT_IDENTITY_MISMATCH')
+    let unpromoted = body.readyState === 'READY' && body.target === 'production'
+      && body.readySubstate === 'STAGED' && body.autoAssignCustomDomains === false
+    if (unpromoted) {
+      // aliasAssigned covers general deployment aliases, including staged releases.
+      // The public site's actual alias must still belong to another deployment.
+      const alias = await productionAlias()
+      unpromoted = alias.deploymentId !== body.id
+    }
     return { body, normalized: { id: body.id, projectId: body.projectId, commit, ready: body.readyState === 'READY',
-      target: body.target, domainsAssigned: body.readySubstate !== 'STAGED' || body.autoAssignCustomDomains !== false
-        || body.aliasAssigned !== false, url: 'https://' + body.url } }
+      target: body.target, domainsAssigned: !unpromoted, url: 'https://' + body.url } }
   }
   const deployment = async id => (await deploymentData(id)).normalized
-  async function currentProduction() {
+  async function productionAlias() {
     const body = await read('vercel', '/v4/aliases/' + encodeURIComponent(origin.hostname) + query
       + '&projectId=' + encodeURIComponent(config.projectId))
     insist(body?.alias === origin.hostname && body.projectId === config.projectId && identifier.test(body.deploymentId ?? '')
       && !body.redirect && !body.deletedAt && (!body.deployment || body.deployment.id === body.deploymentId), 'PRODUCTION_ALIAS_MISMATCH')
-    return deployment(body.deploymentId)
+    return body
+  }
+  async function currentProduction() {
+    return deployment((await productionAlias()).deploymentId)
   }
   async function controls() {
     const body = await project()
@@ -120,9 +130,8 @@ export function createVercelObserver(config, { read, now = Date.now }) {
         const observed = await deploymentData(row.uid ?? row.id)
         const item = observed.body
         insist(item.readyState === 'READY' && item.target === 'production' && item.readySubstate !== 'ROLLING'
-          && (item.readySubstate === 'PROMOTED' || item.aliasAssigned === true
-            || typeof item.aliasAssigned === 'number' && Number.isFinite(item.aliasAssigned) && item.aliasAssigned > 0
-            || (item.readySubstate === 'STAGED' && item.autoAssignCustomDomains === false && item.aliasAssigned === false)),
+          && (item.readySubstate === 'PROMOTED'
+            || (item.readySubstate === 'STAGED' && !observed.normalized.domainsAssigned)),
         'OTHER_PRODUCTION_PROMOTION_PENDING')
       }
       const next = page.pagination?.next

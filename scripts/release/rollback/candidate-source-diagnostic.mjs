@@ -1,6 +1,18 @@
 const insist = (value, code) => { if (!value) throw new Error(code) }
 const validPath = path => typeof path === 'string' && path.length <= 400 && !/[\\\u0000-\u001f]/.test(path)
   && path.split('/').every(part => part && part !== '.' && part !== '..')
+const knownTypes = ['directory', 'file', 'invalid', 'lambda', 'middleware', 'symlink']
+class TreeDiagnosticError extends Error {
+  constructor(code, node, position) {
+    super(code)
+    this.details = { position, nodeType: knownTypes.includes(node?.type) ? node.type : typeof node?.type,
+      nameType: typeof node?.name, nameLength: typeof node?.name === 'string' ? node.name.length : null,
+      nameHasSlash: typeof node?.name === 'string' && node.name.includes('/'), childrenArray: Array.isArray(node?.children),
+      childrenType: typeof node?.children, childrenCount: Array.isArray(node?.children) ? node.children.length : null,
+      uidType: typeof node?.uid, uidLength: typeof node?.uid === 'string' ? node.uid.length : null }
+  }
+}
+export const sourceTreeFailureDetails = error => error instanceof TreeDiagnosticError ? error.details : undefined
 
 export async function compareCandidateUploads(config, manifest, { read }) {
   insist(/^dpl_[A-Za-z0-9_-]{5,95}$/.test(config.candidateId ?? '')
@@ -18,17 +30,22 @@ export async function compareCandidateUploads(config, manifest, { read }) {
     + '/files?teamId=' + encodeURIComponent(config.teamId))
   let count = 0
   const found = new Map()
-  function walk(nodes, parent = '', depth = 0) {
-    insist(Array.isArray(nodes) && depth < 20, 'DEPLOYMENT_FILE_TREE_INVALID')
-    for (const node of nodes) {
-      insist(++count <= 4000 && typeof node?.name === 'string' && !node.name.includes('/')
-        && validPath(node.name), 'DEPLOYMENT_FILE_TREE_INVALID')
+  const seen = new Set()
+  const nodeTypes = Object.fromEntries(knownTypes.map(type => [type, 0]))
+  function walk(nodes, parent = '', indices = []) {
+    if (!Array.isArray(nodes) || indices.length >= 20) throw new TreeDiagnosticError('DEPLOYMENT_FILE_TREE_INVALID', { children: nodes }, indices)
+    for (const [index, node] of nodes.entries()) {
+      const position = [...indices, index]
+      if (++count > 4000 || typeof node?.name !== 'string' || parent && node.name.includes('/')
+        || !validPath(node.name) || !knownTypes.includes(node.type)) throw new TreeDiagnosticError('DEPLOYMENT_FILE_TREE_INVALID', node, position)
+      nodeTypes[node.type]++
       const path = parent ? parent + '/' + node.name : node.name
-      if (node.type === 'directory') walk(node.children, path, depth + 1)
+      if (seen.has(path)) throw new TreeDiagnosticError('DEPLOYMENT_FILE_TREE_INVALID', node, position)
+      seen.add(path)
+      if (node.type === 'directory') walk(node.children ?? [], path, position)
       else {
-        insist(node.type === 'file' && !found.has(path), 'DEPLOYMENT_FILE_TREE_INVALID')
         // Unknown file contents and identifiers are not requested or reported.
-        found.set(path, node.uid)
+        found.set(path, { type: node.type, uid: node.uid, position })
       }
     }
   }
@@ -42,17 +59,23 @@ export async function compareCandidateUploads(config, manifest, { read }) {
     for (const [path, uid] of entries) found.set(path.slice(4), uid)
     wrapperRemoved = true
   }
-  const missing = [], different = []
+  const missing = [], different = [], unexpectedReviewedTypes = []
   let matched = 0
   for (const [path, file] of expected) {
     if (!found.has(path)) { missing.push(path); continue }
-    const uid = found.get(path)
-    insist(typeof uid === 'string' && /^[a-f0-9]{40}$/.test(uid), 'DEPLOYMENT_FILE_UID_INVALID')
+    const node = found.get(path)
+    if (node.type !== 'file') { unexpectedReviewedTypes.push({ path, type: node.type }); continue }
+    const uid = node.uid
+    if (typeof uid !== 'string' || !/^[a-f0-9]{40}$/.test(uid)) throw new TreeDiagnosticError('DEPLOYMENT_FILE_UID_INVALID', node, node.position)
     if (uid === file.sha1) matched++
     else different.push({ path, expectedUploadSha1: file.sha1, providerUid: uid })
   }
   return { available: true, readOnly: true, scope: 'Provider source-file UID comparison; does not inspect build-time generated files',
     commit: manifest.commit, expectedSourceDigest: manifest.digest, expectedFiles: expected.size,
-    matchedUploadIds: matched, missing, different, allExpectedUploadIdsMatch: matched === expected.size,
-    unreviewedFileCount: [...found.keys()].filter(path => !expected.has(path)).length, wrapperRemoved }
+    matchedUploadIds: matched, missing, different, unexpectedReviewedTypes, allExpectedUploadIdsMatch: matched === expected.size,
+    unreviewedFileCount: [...found.keys()].filter(path => !expected.has(path)).length,
+    unreviewedRuntimeFileCount: [...found.keys()].filter(path => !expected.has(path) && path !== 'config/release-source.json'
+      && (/^(?:src|scripts|config|data|fixtures|public|styles|supabase)\//.test(path)
+        || /^(?:next\.config\..+|.+\.config\.(?:js|mjs|cjs|ts|json)|(?:middleware|proxy)\.(?:js|ts)|vercel\.(?:json|ts|toml)|now\.json)$/.test(path))).length,
+    nodeTypes, wrapperRemoved }
 }

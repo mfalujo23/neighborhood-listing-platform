@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { createJsonReader } from './vercel-observer.mjs'
 import { commandFailureDiagnostic } from './vercel-cli.mjs'
-import { compareCandidateUploads } from './candidate-source-diagnostic.mjs'
+import { compareCandidateUploads, sourceTreeFailureDetails } from './candidate-source-diagnostic.mjs'
 
 const execute = promisify(execFile)
 const text = value => Buffer.isBuffer(value) ? value.toString('utf8') : typeof value === 'string' ? value : ''
@@ -119,16 +119,17 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
       try {
         const manifest = JSON.parse(await readFile(new URL('diagnostic-upload-allowlist.json', import.meta.url), 'utf8'))
         const source = await compareCandidateUploads({ ...config, candidateCommit: result.candidate.commit }, manifest, { read })
-        const { missing, different, ...summary } = source
-        result.sourceComparison = { ...summary, missingCount: missing.length, differentCount: different.length }
-        const differences = [...missing.map(path => ({ path, missing: true })), ...different]
+        const { missing, different, unexpectedReviewedTypes, ...summary } = source
+        result.sourceComparison = { ...summary, missingCount: missing.length, differentCount: different.length, unexpectedTypeCount: unexpectedReviewedTypes.length }
+        const differences = [...missing.map(path => ({ path, missing: true })), ...different, ...unexpectedReviewedTypes]
         for (let start = 0; start < differences.length; start += 12) {
           console.log('Release candidate source differences: ' + JSON.stringify({ start, total: differences.length, files: differences.slice(start, start + 12) }))
         }
       } catch (error) {
         const allowed = ['SOURCE_DIAGNOSTIC_CONFIG_INVALID', 'DEPLOYMENT_FILE_TREE_INVALID', 'DEPLOYMENT_FILE_UID_INVALID',
           'PROVIDER_READ_FAILED', 'PROVIDER_READ_REJECTED', 'PROVIDER_RESPONSE_TOO_LARGE', 'PROVIDER_RESPONSE_INVALID']
-        result.sourceComparison = { available: false, reason: allowed.includes(error.message) ? error.message : 'SOURCE_DIAGNOSTIC_FAILED' }
+        result.sourceComparison = { available: false, reason: allowed.includes(error.message) ? error.message : 'SOURCE_DIAGNOSTIC_FAILED',
+          treeShape: sourceTreeFailureDetails(error) }
       }
     }
   } catch (error) {

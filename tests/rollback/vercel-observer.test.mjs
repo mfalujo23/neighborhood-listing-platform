@@ -76,6 +76,38 @@ test('alias redirect or changed project cannot be reported as current production
   const f = fixture(); f.bodies.alias.redirect = 'other.example'; await assert.rejects(f.observer.currentProduction())
   delete f.bodies.alias.redirect; f.bodies.alias.projectId = 'prj_other'; await assert.rejects(f.observer.currentProduction())
 })
+
+test('a staged deployment can have a general alias while the public site remains on its previous release', async () => {
+  const f = fixture()
+  f.bodies.deployment.aliasAssigned = true
+  f.bodies.alias.deploymentId = 'dpl_previous_coursework'
+  assert.equal((await f.observer.deployment('dpl_test_coursework')).domainsAssigned, false)
+  f.bodies.pending.deployments = [{ id: 'dpl_test_coursework' }]
+  assert.equal((await f.observer.controls()).independentPromotionBlocked, true)
+  f.bodies.alias.deploymentId = 'dpl_test_coursework'
+  assert.equal((await f.observer.deployment('dpl_test_coursework')).domainsAssigned, true)
+  await assert.rejects(f.observer.controls(), /OTHER_PRODUCTION_PROMOTION_PENDING/)
+})
+
+test('general alias success cannot bypass unknown or automatic-promotion state', async () => {
+  for (const change of [{ autoAssignCustomDomains: true }, { autoAssignCustomDomains: undefined },
+    { readySubstate: undefined }, { readySubstate: 'ROLLING' }, { readyState: 'BUILDING' }]) {
+    const f = fixture()
+    Object.assign(f.bodies.deployment, { aliasAssigned: true }, change)
+    f.bodies.alias.deploymentId = 'dpl_previous_coursework'
+    f.bodies.pending.deployments = [{ id: 'dpl_test_coursework' }]
+    assert.equal((await f.observer.deployment('dpl_test_coursework')).domainsAssigned, true)
+    await assert.rejects(f.observer.controls(), /OTHER_PRODUCTION_PROMOTION_PENDING/)
+  }
+})
+
+test('staged readiness is not accepted if the current public alias cannot be verified', async () => {
+  for (const change of [{ projectId: 'other_project' }, { redirect: 'https://elsewhere.example' }, { deletedAt: 1 }]) {
+    const f = fixture()
+    Object.assign(f.bodies.alias, change)
+    await assert.rejects(f.observer.deployment('dpl_test_coursework'), /PRODUCTION_ALIAS_MISMATCH/)
+  }
+})
 test('GET transport fixes hosts, refuses redirects and does not return credential-bearing errors', async () => {
   const calls = []
   const read = createJsonReader({ vercelToken: 'test-credential-only', githubToken: 'test-github-only', fetchImpl: async (url, options) => {
