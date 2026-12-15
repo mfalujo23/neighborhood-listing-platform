@@ -1,7 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { createVercelCommands, createExecRunner, stageArguments, parseStagedOutput, commandFailureDiagnostic } from '../../scripts/release/rollback/vercel-cli.mjs'
-import { resolve } from 'node:path'
+import { createVercelCommands, createExecRunner, stageArguments, parseStagedOutput, commandFailureDiagnostic, verifyCliStartup } from '../../scripts/release/rollback/vercel-cli.mjs'
+import { resolve, join } from 'node:path'
+import { mkdtemp, writeFile, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
 
 test('CLI command contract uses only exact promotion/rollback targets and status checks', async () => {
   const calls = []; const cli = createVercelCommands({ scope: 'mfalujo23', projectName: 'neighborhood-listing-platform' }, async args => { calls.push(args) })
@@ -61,6 +63,58 @@ test('transport uses bounded argument arrays and returns only the API-verifiable
   assert.deepEqual(calls[0][1], [resolve('test-cli.mjs'), ...args])
   assert.equal(calls[0][2].shell, false)
   assert.equal(calls[0][2].timeout, 600000)
+  assert.equal(calls[0][2].env.VERCEL_CLI_USE_NATIVE_BINARY, '0')
+})
+
+test('pinned startup checks metadata and version without authentication or native dispatch', async () => {
+  const packageRoot = await mkdtemp(join(tmpdir(), 'coursework-cli-startup-'))
+  try {
+    await writeFile(join(packageRoot, 'package.json'), JSON.stringify({ name: 'vercel', version: '65.4.0', bin: { vercel: './dist/vc.js' } }))
+    const env = { PATH: 'test-path', VERCEL_TOKEN: 'private-canary', GH_READ_TOKEN: 'private-canary', GITHUB_TOKEN: 'private-canary',
+      ACTIONS_ID_TOKEN_REQUEST_TOKEN: 'private-canary', ACTIONS_ID_TOKEN_REQUEST_URL: 'private-canary', VERCEL_CLI_USE_NATIVE_BINARY: '1' }
+    let calls = 0
+    const result = await verifyCliStartup({ packageRoot, env, executeProcess: async (binary, args, options) => {
+      calls++
+      assert.equal(binary, process.execPath)
+      assert.deepEqual(args, [join(packageRoot, 'dist/vc.js'), '--version'])
+      assert.equal(options.shell, false)
+      assert.equal(options.timeout, 20000)
+      assert.equal(options.env.VERCEL_CLI_USE_NATIVE_BINARY, '0')
+      assert.equal(options.env.VERCEL_TELEMETRY_DISABLED, '1')
+      assert.ok(!JSON.stringify(options.env).includes('private-canary'))
+      return { stdout: '65.4.0\n', stderr: 'Vercel CLI 65.4.0\n' }
+    } })
+    assert.deepEqual(result, { passed: true, version: '65.4.0', entry: 'dist/vc.js', runtime: 'javascript', authenticated: false })
+    assert.equal(calls, 1)
+    assert.equal(env.VERCEL_TOKEN, 'private-canary', 'The caller environment stays unchanged.')
+    await writeFile(join(packageRoot, 'package.json'), JSON.stringify({ name: 'vercel', version: '66.0.0', bin: { vercel: './dist/vc.js' } }))
+    await assert.rejects(verifyCliStartup({ packageRoot, env, executeProcess: async () => { calls++; throw new Error('Unexpected execution') } }), /CLI_PACKAGE_MISMATCH/)
+    assert.equal(calls, 1)
+  } finally { await rm(packageRoot, { recursive: true, force: true }) }
+})
+
+test('startup errors and wrong versions fail before any authentication and never echo raw process data', async () => {
+  const packageRoot = await mkdtemp(join(tmpdir(), 'coursework-cli-startup-'))
+  const reports = []
+  try {
+    await writeFile(join(packageRoot, 'package.json'), JSON.stringify({ name: 'vercel', version: '65.4.0', bin: { vercel: 'dist/vc.js' } }))
+    await assert.rejects(verifyCliStartup({ packageRoot, env: {}, executeProcess: async () => ({ stdout: 'private-canary', stderr: '' }) }), /CLI_VERSION_MISMATCH/)
+    await assert.rejects(verifyCliStartup({ packageRoot, env: {}, report: value => reports.push(value),
+      executeProcess: async () => { throw Object.assign(new Error('private-canary'), { code: 'ENOENT', stderr: 'private-canary' }) } }), /CLI_STARTUP_FAILED/)
+    assert.deepEqual(reports, [{ operation: 'version', exitCode: null, killed: false, stdoutFormat: 'other', processError: 'ENOENT' }])
+  } finally { await rm(packageRoot, { recursive: true, force: true }) }
+})
+
+test('stderr categories are fixed labels, including stderr JSON, and never contain matched text', () => {
+  const result = commandFailureDiagnostic('deploy', { code: 1, stderr: 'Error: Cannot find module private-canary; unknown or unexpected option private-canary; token is invalid; forbidden scope; project settings required' })
+  assert.deepEqual(result.stderrMarkers, ['MODULE_MISSING', 'UNKNOWN_OPTION', 'TOKEN_INVALID', 'FORBIDDEN_SCOPE', 'PROJECT_SETTINGS_REQUIRED'])
+  assert.ok(!JSON.stringify(result).includes('private-canary'))
+  const json = commandFailureDiagnostic('deploy', { code: 1, stderr: JSON.stringify({ status: 'error', reason: 'login_required', message: 'private-canary' }) })
+  assert.equal(json.cliReason, 'login_required')
+  assert.equal(json.stdoutFormat, 'other')
+  assert.ok(!JSON.stringify(json).includes('private-canary'))
+  const unknown = commandFailureDiagnostic('deploy', { code: 1, stderr: 'unrecognized private-canary' })
+  assert.equal(unknown.stderrMarkers, undefined)
 })
 
 test('failed CLI output exposes only fixed diagnostic fields and remains uncertain without retry', async () => {

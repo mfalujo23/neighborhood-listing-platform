@@ -48,6 +48,9 @@ jobs:
       - name: Install the pinned deployment tool before authentication
         run: npm install --prefix "$RUNNER_TEMP/vercel-cli" --ignore-scripts --no-audit --no-fund vercel@65.4.0
 
+      - name: Verify the pinned JavaScript CLI before authentication
+        run: node scripts/release/rollback/cli-preflight.mjs
+
       - name: Exchange this job's workload identity
         uses: vercel/authenticate-cli-action@1d60c0e74a487523ecfe0345df7d8045e187d70a # v1.0.0
         with:
@@ -76,3 +79,4 @@ jobs:
           path: artifacts/production-release/
           if-no-files-found: warn
           retention-days: 14
+
