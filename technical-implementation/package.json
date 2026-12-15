@@ -1,0 +1,17 @@
+{
+  "name": "cis3610-technical-implementation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "install:all": "npm --prefix server ci && npm --prefix client ci",
+    "lint": "eslint server/src server/test client/src shared --max-warnings 0",
+    "typecheck": "npm --prefix server run typecheck && npm --prefix client run typecheck",
+    "build": "npm --prefix server run build && npm --prefix client run build",
+    "test": "npm --prefix server test && npm --prefix client test"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.0",
+    "typescript-eslint": "^8.48.0"
+  },
+  "engines": {"node": ">=24"}
+}

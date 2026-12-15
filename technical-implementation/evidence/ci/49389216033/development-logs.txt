@@ -1,0 +1,81 @@
+api-1  | 2026-12-14T20:51:25.022524766Z 
+api-1  | 2026-12-14T20:51:25.022557815Z > real-estate-server@1.0.0 dev
+api-1  | 2026-12-14T20:51:25.022561801Z > tsx watch src/index.ts
+api-1  | 2026-12-14T20:51:25.022564555Z 
+api-1  | 2026-12-14T20:51:25.385304157Z Server running on port 5000
+client-1  | 2026-12-14T20:51:30.642352765Z 
+client-1  | 2026-12-14T20:51:30.642399294Z > real-estate-client@1.0.0 dev
+client-1  | 2026-12-14T20:51:30.642404152Z > vite --host 0.0.0.0
+client-1  | 2026-12-14T20:51:30.642406255Z 
+client-1  | 2026-12-14T20:51:31.200001748Z 
+client-1  | 2026-12-14T20:51:31.200018824Z   VITE v8.4.3  ready in 529 ms
+client-1  | 2026-12-14T20:51:31.200022449Z 
+client-1  | 2026-12-14T20:51:31.200825908Z   ➜  Local:   http://localhost:3000/
+client-1  | 2026-12-14T20:51:31.200999563Z   ➜  Network: http://172.19.0.4:3000/  eth0
+client-1  | 2026-12-14T20:51:32.812921679Z 8:51:32 PM [vite] (client) hmr update /src/App.tsx, /src/styles.css
+client-1  | 2026-12-14T20:51:33.103260148Z 8:51:33 PM [vite] (client) hmr update /src/App.tsx, /src/styles.css
+client-1  | 2026-12-14T20:51:33.305853019Z 8:51:33 PM [vite] (client) hmr update /src/App.tsx, /src/styles.css
+client-1  | 2026-12-14T20:51:33.404810296Z 8:51:33 PM [vite] (client) hmr update /src/App.tsx, /src/styles.css
+db-1      | 2026-12-14T20:51:19.304558785Z The files belonging to this database system will be owned by user "postgres".
+db-1      | 2026-12-14T20:51:19.304585084Z This user must also own the server process.
+db-1      | 2026-12-14T20:51:19.304588559Z 
+db-1      | 2026-12-14T20:51:19.304624930Z The database cluster will be initialized with locale "en_US.utf8".
+db-1      | 2026-12-14T20:51:19.304628966Z The default database encoding has accordingly been set to "UTF8".
+db-1      | 2026-12-14T20:51:19.304631820Z The default text search configuration will be set to "english".
+db-1      | 2026-12-14T20:51:19.304634945Z 
+db-1      | 2026-12-14T20:51:19.304637809Z Data page checksums are disabled.
+db-1      | 2026-12-14T20:51:19.304639742Z 
+db-1      | 2026-12-14T20:51:19.304690341Z fixing permissions on existing directory /var/lib/postgresql/data ... ok
+db-1      | 2026-12-14T20:51:19.305255995Z creating subdirectories ... ok
+db-1      | 2026-12-14T20:51:19.305333932Z selecting dynamic shared memory implementation ... posix
+db-1      | 2026-12-14T20:51:19.317946100Z selecting default max_connections ... 100
+db-1      | 2026-12-14T20:51:19.333819399Z selecting default shared_buffers ... 128MB
+db-1      | 2026-12-14T20:51:19.368538373Z selecting default time zone ... UTC
+db-1      | 2026-12-14T20:51:19.369270947Z creating configuration files ... ok
+db-1      | 2026-12-14T20:51:19.474770764Z running bootstrap script ... ok
+db-1      | 2026-12-14T20:51:19.635544513Z sh: line 0: locale: not found
+db-1      | 2026-12-14T20:51:19.635618549Z 2026-12-14 20:51:19.635 UTC [36] WARNING:  no usable system locales were found
+db-1      | 2026-12-14T20:51:19.997914454Z performing post-bootstrap initialization ... ok
+db-1      | 2026-12-14T20:51:20.318027048Z syncing data to disk ... ok
+db-1      | 2026-12-14T20:51:20.318049551Z 
+db-1      | 2026-12-14T20:51:20.318052135Z 
+db-1      | 2026-12-14T20:51:20.318054138Z Success. You can now start the database server using:
+db-1      | 2026-12-14T20:51:20.318056101Z 
+db-1      | 2026-12-14T20:51:20.318057844Z     pg_ctl -D /var/lib/postgresql/data -l logfile start
+db-1      | 2026-12-14T20:51:20.318031990Z initdb: warning: enabling "trust" authentication for local connections
+db-1      | 2026-12-14T20:51:20.318060378Z 
+db-1      | 2026-12-14T20:51:20.318064919Z initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+db-1      | 2026-12-14T20:51:20.351951031Z waiting for server to start....2026-12-14 20:51:20.351 UTC [42] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+db-1      | 2026-12-14T20:51:20.352498979Z 2026-12-14 20:51:20.352 UTC [42] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+db-1      | 2026-12-14T20:51:20.354610692Z 2026-12-14 20:51:20.354 UTC [45] LOG:  database system was shut down at 2026-12-14 20:51:19 UTC
+db-1      | 2026-12-14T20:51:20.358387472Z 2026-12-14 20:51:20.358 UTC [42] LOG:  database system is ready to accept connections
+db-1      | 2026-12-14T20:51:20.435967793Z  done
+db-1      | 2026-12-14T20:51:20.435992059Z server started
+db-1      | 2026-12-14T20:51:20.494753555Z CREATE DATABASE
+db-1      | 2026-12-14T20:51:20.495147382Z 
+db-1      | 2026-12-14T20:51:20.495275919Z 
+db-1      | 2026-12-14T20:51:20.495456578Z /usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/init.sql
+db-1      | 2026-12-14T20:51:20.513395941Z CREATE TABLE
+db-1      | 2026-12-14T20:51:20.516216271Z CREATE TABLE
+db-1      | 2026-12-14T20:51:20.517062328Z INSERT 0 3
+db-1      | 2026-12-14T20:51:20.517562009Z INSERT 0 1
+db-1      | 2026-12-14T20:51:20.517981074Z 
+db-1      | 2026-12-14T20:51:20.517985861Z 
+db-1      | 2026-12-14T20:51:20.518724369Z waiting for server to shut down....2026-12-14 20:51:20.518 UTC [42] LOG:  received fast shutdown request
+db-1      | 2026-12-14T20:51:20.518979474Z 2026-12-14 20:51:20.518 UTC [42] LOG:  aborting any active transactions
+db-1      | 2026-12-14T20:51:20.521710140Z 2026-12-14 20:51:20.521 UTC [42] LOG:  background worker "logical replication launcher" (PID 48) exited with exit code 1
+db-1      | 2026-12-14T20:51:20.522361507Z 2026-12-14 20:51:20.522 UTC [43] LOG:  shutting down
+db-1      | 2026-12-14T20:51:20.522602747Z 2026-12-14 20:51:20.522 UTC [43] LOG:  checkpoint starting: shutdown immediate
+db-1      | 2026-12-14T20:51:20.606431373Z 2026-12-14 20:51:20.606 UTC [43] LOG:  checkpoint complete: wrote 942 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.073 s, sync=0.011 s, total=0.084 s; sync files=309, longest=0.010 s, average=0.001 s; distance=4398 kB, estimate=4398 kB; lsn=0/19548A8, redo lsn=0/19548A8
+db-1      | 2026-12-14T20:51:20.613455916Z 2026-12-14 20:51:20.613 UTC [42] LOG:  database system is shut down
+db-1      | 2026-12-14T20:51:20.618824879Z  done
+db-1      | 2026-12-14T20:51:20.618834243Z server stopped
+db-1      | 2026-12-14T20:51:20.619611843Z 
+db-1      | 2026-12-14T20:51:20.619619845Z PostgreSQL init process complete; ready for start up.
+db-1      | 2026-12-14T20:51:20.619622079Z 
+db-1      | 2026-12-14T20:51:20.638453642Z 2026-12-14 20:51:20.638 UTC [1] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+db-1      | 2026-12-14T20:51:20.638524839Z 2026-12-14 20:51:20.638 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1      | 2026-12-14T20:51:20.638529125Z 2026-12-14 20:51:20.638 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1      | 2026-12-14T20:51:20.639290441Z 2026-12-14 20:51:20.639 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+db-1      | 2026-12-14T20:51:20.642028417Z 2026-12-14 20:51:20.641 UTC [60] LOG:  database system was shut down at 2026-12-14 20:51:20 UTC
+db-1      | 2026-12-14T20:51:20.646330924Z 2026-12-14 20:51:20.646 UTC [1] LOG:  database system is ready to accept connections

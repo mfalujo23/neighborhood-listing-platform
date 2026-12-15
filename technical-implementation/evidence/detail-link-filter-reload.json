@@ -1,0 +1,16 @@
+{
+  "checkedAt": "2026-12-14T20:49:04.306Z",
+  "scope": "Local in-app browser, real sample API, disposable database",
+  "requestedUrl": "http://127.0.0.1:3053/?minPrice=1000000#property-prop-102",
+  "detail": "Downtown High-Rise Loft\n\n400 South Spring St #8B\nLos Angeles, CA 90013\n\nPrice\n$789,000\nBedrooms\n1\nBathrooms\n1\nArea\n950 sqft\nProperty type\ncondo\n\nProfessor-provided sample listing for classroom testing.\n\nClose property details",
+  "focus": {
+    "tag": "H2",
+    "text": "Downtown High-Rise Loft"
+  },
+  "closed": {
+    "url": "http://127.0.0.1:3053/?minPrice=1000000",
+    "focus": "main-content",
+    "minPrice": "1000000",
+    "dialogCount": 0
+  }
+}

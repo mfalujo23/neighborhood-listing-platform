@@ -1,0 +1,54 @@
+api-1  | 2026-12-14T20:49:33.922478335Z 
+api-1  | 2026-12-14T20:49:33.922522882Z > real-estate-server@1.0.0 start
+api-1  | 2026-12-14T20:49:33.922527038Z > node dist/server/src/index.js
+api-1  | 2026-12-14T20:49:33.922529542Z 
+api-1  | 2026-12-14T20:49:34.053078346Z Server running on port 5000
+api-1  | 2026-12-14T20:49:40.568118773Z Database connection unavailable.
+api-1  | 2026-12-14T20:49:46.182852042Z Database connection unavailable.
+client-1  | 2026-12-14T20:49:39.328173055Z /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+client-1  | 2026-12-14T20:49:39.328202228Z /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+client-1  | 2026-12-14T20:49:39.329525333Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+client-1  | 2026-12-14T20:49:39.338893447Z 10-listen-on-ipv6-by-default.sh: info: can not modify /etc/nginx/conf.d/default.conf (read-only file system?)
+client-1  | 2026-12-14T20:49:39.339099776Z /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+client-1  | 2026-12-14T20:49:39.339219776Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+client-1  | 2026-12-14T20:49:39.341139480Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+client-1  | 2026-12-14T20:49:39.342147642Z /docker-entrypoint.sh: Configuration complete; ready for start up
+client-1  | 2026-12-14T20:49:39.367638493Z 2026/12/14 20:49:39 [notice] 1#1: using the "epoll" event method
+client-1  | 2026-12-14T20:49:39.367651433Z 2026/12/14 20:49:39 [notice] 1#1: nginx/1.31.7
+client-1  | 2026-12-14T20:49:39.367654818Z 2026/12/14 20:49:39 [notice] 1#1: built by gcc 15.2.0 (Alpine 15.2.0) 
+client-1  | 2026-12-14T20:49:39.367657222Z 2026/12/14 20:49:39 [notice] 1#1: OS: Linux 7.0.0-1020-azure
+client-1  | 2026-12-14T20:49:39.367659114Z 2026/12/14 20:49:39 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 65536:65536
+client-1  | 2026-12-14T20:49:39.367746751Z 2026/12/14 20:49:39 [notice] 1#1: start worker processes
+client-1  | 2026-12-14T20:49:39.367886716Z 2026/12/14 20:49:39 [notice] 1#1: start worker process 21
+client-1  | 2026-12-14T20:49:39.368293459Z 2026/12/14 20:49:39 [notice] 1#1: start worker process 22
+client-1  | 2026-12-14T20:49:39.368299789Z 2026/12/14 20:49:39 [notice] 1#1: start worker process 23
+client-1  | 2026-12-14T20:49:39.368423530Z 2026/12/14 20:49:39 [notice] 1#1: start worker process 24
+client-1  | 2026-12-14T20:49:39.969876707Z 172.18.0.1 - - [14/Dec/2026:20:49:39 +0000] "GET / HTTP/1.1" 200 512 "-" "node" "-"
+client-1  | 2026-12-14T20:49:39.977764086Z 172.18.0.1 - - [14/Dec/2026:20:49:39 +0000] "GET / HTTP/1.1" 200 512 "-" "node" "-"
+client-1  | 2026-12-14T20:49:39.984721347Z 172.18.0.1 - - [14/Dec/2026:20:49:39 +0000] "GET /api/properties HTTP/1.1" 200 1234 "-" "node" "-"
+client-1  | 2026-12-14T20:49:39.989831408Z 172.18.0.1 - - [14/Dec/2026:20:49:39 +0000] "GET /api/sponsors HTTP/1.1" 200 333 "-" "node" "-"
+client-1  | 2026-12-14T20:49:52.411118059Z 172.18.0.1 - - [14/Dec/2026:20:49:52 +0000] "GET /api/properties HTTP/1.1" 200 1234 "-" "node" "-"
+client-1  | 2026-12-14T20:50:59.807588855Z 172.18.0.5 - - [14/Dec/2026:20:50:59 +0000] "GET / HTTP/1.1" 200 512 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36" "-"
+client-1  | 2026-12-14T20:50:59.875724958Z 172.18.0.5 - - [14/Dec/2026:20:50:59 +0000] "GET /assets/index-DeLRgO8c.css HTTP/1.1" 200 8140 "http://client:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36" "-"
+client-1  | 2026-12-14T20:50:59.875749995Z 172.18.0.5 - - [14/Dec/2026:20:50:59 +0000] "GET /assets/index-BlcJyBWW.js HTTP/1.1" 200 154076 "http://client:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36" "-"
+client-1  | 2026-12-14T20:50:59.990851409Z 172.18.0.5 - - [14/Dec/2026:20:50:59 +0000] "GET /favicon.ico HTTP/1.1" 200 512 "http://client:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36" "-"
+client-1  | 2026-12-14T20:50:59.991567819Z 172.18.0.5 - - [14/Dec/2026:20:50:59 +0000] "GET /api/properties?minPrice=0&propertyType=all HTTP/1.1" 200 1234 "http://client:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36" "-"
+client-1  | 2026-12-14T20:50:59.993212735Z 172.18.0.5 - - [14/Dec/2026:20:50:59 +0000] "GET /api/sponsors HTTP/1.1" 200 333 "http://client:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36" "-"
+client-1  | 2026-12-14T20:51:05.496976996Z 172.18.0.5 - - [14/Dec/2026:20:51:05 +0000] "GET / HTTP/1.1" 200 512 "-" "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36" "-"
+client-1  | 2026-12-14T20:51:05.521173846Z 172.18.0.5 - - [14/Dec/2026:20:51:05 +0000] "GET /assets/index-DeLRgO8c.css HTTP/1.1" 200 8140 "http://client:8080/" "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36" "-"
+client-1  | 2026-12-14T20:51:05.523958535Z 172.18.0.5 - - [14/Dec/2026:20:51:05 +0000] "GET /assets/index-BlcJyBWW.js HTTP/1.1" 200 154076 "http://client:8080/" "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36" "-"
+client-1  | 2026-12-14T20:51:05.564147221Z 172.18.0.5 - - [14/Dec/2026:20:51:05 +0000] "GET /api/properties?minPrice=0&propertyType=all HTTP/1.1" 200 1234 "http://client:8080/" "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36" "-"
+client-1  | 2026-12-14T20:51:05.573409578Z 172.18.0.5 - - [14/Dec/2026:20:51:05 +0000] "GET /favicon.ico HTTP/1.1" 200 512 "http://client:8080/" "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36" "-"
+client-1  | 2026-12-14T20:51:05.574926531Z 172.18.0.5 - - [14/Dec/2026:20:51:05 +0000] "GET /api/sponsors HTTP/1.1" 200 333 "http://client:8080/" "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36" "-"
+client-1  | 2026-12-14T20:51:07.162565290Z 172.18.0.5 - - [14/Dec/2026:20:51:07 +0000] "GET /robots.txt HTTP/1.1" 200 512 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36" "-"
+client-1  | 2026-12-14T20:51:07.180835389Z 172.18.0.5 - - [14/Dec/2026:20:51:07 +0000] "GET /llms.txt HTTP/1.1" 200 512 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36" "-"
+client-1  | 2026-12-14T20:51:07.189321403Z 172.18.0.5 - - [14/Dec/2026:20:51:07 +0000] "GET /.well-known/ard.json HTTP/1.1" 200 512 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36" "-"
+db-1      | 2026-12-14T20:49:46.416603366Z 
+db-1      | 2026-12-14T20:49:46.416631498Z PostgreSQL Database directory appears to contain a database; Skipping initialization
+db-1      | 2026-12-14T20:49:46.416635313Z 
+db-1      | 2026-12-14T20:49:46.436706634Z 2026-12-14 20:49:46.436 UTC [1] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+db-1      | 2026-12-14T20:49:46.436744998Z 2026-12-14 20:49:46.436 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1      | 2026-12-14T20:49:46.436779253Z 2026-12-14 20:49:46.436 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1      | 2026-12-14T20:49:46.437532305Z 2026-12-14 20:49:46.437 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+db-1      | 2026-12-14T20:49:46.440084509Z 2026-12-14 20:49:46.440 UTC [29] LOG:  database system was shut down at 2026-12-14 20:49:46 UTC
+db-1      | 2026-12-14T20:49:46.444871138Z 2026-12-14 20:49:46.444 UTC [1] LOG:  database system is ready to accept connections
