@@ -19,38 +19,46 @@ async function fixture(check) {
     }
     const actualConfig = JSON.parse(await readFile(new URL('../../vercel.json', import.meta.url), 'utf8'))
     assert.equal(actualConfig.installCommand, 'npm ci --ignore-scripts')
+    assert.equal(actualConfig.name, 'neighborhood-listing-platform')
+    assert.equal(actualConfig.version, 2)
     assert.equal(Object.hasOwn(actualConfig, 'ignoreCommand'), false)
     const { sourceManifest } = await import(pathToFileURL(join(directory, 'scripts/release/source.mjs')).href)
     const config = text => writeFile(join(directory, 'vercel.json'), text)
     await config(JSON.stringify(actualConfig, null, 2) + '\n')
-    await check({ sourceManifest, config, directory })
+    await check({ sourceManifest, config, directory, actualConfig })
   } finally {
     assert.ok(resolve(directory).startsWith(parent + sep))
     await rm(directory, { recursive: true, force: true })
   }
 }
 
-test('Vercel formatting and recursive object-key order do not change source identity', () => fixture(async ({ sourceManifest, config }) => {
+test('explicit Vercel metadata matches the hosted configuration and formatting does not change identity', () => fixture(async ({ sourceManifest, config, actualConfig }) => {
   const before = await sourceManifest()
   assert.equal(before.files.filter(file => file.path === 'vercel.json').length, 1)
-  await config('{"installCommand":"npm ci --ignore-scripts"}\n')
+  assert.equal(before.files.find(file => file.path === 'vercel.json').sha256,
+    '264390e493f1d23b7587d7eedacf876b9d736536969c01953d3c4813a569b8ff')
+  await config(JSON.stringify(Object.fromEntries(Object.entries(actualConfig).reverse())) + '\n')
   assert.equal((await sourceManifest()).digest, before.digest)
-  const first = { installCommand: 'npm ci --ignore-scripts', headers: [{ source: '/sample', headers: [{ key: 'X-Demo', value: 'example' }] }] }
-  const reordered = { headers: [{ headers: [{ value: 'example', key: 'X-Demo' }], source: '/sample' }], installCommand: 'npm ci --ignore-scripts' }
+  const first = { ...actualConfig, headers: [{ source: '/sample', headers: [{ key: 'X-Demo', value: 'example' }] }] }
+  const reordered = { headers: [{ headers: [{ value: 'example', key: 'X-Demo' }], source: '/sample' }], ...actualConfig }
   await config(JSON.stringify(first, null, 4) + '\r\n')
   const nested = await sourceManifest()
   await config(JSON.stringify(reordered))
   assert.equal((await sourceManifest()).digest, nested.digest)
 }))
 
-test('every config value, added key and array order remain part of source identity', () => fixture(async ({ sourceManifest, config }) => {
-  const base = { installCommand: 'npm ci --ignore-scripts', env: { DEMO_SETTING: 'one' },
+test('every config value, added key and array order remain part of source identity', () => fixture(async ({ sourceManifest, config, actualConfig }) => {
+  const base = { ...actualConfig, env: { DEMO_SETTING: 'one' },
     headers: [{ source: '/one', headers: [] }, { source: '/two', headers: [] }] }
   await config(JSON.stringify(base))
   const before = await sourceManifest()
   const variants = [
     { ...base, installCommand: 'npm install' }, { ...base, env: { DEMO_SETTING: 'two' } },
     { ...base, cleanUrls: true }, { ...base, headers: base.headers.toReversed() },
+    { ...base, name: 'different-project' }, { ...base, version: 1 },
+    Object.fromEntries(Object.entries(base).filter(([key]) => key !== 'name')),
+    Object.fromEntries(Object.entries(base).filter(([key]) => key !== 'version')),
+    { ...base, ignoreCommand: 'exit 0' }, { ...base, ignoreCommand: 'exit 1' },
   ]
   for (const variant of variants) {
     await config(JSON.stringify(variant))
