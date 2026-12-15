@@ -58,7 +58,20 @@ jobs:
           policy: ${{ vars.VERCEL_CLI_POLICY_ID }}
           audience: https://github.com/mfalujo23
 
+      - name: Inspect the existing production deployment without changing it
+        if: vars.CIS3610_RELEASE_MODE == 'cli-diagnostic'
+        run: node scripts/release/rollback/cli-diagnostic.mjs
+        env:
+          CIS3610_RELEASE_ENABLED: ${{ vars.CIS3610_RELEASE_ENABLED }}
+          CIS3610_RELEASE_MODE: ${{ vars.CIS3610_RELEASE_MODE }}
+          CIS3610_PREVIOUS_DEPLOYMENT: ${{ vars.CIS3610_PREVIOUS_DEPLOYMENT }}
+          CIS3610_PREVIOUS_COMMIT: ${{ vars.CIS3610_PREVIOUS_COMMIT }}
+          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+          VERCEL_SCOPE: ${{ vars.VERCEL_SCOPE }}
+          GH_READ_TOKEN: ${{ github.token }}
+
       - name: Stage, verify and release with automatic recovery
+        if: vars.CIS3610_RELEASE_MODE != 'cli-diagnostic'
         run: node scripts/release/rollback/run.mjs
         env:
           CIS3610_RELEASE_ENABLED: ${{ vars.CIS3610_RELEASE_ENABLED }}
