@@ -19,11 +19,41 @@ export function createVercelCommands({ scope, projectName }, run) {
 export function stageArguments({ scope, localConfig, commit, drillOrigin }) {
   if (!safe.test(scope ?? '') || !isAbsolute(localConfig ?? '') || !/^[a-f0-9]{40}$/.test(commit ?? '')) throw new Error('STAGE_CONTEXT_INVALID')
   if (drillOrigin && !/^https:\/\/[a-z0-9.-]+$/.test(drillOrigin)) throw new Error('DRILL_ORIGIN_INVALID')
-  return ['deploy', '--prod', '--skip-domain', '--yes', '--non-interactive', '--no-color', '--scope', scope,
+  return ['deploy', '--prod', '--skip-domain', '--yes', '--non-interactive', '--json', '--no-color', '--scope', scope,
     '--local-config', localConfig, '--meta', 'githubCommitSha=' + commit,
     '--env', 'RELEASE_COMMIT_SHA=' + commit,
     // An empty value explicitly removes a stale drill value from ordinary deployments.
     '--env', 'RELEASE_ROLLBACK_DRILL_ORIGIN=' + (drillOrigin ?? '')]
+}
+
+// Pinned CLI 65.4.0 wraps deployment JSON when --non-interactive is selected.
+export function parseStagedOutput(stdout) {
+  let value
+  try { value = JSON.parse(stdout) } catch { throw new Error('STAGED_CLI_RESPONSE_INVALID') }
+  const deployment = value?.deployment
+  if (value?.status !== 'ok' || !deployment || typeof deployment.id !== 'string' || !safe.test(deployment.id)
+    || deployment.readyState !== 'READY' || deployment.target !== 'production'
+    || deployment.error || deployment.aliasError
+    || typeof deployment.url !== 'string'
+    || !/^https:\/\/[a-z0-9][a-z0-9-]*\.vercel\.app$/.test(deployment.url)) throw new Error('STAGED_CLI_RESPONSE_INVALID')
+  // The API observer separately verifies project, team, source and unassigned domains.
+  return { url: deployment.url }
+}
+
+const diagnosticReasons = new Set(['api_error', 'permission_denied', 'scope_not_accessible', 'login_required',
+  'not_linked', 'project_not_found', 'project_settings_required', 'invalid_arguments', 'missing_arguments',
+  'missing_scope', 'conflict', 'network_error', 'rate_limited', 'deploy_failed', 'deployment_canceled',
+  'checks_failed', 'verification_failed', 'invalid_configuration', 'plan_limit', 'plan_upgrade_required'])
+export function commandFailureDiagnostic(operation, error) {
+  let payload
+  try { payload = JSON.parse(error?.stdout ?? '') } catch { /* Output is never returned verbatim. */ }
+  const result = { operation, exitCode: Number.isInteger(error?.code) ? error.code : null,
+    killed: error?.killed === true,
+    stdoutFormat: payload && typeof payload === 'object' ? 'json' : 'other' }
+  if (['ok', 'error', 'action_required'].includes(payload?.status)) result.cliStatus = payload.status
+  if (diagnosticReasons.has(payload?.reason)) result.cliReason = payload.reason
+  if ([400, 401, 403, 404, 409, 422, 429, 500, 502, 503, 504].includes(payload?.error?.status)) result.apiStatus = payload.error.status
+  return result
 }
 
 /**
@@ -31,23 +61,22 @@ export function stageArguments({ scope, localConfig, commit, drillOrigin }) {
  * A reviewed, pinned CLI JS entrypoint and authorized CLI authentication are required.
  * The proposed CI uses a separately approved OIDC policy/action; no token is loaded here.
  */
-export function createExecRunner({ cliEntrypoint, cwd, env, enabled = false }) {
+export function createExecRunner({ cliEntrypoint, cwd, env, enabled = false,
+  executeProcess = execute, report = value => console.log('Release CLI: ' + JSON.stringify(value)) }) {
   if (!enabled || !isAbsolute(cliEntrypoint ?? '') || !isAbsolute(cwd ?? '')
     || !env || typeof env !== 'object') throw new Error('LIVE_TRANSPORT_NOT_ENABLED')
   return async args => {
     if (!Array.isArray(args) || !['deploy', 'promote', 'rollback'].includes(args[0])) throw new Error('COMMAND_NOT_ALLOWED')
+    let result
     try {
-      const result = await execute(process.execPath, [cliEntrypoint, ...args],
+      result = await executeProcess(process.execPath, [cliEntrypoint, ...args],
         { cwd, env, shell: false, windowsHide: true, timeout: args[0] === 'deploy' ? 600000 : 40000, maxBuffer: 1024 * 1024 })
-      if (args[0] === 'deploy') {
-        const url = result.stdout.trim()
-        if (!/^https:\/\/[a-z0-9][a-z0-9-]*\.vercel\.app$/.test(url)) throw new Error('STAGED_URL_INVALID')
-        return { url }
-      }
-      return { returned: true }
-    } catch {
+    } catch (error) {
       // Do not propagate CLI output or argv: either can contain credentials.
+      report(commandFailureDiagnostic(args[0], error))
       throw new Error('VERCEL_COMMAND_OUTCOME_UNCERTAIN')
     }
+    if (args[0] === 'deploy') return parseStagedOutput(result.stdout)
+    return { returned: true }
   }
 }
