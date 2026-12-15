@@ -269,3 +269,19 @@ The first strict gate caught a type mismatch in a new test helper; it was fixed 
 The dashboard update at `ddfa417dd5f914992a882e3e28deeac06bfc79be` passed [CI](https://github.com/mfalujo23/neighborhood-listing-platform/actions/runs/45229586778): 443 unit/component tests, 21 webhook tests, local database checks, lint, types, build and capacity checks. Vercel production deployment `E6cxiRmN3L29ja9Kf62j1Ks9FBb1` was Ready and Current; the public health response reported the same commit. Actual in-app browser checks verified sign-in, date/property filters, empty and invalid results, correction, sign-out, existing search/reset, sponsor navigation and the approved sample listing read. No database records were changed. The browser did not apply narrow viewport or zoom requests, so narrow reflow remains unverified.
 
 These were assistant-run checks under Michael Falujo's direction. They do not establish participant sessions, new partner contributions or a completed oral defense. This documentation update preserves the earlier raw logs and provider outputs. No new external model experiment was performed.
+
+## December 15 · Michael Falujo · Listing access
+
+**Prompt to Gemini 4 Hydrogen in AI Studio**
+
+For a fictional teaching project propose short PostgreSQL DDL for Supabase profiles, properties, sponsors, property_sponsors and inquiries. Use UUIDs, timestamps and foreign keys. Public readers see approved homes and active approved sponsors only. Owners edit only their own drafts. Only the sender and listing owner can read an inquiry. A signed-in user may contact an approved home as themselves. Review row-level security, ownership, input checks and deletion risks. Include two negative test cases. Use only placeholders, no credentials or personal information. Keep it under 450 words. Do not claim to run tests.
+
+**Decision**
+
+The proposal supported checking the sender and rejecting inquiries about drafts. Both tests passed. The existing approval flag and authenticated user IDs keep the current routes working. A new status column or a required profile would change those rules.
+
+**ChatGPT review and tests**
+
+The [course prompt](ai-portfolio/prompts/week-05-database-rls.md) covered ownership, privileges, validation and deletion. The follow-up checked whether trimming a message could hide an oversized input. Counting the entire message blocks padded text over 2,000 characters. The test accepted exactly 2,000. The migration and checks were AI-assisted.
+
+[Code](https://github.com/mfalujo23/neighborhood-listing-platform/commit/d51ff0beb094c77b2181019c21577fd4faa14f9f) · [28 access checks, 10 route tests and 20 page tests](listing-access.md#demonstration)
