@@ -55,21 +55,23 @@ Source `50d544f` · Run `49429741052`
 
 ### Screen reader test
 
-One teammate uses only the keyboard with the screen covered. The other records the words heard and marks each task pass or fail. The paired test is pending.
+December 15, 2026. Individual check with Windows Narrator in Chrome, keyboard only, local build with the course sample data. The first test of the shared address format read “space” between parts of the address. The card and dialog now use one text string. Narrator read the full address without the extra words.
 
-| Task | Expected announcement | Heard | Pass / fail |
+| Task | What Narrator announced | Individual result | Paired result |
 | --- | --- | --- | --- |
-| Landmarks | Featured Real Estate, heading 1. Property search filters, search. Sponsored Content, complementary. | — | Pending |
-| Filters | Min Price and Property Type each have a name and control type. Search properties is a button. | — | Pending |
-| Sponsor | Sponsored comes before the headline. Check Eligibility names Pacific Coast Mortgage and says the link opens in a new tab. | — | Pending |
-| First home | $1,250,000. Mid-Century Modern Villa, heading 3. 1428 Elm Avenue, Pasadena, CA 91104. 3 beds, 2 baths, 2,100 sqft. Read once. | — | Pending |
-| Favorite | Save 1428 Elm Avenue to favorites, toggle button. Space changes not pressed to pressed. | — | Pending |
+| Landmarks | Featured Real Estate, heading level 1. Property search filters, search landmark. Sponsored Content, complementary landmark. | Pass | Pending |
+| Filters | Min Price and Property Type were named combo boxes. Search properties was a button. | Pass | Pending |
+| Sponsor | Sponsored came before the headline. Check Eligibility named Pacific Coast Mortgage and said the link opens in a new tab. | Pass | Pending |
+| First home | $1,250,000. Mid-Century Modern Villa, heading level 3. 1428 Elm Avenue, Pasadena, CA 91104. 3 beds, 2 baths, 2,100 sqft. Each fact was read once. | Pass | Pending |
+| Favorite | Save 1428 Elm Avenue to favorites, toggle button. Space changed off to on. Pressing Space again restored off. | Pass | Pending |
+
+The paired test requires one teammate to use the keyboard with the screen covered and another to record the announcements and results.
 
 ### Keyboard recovery
 
 In the December 15 browser test, a failed retry moved focus to Properties. Tab returned to Retry Connection. When the search recovered, Tab reached the first home. Retrying the sponsor moved focus to its status, then Tab reached Check Eligibility.
 
-The [recovery tests](client/src/test/AccessibilityReview.test.tsx) check both paths. A Guidepup simulation verified the five tasks in the browser markup. Spoken announcements still need a listener.
+The [tests](client/src/test/AccessibilityReview.test.tsx) cover retry behavior and address formatting.
 
 ### Browser checks
 

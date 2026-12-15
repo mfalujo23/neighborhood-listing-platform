@@ -11,6 +11,7 @@ interface Props {
 }
 
 export function PropertyCard({ property, favorite, onToggle, onOpen }: Props) {
+  const { street, city, state, zipCode } = property.address;
   const [imageFailed, setImageFailed] = useState(false);
   const unavailableId = useId();
   useEffect(() => { setImageFailed(false); }, [property.imageUrl]);
@@ -33,7 +34,7 @@ export function PropertyCard({ property, favorite, onToggle, onOpen }: Props) {
               onOpen(property, event.currentTarget);
             }}>{property.title}</a></h3>
         </header>
-        <p className="property-address">{property.address.street}<br />{property.address.city}, {property.address.state} {property.address.zipCode}</p>
+        <p className="property-address">{`${street}, ${city}, ${state} ${zipCode}`}</p>
         <ul className="property-facts"><li>{property.bedrooms} beds</li><li>{property.bathrooms} baths</li><li>{property.squareFeet.toLocaleString('en-US')} sqft</li></ul>
         <button type="button" className="favorite secondary" aria-pressed={favorite}
           aria-label={`Save ${property.address.street} to favorites`} onClick={() => onToggle(property.id)}>

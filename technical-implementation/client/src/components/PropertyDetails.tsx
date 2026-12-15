@@ -6,6 +6,7 @@ export function PropertyDetails({ property, onClose, trigger }: {
   onClose: () => void;
   trigger: HTMLElement;
 }) {
+  const { street, city, state, zipCode } = property.address;
   const dialog = useRef<HTMLElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -34,7 +35,7 @@ export function PropertyDetails({ property, onClose, trigger }: {
   return <div className="dialog-backdrop">
     <section id={`property-${property.id}`} ref={dialog} role="dialog" aria-modal="true" aria-labelledby="details-title" className="details-dialog">
       <h2 ref={heading} id="details-title" tabIndex={-1}>{property.title}</h2>
-      <p className="property-address">{property.address.street}<br />{property.address.city}, {property.address.state} {property.address.zipCode}</p>
+      <p className="property-address">{`${street}, ${city}, ${state} ${zipCode}`}</p>
       <dl><dt>Price</dt><dd>${property.price.toLocaleString('en-US')}</dd><dt>Bedrooms</dt><dd>{property.bedrooms}</dd>
         <dt>Bathrooms</dt><dd>{property.bathrooms}</dd><dt>Area</dt><dd>{property.squareFeet.toLocaleString('en-US')} sqft</dd>
         <dt>Property type</dt><dd>{property.propertyType}</dd></dl>
