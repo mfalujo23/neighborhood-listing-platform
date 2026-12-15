@@ -51,12 +51,20 @@ export async function compareCandidateUploads(config, manifest, { read }) {
   }
   walk(tree)
   let wrapperRemoved = false
-  // Some source trees expose a synthetic src root. Require both known root files.
-  if (!found.has('package.json') && tree.length === 1 && tree[0].type === 'directory' && tree[0].name === 'src'
-    && found.has('src/package.json') && found.has('src/package-lock.json')) {
+  let excludedOtherRootLeaves = 0
+  // The source tree can share its response with build-output roots. Select only
+  // the unique src subtree whose two package files match the reviewed bytes.
+  const anchors = ['package.json', 'package-lock.json']
+  if (anchors.every(path => !found.has(path))
+    && tree.filter(node => node.type === 'directory' && node.name === 'src').length === 1
+    && anchors.every(path => expected.has(path) && found.get('src/' + path)?.type === 'file'
+      && found.get('src/' + path).uid === expected.get(path).sha1)) {
     const entries = [...found.entries()]
     found.clear()
-    for (const [path, uid] of entries) found.set(path.slice(4), uid)
+    for (const [path, node] of entries) {
+      if (path.startsWith('src/')) found.set(path.slice(4), node)
+      else excludedOtherRootLeaves++
+    }
     wrapperRemoved = true
   }
   const missing = [], different = [], unexpectedReviewedTypes = []
@@ -77,5 +85,5 @@ export async function compareCandidateUploads(config, manifest, { read }) {
     unreviewedRuntimeFileCount: [...found.keys()].filter(path => !expected.has(path) && path !== 'config/release-source.json'
       && (/^(?:src|scripts|config|data|fixtures|public|styles|supabase)\//.test(path)
         || /^(?:next\.config\..+|.+\.config\.(?:js|mjs|cjs|ts|json)|(?:middleware|proxy)\.(?:js|ts)|vercel\.(?:json|ts|toml)|now\.json)$/.test(path))).length,
-    nodeTypes, wrapperRemoved }
+    nodeTypes, wrapperRemoved, excludedOtherRootLeaves }
 }

@@ -27,6 +27,24 @@ test('missing and differing reviewed file IDs remain differences; a synthetic ro
   assert.deepEqual(result.missing, ['package-lock.json'])
   assert.equal(result.different[0].path, 'package.json'); assert.equal(result.allExpectedUploadIdsMatch, false)
 })
+
+test('verified source subtree is selected beside build outputs; both exact anchors are required', async () => {
+  const source = { name: 'src', type: 'directory', children: tree }
+  const output = { name: 'output', type: 'directory', children: [{ name: 'private-output-canary', type: 'lambda', uid: 'private-output-canary' }] }
+  const result = await compareCandidateUploads(config, manifest, { read: async () => [source, output] })
+  assert.equal(result.wrapperRemoved, true); assert.equal(result.matchedUploadIds, 2)
+  assert.equal(result.allExpectedUploadIdsMatch, true); assert.equal(result.unreviewedFileCount, 0)
+  assert.equal(result.unreviewedRuntimeFileCount, 0); assert.equal(result.excludedOtherRootLeaves, 1)
+  assert.ok(!JSON.stringify(result).includes('private-output-canary'))
+  for (const index of [0, 1]) {
+    const children = tree.map((node, i) => i === index ? { ...node, uid: '0'.repeat(40) } : node)
+    const wrong = await compareCandidateUploads(config, manifest, { read: async () => [{ ...source, children }, output] })
+    assert.equal(wrong.wrapperRemoved, false); assert.equal(wrong.allExpectedUploadIdsMatch, false)
+  }
+  const rootPresent = await compareCandidateUploads(config, manifest, { read: async () => [tree[0], source, output] })
+  assert.equal(rootPresent.wrapperRemoved, false); assert.equal(rootPresent.allExpectedUploadIdsMatch, false)
+  await assert.rejects(compareCandidateUploads(config, manifest, { read: async () => [source, source, output] }), /DEPLOYMENT_FILE_TREE_INVALID/)
+})
 test('traversal, duplicate paths, unexpected IDs, source mismatch and denied reads fail closed', async () => {
   for (const bad of [[{ name: '..', type: 'file', uid: 'a'.repeat(40) }], [tree[0], tree[0]],
     [{ ...tree[0], uid: ['c'.repeat(40)] }], [{ name: 'x', type: 'unrecognized' }]]) {
