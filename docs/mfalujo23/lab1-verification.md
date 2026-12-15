@@ -4,8 +4,9 @@ Date: 2026-11-18. Local branch: `setup/mfalujo23-lab1-remediation`.
 Base commit: `c36ccf8`.
 
 These are actual Codex-executed checks and Codex browser observations. They are
-not represented as student-performed manual verification, partner reviews, or a
-complete hosted deployment. Lab 1 still needs the outstanding evidence below.
+not represented as student-performed manual verification or partner reviews.
+The 2026-11-18 publication follow-up records the actual hosting verification;
+Lab 1 still needs the outstanding student/provider/review evidence below.
 
 ## Environment and reproducibility
 
@@ -44,7 +45,8 @@ disabled during both the original dependency install and the clean check.
 
 The pinned configuration does not ignore build/type errors or remove tests to
 obtain a pass. The inherited error-tolerant CI workflow is corrected separately
-in `ci-verification.md`; a real GitHub-hosted result remains pending publication.
+in [CI verification](ci-verification.md), which now includes actual successful
+GitHub-hosted run 44420717814 for PR head `d0db83a` and merge ref `9edd8e5`.
 
 ## Local page and development-server evidence
 
@@ -129,12 +131,18 @@ output. No command output or deployment result was fabricated.
 ## Outstanding before a complete Lab 1 submission
 
 - Student review and explanation of the code and verification evidence.
-- Genuine ChatGPT/Gemini stack comparison and Google AI Studio checkpoint, where
-  still required by the instructor. This remediation did not perform them.
-- New attributable commit references, issue, pull request, review or documented
-  instructor-approved solo alternative, and actual automated check results.
-- A deployment of the submitted commit, its hosting-dashboard commit SHA, and
-  actual live response evidence. The historical team deployment is not proof of
-  this branch's deployment.
+- Student personal verification of the source, running page, and evidence.
+- Persisting the titled App Shell Architect prompt in AI Studio, if required.
+  The actual matching ChatGPT/Gemini comparison and temporary AI Studio run are
+  now documented in [the personal AI log](lab1-ai-log.md); Drive access was not
+  granted and no saved prompt title is claimed.
+- [Gabriela's November 26 review feedback](https://github.com/mfalujo23/neighborhood-listing-platform/pull/4#issuecomment-7186245283) is recorded. The [November 30 follow-up](lab1-review-followup.md) documents the scope, evidence, and required-check responses. That discussion contribution is not a formal approval.
 - Instructor repository access, if not already granted, and the user's reported
   solo-work exception applied to the remaining collaboration requirements.
+
+The November 18 documentation follow-up changed documentation only. Its link/content checks do not
+represent a new code build, a new deployment, student manual testing, PR review,
+merge, Canvas submission, or instructor credit.
+The [documentation check record](lab1-evidence/documentation-followup-checks.json)
+verifies local links, exact retained provider responses, matching prompts,
+unchanged source bytes, and preservation of the earlier team-log byte prefix.
