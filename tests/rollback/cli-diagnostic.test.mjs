@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { resolve } from 'node:path'
-import { diagnosticConfig, inspectProduction, sanitizedCliError } from '../../scripts/release/rollback/cli-diagnostic.mjs'
+import { diagnosticConfig, inspectProduction, inspectCandidate, sanitizedCliError } from '../../scripts/release/rollback/cli-diagnostic.mjs'
 
 const env = { CIS3610_RELEASE_ENABLED: 'true', CIS3610_RELEASE_MODE: 'cli-diagnostic', GITHUB_ACTIONS: 'true',
   GITHUB_REPOSITORY: 'mfalujo23/neighborhood-listing-platform', GITHUB_REF: 'refs/heads/fix/release-verification',
@@ -18,10 +18,46 @@ const read = async (_provider, path) => path.startsWith('/v4/aliases/') ? alias 
 test('diagnostic requires its exact mode, repository, branch, workflow and project', () => {
   for (const change of [{ CIS3610_RELEASE_MODE: 'stage-only' }, { CIS3610_RELEASE_ENABLED: 'false' },
     { GITHUB_REPOSITORY: 'other/repository' }, { GITHUB_REF: 'refs/heads/main' }, { VERCEL_PROJECT_ID: 'other-project' },
-    { VERCEL_ORG_ID: 'team_other' }, { VERCEL_SCOPE: 'other-account' },
+    { VERCEL_ORG_ID: 'team_other' }, { VERCEL_SCOPE: 'other-account' }, { CIS3610_DIAGNOSTIC_DEPLOYMENT: 'https://elsewhere.example' },
     { GITHUB_WORKFLOW_REF: 'other/path@main' }, { CIS3610_PREVIOUS_DEPLOYMENT: '--logs' }]) {
     assert.throws(() => diagnosticConfig({ ...env, ...change }))
   }
+})
+
+test('optional candidate inspection reports exact flag types and preserves current acceptance conditions', async () => {
+  const candidateConfig = diagnosticConfig({ ...env, CIS3610_DIAGNOSTIC_DEPLOYMENT: 'dpl_candidate_example' })
+  const candidate = { ...deployment, id: candidateConfig.candidateId, plan: 'hobby', url: 'candidate-example.vercel.app',
+    readySubstate: 'STAGED', target: 'production', autoAssignCustomDomains: false, aliasAssigned: false,
+    env: { PRIVATE_KEY: 'private-canary' }, routes: ['private-canary'] }
+  let calls = 0
+  const observe = async overrides => inspectCandidate(candidateConfig, { read: async (provider, path) => {
+    calls++
+    assert.equal(provider, 'vercel')
+    assert.equal(path, '/v13/deployments/dpl_candidate_example?teamId=' + candidateConfig.teamId + '&withGitRepoInfo=true')
+    return { ...candidate, ...overrides }
+  } })
+  const normal = await observe({})
+  assert.deepEqual(normal.aliasAssigned, { type: 'boolean', value: false })
+  assert.equal(normal.currentConditions.aliasExplicitlyUnassigned, true)
+  const zero = await observe({ aliasAssigned: 0 })
+  assert.deepEqual(zero.aliasAssigned, { type: 'number', value: 0 })
+  assert.equal(zero.currentConditions.aliasExplicitlyUnassigned, false)
+  const missing = await observe({ autoAssignCustomDomains: undefined, aliasAssigned: { token: 'private-canary' } })
+  assert.deepEqual(missing.autoAssignCustomDomains, { type: 'undefined', value: null })
+  assert.deepEqual(missing.aliasAssigned, { type: 'object', value: null })
+  assert.ok(!JSON.stringify([normal, zero, missing]).includes('private-canary'))
+  assert.equal(calls, 3)
+})
+
+test('candidate inspection rejects cross-project, cross-team, wrong source metadata and unsafe URLs', async () => {
+  const candidateConfig = diagnosticConfig({ ...env, CIS3610_DIAGNOSTIC_DEPLOYMENT: 'dpl_candidate_example' })
+  const candidate = { ...deployment, id: candidateConfig.candidateId, plan: 'hobby', url: 'candidate-example.vercel.app' }
+  for (const bad of [{ projectId: 'other' }, { ownerId: 'team_other' }, { team: { id: 'team_other' } },
+    { id: 'dpl_other' }, { plan: 'pro' }, { meta: { githubCommitSha: 'b'.repeat(40) } },
+    { gitSource: { sha: ['a'.repeat(40)] } }, { url: 'elsewhere.example' }, { url: [candidate.url] }]) {
+    await assert.rejects(inspectCandidate(candidateConfig, { read: async () => ({ ...candidate, ...bad }) }), /READ_ONLY_CANDIDATE_MISMATCH/)
+  }
+  assert.equal(diagnosticConfig(env).candidateId, null)
 })
 
 test('only inspect is executed after API identity checks; it preserves the Vercel token without putting it in argv', async () => {
