@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import { rateLimit } from 'express-rate-limit';
 import { timingSafeEqual } from 'node:crypto';
 import { isProperty, isPropertyType, isSponsor, type Property, type PropertyFilters, type Sponsor } from '../../shared/types.js';
+import { sampleContact } from '../../shared/marketing.js';
 
 export interface Database {
   query(text: string, values?: unknown[]): Promise<{ rows: Record<string, unknown>[] }>;
@@ -126,6 +127,19 @@ export function createApp(db: Database, frontendOrigin = 'http://localhost:3000'
     } catch {
       res.status(503).json({ error: 'Sponsor information is temporarily unavailable.' });
     }
+  });
+  app.get('/api/marketing/contact/:propertyId', async (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    if (Object.keys(req.query).length || !/^prop-\d{3}$/.test(req.params.propertyId)) {
+      res.status(400).json({ error: 'Invalid property contact request.' }); return;
+    }
+    const contact = sampleContact(req.params.propertyId);
+    if (!contact) { res.status(404).json({ error: 'No verified contact route is available.' }); return; }
+    try {
+      const result = await db.query('SELECT id FROM properties WHERE id = $1', [req.params.propertyId]);
+      if (result.rows.length !== 1) { res.status(404).json({ error: 'This property is unavailable.' }); return; }
+      res.json(contact);
+    } catch { res.status(503).json({ error: 'Contact information is temporarily unavailable.' }); }
   });
   app.use((_req, res) => { res.status(404).json({ error: 'Not found.' }); });
   app.use((error: unknown, _req: Request, res: Response, _next: NextFunction) => {

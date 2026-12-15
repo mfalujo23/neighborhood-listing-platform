@@ -8,3 +8,4 @@ pgdata/
 *.log
 .DS_Store
 ci-results/
+marketing-outbox/

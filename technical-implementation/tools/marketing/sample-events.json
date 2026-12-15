@@ -1,0 +1,18 @@
+{
+  "scope": "classroom-demo",
+  "month": "2026-12",
+  "placements": [
+    { "id": "header-sample", "label": "Sample header placement", "sampleChargeCents": 45000 },
+    { "id": "detail-sample", "label": "Sample property-detail placement", "sampleChargeCents": 30000 },
+    { "id": "featured-sample", "label": "Sample featured listing", "sampleChargeCents": 10000 }
+  ],
+  "events": [
+    { "id": "impression-1", "type": "impression", "occurredAt": "2026-12-01T12:00:00Z", "placementId": "header-sample", "visitorId": "sample-visitor-1" },
+    { "id": "click-1", "type": "outbound_click", "occurredAt": "2026-12-01T12:00:05Z", "placementId": "header-sample", "visitorId": "sample-visitor-1", "impressionId": "impression-1" },
+    { "id": "click-2", "type": "outbound_click", "occurredAt": "2026-12-01T12:00:06Z", "placementId": "header-sample", "visitorId": "sample-visitor-1", "impressionId": "impression-1" },
+    { "id": "impression-2", "type": "impression", "occurredAt": "2026-12-02T12:00:00Z", "placementId": "header-sample", "visitorId": "sample-visitor-2" },
+    { "id": "click-3", "type": "outbound_click", "occurredAt": "2026-12-02T12:00:05Z", "placementId": "header-sample", "visitorId": "sample-visitor-2", "impressionId": "impression-2" },
+    { "id": "impression-3", "type": "impression", "occurredAt": "2026-12-02T12:01:00Z", "placementId": "detail-sample", "visitorId": "sample-visitor-2" },
+    { "id": "impression-4", "type": "impression", "occurredAt": "2026-12-02T12:02:00Z", "placementId": "featured-sample", "visitorId": "sample-visitor-2" }
+  ]
+}

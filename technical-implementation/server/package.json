@@ -9,7 +9,9 @@
     "typecheck": "tsc --noEmit",
     "build": "tsc",
     "start": "node dist/server/src/index.js",
-    "test": "tsx --test test/*.test.ts"
+    "test": "tsx --test test/*.test.ts",
+    "report:marketing": "tsx ../tools/marketing/report.ts",
+    "demo:marketing": "tsx test/marketing-preview.ts"
   },
   "dependencies": {
     "bullmq": "^5.81.6",
