@@ -14,9 +14,7 @@ async function fixture(check) {
       await mkdir(join(directory, path), { recursive: true })
     }
     for (const name of ['package.json', 'package-lock.json', 'tsconfig.json', 'global.css']) await writeFile(join(directory, name), '{}\n')
-    for (const name of ['source.mjs', 'source-diagnostic.mjs']) {
-      await writeFile(join(directory, 'scripts/release', name), await readFile(new URL('../../scripts/release/' + name, import.meta.url)))
-    }
+    await writeFile(join(directory, 'scripts/release/source.mjs'), await readFile(new URL('../../scripts/release/source.mjs', import.meta.url)))
     const actualConfig = JSON.parse(await readFile(new URL('../../vercel.json', import.meta.url), 'utf8'))
     assert.equal(actualConfig.installCommand, 'npm ci --ignore-scripts')
     assert.equal(actualConfig.name, 'neighborhood-listing-platform')

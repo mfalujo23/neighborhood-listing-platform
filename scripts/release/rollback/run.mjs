@@ -4,7 +4,6 @@ import { resolve, join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { setTimeout as pause } from 'node:timers/promises'
 import { sourceManifest, root } from '../source.mjs'
-import { prepareSourceDiagnostic } from '../source-diagnostic.mjs'
 import { smoke } from '../smoke.mjs'
 import { createJsonReader, createVercelObserver } from './vercel-observer.mjs'
 import { createExecRunner, createVercelCommands, stageArguments } from './vercel-cli.mjs'
@@ -14,7 +13,6 @@ import { workloadToken } from './workload-token.mjs'
 const env = process.env
 const out = resolve(root, 'artifacts/production-release')
 let temporary
-let cleanupSourceDiagnostic
 let result
 try {
   if (env.CIS3610_RELEASE_ENABLED !== 'true' || env.GITHUB_ACTIONS !== 'true'
@@ -63,7 +61,6 @@ try {
   const smokeReports = []
   const io = { ...observer, ...cli, now: Date.now, wait: pause,
     stage: async ({ commit, drillOrigin }) => {
-      if (env.CIS3610_RELEASE_MODE === 'stage-only') cleanupSourceDiagnostic = await prepareSourceDiagnostic(root, manifest)
       const staged = await run(stageArguments({ scope: env.VERCEL_SCOPE, localConfig, commit, drillOrigin }))
       // Verify ownership/source before attaching the workload identity to this origin.
       const observed = await observer.deployment(new URL(staged.url).hostname)
@@ -95,7 +92,6 @@ try {
   const code = typeof error.message === 'string' && /^[A-Z0-9_]+$/.test(error.message) ? error.message : 'RELEASE_CHECK_FAILED'
   result = { candidateState: 'failed', exitCode: 1, reason: code, hostedRollbackVerified: false, databaseRollbackPerformed: false }
 } finally {
-  if (cleanupSourceDiagnostic) await cleanupSourceDiagnostic()
   if (temporary) await rm(temporary, { recursive: true, force: true })
   await mkdir(out, { recursive: true })
   await writeFile(resolve(out, 'result.json'), JSON.stringify(result, null, 2) + '\n')
