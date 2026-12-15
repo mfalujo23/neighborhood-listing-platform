@@ -6,21 +6,23 @@ import { mkdtemp, writeFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 
 test('CLI command contract uses only exact promotion/rollback targets and status checks', async () => {
-  const calls = []; const cli = createVercelCommands({ scope: 'mfalujo23', projectName: 'neighborhood-listing-platform' }, async args => { calls.push(args) })
+  const calls = []; const cli = createVercelCommands({ scope: 'team_example', projectName: 'neighborhood-listing-platform' }, async args => { calls.push(args) })
   await cli.promote('candidate_test'); await cli.promotionStatus(); await cli.rollback('previous_test'); await cli.rollbackStatus()
-  const flags = ['--scope', 'mfalujo23', '--non-interactive', '--no-color', '--timeout', '30s']
+  const flags = ['--scope', 'team_example', '--non-interactive', '--no-color', '--timeout', '30s']
   assert.deepEqual(calls, [['promote', 'candidate_test', ...flags], ['promote', 'status', 'neighborhood-listing-platform', ...flags], ['rollback', 'previous_test', ...flags], ['rollback', 'status', 'neighborhood-listing-platform', ...flags]])
   assert.ok(!JSON.stringify(calls).includes('token')); assert.ok(!JSON.stringify(calls).includes('upgrade'))
 })
 test('stage command never assigns domains and ordinary release explicitly clears drill configuration', () => {
-  const args = stageArguments({ scope: 'mfalujo23', localConfig: resolve('temporary-vercel.json'), commit: 'a'.repeat(40) })
+  const args = stageArguments({ scope: 'team_example', localConfig: resolve('temporary-vercel.json'), commit: 'a'.repeat(40) })
   assert.ok(args.includes('--prod')); assert.ok(args.includes('--skip-domain'))
   assert.ok(args.includes('RELEASE_ROLLBACK_DRILL_ORIGIN=')); assert.ok(args.includes('RELEASE_COMMIT_SHA=' + 'a'.repeat(40)))
   assert.throws(() => stageArguments({ scope: '--token', localConfig: resolve('config'), commit: 'a'.repeat(40) }))
+  assert.throws(() => stageArguments({ scope: 'personal-account', localConfig: resolve('config'), commit: 'a'.repeat(40) }), /STAGE_CONTEXT_INVALID/)
 })
 test('CLI target and scope reject option or shell injection', async () => {
   assert.throws(() => createVercelCommands({ scope: '--token', projectName: 'project' }, () => {}), /CLI_CONTEXT_INVALID/)
-  const calls = []; const cli = createVercelCommands({ scope: 'mfalujo23', projectName: 'project' }, async args => calls.push(args))
+  assert.throws(() => createVercelCommands({ scope: 'personal-account', projectName: 'project' }, () => {}), /CLI_CONTEXT_INVALID/)
+  const calls = []; const cli = createVercelCommands({ scope: 'team_example', projectName: 'project' }, async args => calls.push(args))
   await assert.rejects(cli.rollback('previous; do-other-work'), /DEPLOYMENT_ID_INVALID/)
   await assert.rejects(cli.rollback('https://other-project.example/'), /DEPLOYMENT_ID_INVALID/)
   await assert.rejects(cli.rollback('--force'), /DEPLOYMENT_ID_INVALID/)
@@ -57,13 +59,32 @@ test('transport uses bounded argument arrays and returns only the API-verifiable
   const calls = []
   const run = createExecRunner({ enabled: true, cliEntrypoint: resolve('test-cli.mjs'), cwd: resolve('.'), env: {},
     executeProcess: async (...args) => { calls.push(args); return { stdout: JSON.stringify(staged), stderr: 'private-canary' } } })
-  const args = stageArguments({ scope: 'mfalujo23', localConfig: resolve('config.json'), commit: 'a'.repeat(40) })
+  const args = stageArguments({ scope: 'team_example', localConfig: resolve('config.json'), commit: 'a'.repeat(40) })
   assert.ok(args.includes('--json'))
   assert.deepEqual(await run(args), { url: staged.deployment.url })
   assert.deepEqual(calls[0][1], [resolve('test-cli.mjs'), ...args])
   assert.equal(calls[0][2].shell, false)
   assert.equal(calls[0][2].timeout, 600000)
   assert.equal(calls[0][2].env.VERCEL_CLI_USE_NATIVE_BINARY, '0')
+  assert.equal(calls[0][2].env.APP_PRINCIPAL_ENABLED, '1')
+})
+
+test('app-token compatibility applies to promotion and rollback without changing credentials or team', async () => {
+  const env = { VERCEL_TOKEN: 'private-canary', VERCEL_ORG_ID: 'team_example', VERCEL_PROJECT_ID: 'prj_example', APP_PRINCIPAL_ENABLED: '0' }
+  let calls = 0
+  const run = createExecRunner({ enabled: true, cliEntrypoint: resolve('test-cli.mjs'), cwd: resolve('.'), env,
+    executeProcess: async (_binary, _args, options) => {
+      calls++
+      assert.equal(options.env.APP_PRINCIPAL_ENABLED, '1')
+      assert.equal(options.env.VERCEL_TOKEN, env.VERCEL_TOKEN)
+      assert.equal(options.env.VERCEL_ORG_ID, env.VERCEL_ORG_ID)
+      assert.equal(options.env.VERCEL_PROJECT_ID, env.VERCEL_PROJECT_ID)
+      return { stdout: 'private-canary', stderr: 'private-canary' }
+    } })
+  assert.deepEqual(await run(['promote', 'dpl_sample']), { returned: true })
+  assert.deepEqual(await run(['rollback', 'dpl_sample']), { returned: true })
+  assert.equal(calls, 2)
+  assert.equal(env.APP_PRINCIPAL_ENABLED, '0')
 })
 
 test('pinned startup checks metadata and version without authentication or native dispatch', async () => {

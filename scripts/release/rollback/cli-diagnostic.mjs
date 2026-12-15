@@ -46,7 +46,7 @@ export function diagnosticConfig(env) {
     && env.GITHUB_REF === 'refs/heads/fix/release-verification' && env.GITHUB_WORKFLOW === 'Production release'
     && env.GITHUB_WORKFLOW_REF === 'mfalujo23/neighborhood-listing-platform/.github/workflows/gated-release.yml@refs/heads/fix/release-verification', 'READ_ONLY_DIAGNOSTIC_NOT_ENABLED')
   insist(env.VERCEL_PROJECT_ID === 'prj_OFSQCQVOcHmNAglmklCMsBjWxzdh'
-    && env.VERCEL_ORG_ID === 'team_W2dezAF82VIlwiKARatvn4UE' && env.VERCEL_SCOPE === 'mfalujo23'
+    && env.VERCEL_ORG_ID === 'team_W2dezAF82VIlwiKARatvn4UE' && env.VERCEL_SCOPE === env.VERCEL_ORG_ID
     && /^dpl_[A-Za-z0-9_-]{5,95}$/.test(env.CIS3610_PREVIOUS_DEPLOYMENT ?? '')
     && /^[a-f0-9]{40}$/.test(env.CIS3610_PREVIOUS_COMMIT ?? '') && isAbsolute(env.RUNNER_TEMP ?? ''), 'READ_ONLY_DIAGNOSTIC_CONFIG_INVALID')
   return { projectId: env.VERCEL_PROJECT_ID, teamId: env.VERCEL_ORG_ID, scope: env.VERCEL_SCOPE,
@@ -64,12 +64,12 @@ export async function inspectProduction(config, env, { read, executeProcess = ex
   insist(deployment?.id === config.deploymentId && deployment.projectId === config.projectId && deployment.ownerId === config.teamId
     && deployment.readyState === 'READY' && (deployment.gitSource?.sha ?? deployment.meta?.githubCommitSha) === config.commit
     && (!deployment.gitSource?.sha || !deployment.meta?.githubCommitSha || deployment.gitSource.sha === deployment.meta.githubCommitSha), 'READ_ONLY_DEPLOYMENT_MISMATCH')
-  const childEnv = { ...env, VERCEL_CLI_USE_NATIVE_BINARY: '0', VERCEL_TELEMETRY_DISABLED: '1' }
+  const childEnv = { ...env, VERCEL_CLI_USE_NATIVE_BINARY: '0', VERCEL_TELEMETRY_DISABLED: '1', APP_PRINCIPAL_ENABLED: '1' }
   for (const key of ['GH_READ_TOKEN', 'GITHUB_TOKEN', 'GH_TOKEN', 'ACTIONS_ID_TOKEN_REQUEST_TOKEN', 'ACTIONS_ID_TOKEN_REQUEST_URL']) delete childEnv[key]
   let output
   try {
     output = await executeProcess(process.execPath, [config.cliEntrypoint, 'inspect', config.deploymentId,
-      '--json', '--non-interactive', '--no-color', '--scope', config.scope, '--timeout', '30s'],
+      '--json', '--non-interactive', '--no-color', '--scope', config.teamId, '--timeout', '30s'],
     { cwd: process.cwd(), env: childEnv, encoding: 'utf8', shell: false, windowsHide: true, timeout: 45000, maxBuffer: 1024 * 1024 })
   } catch (error) {
     return { passed: false, readOnly: true, deploymentMutationAttempted: false, reason: 'CLI_INSPECT_FAILED', diagnostic: sanitizedCliError(error, env) }

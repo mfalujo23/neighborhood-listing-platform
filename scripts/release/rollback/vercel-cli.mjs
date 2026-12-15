@@ -4,10 +4,11 @@ import { isAbsolute, resolve } from 'node:path'
 import { readFile } from 'node:fs/promises'
 const execute = promisify(execFile)
 const safe = /^[A-Za-z0-9][A-Za-z0-9_-]{2,99}$/
+const teamScope = /^team_[A-Za-z0-9_-]{3,95}$/
 
 /** Commands use argument arrays. run is injected; importing this module executes nothing. */
 export function createVercelCommands({ scope, projectName }, run) {
-  if (!safe.test(scope ?? '') || !safe.test(projectName ?? '') || typeof run !== 'function') throw new Error('CLI_CONTEXT_INVALID')
+  if (!teamScope.test(scope ?? '') || !safe.test(projectName ?? '') || typeof run !== 'function') throw new Error('CLI_CONTEXT_INVALID')
   const flags = ['--scope', scope, '--non-interactive', '--no-color', '--timeout', '30s']
   const change = operation => async id => {
     if (!safe.test(id ?? '')) throw new Error('DEPLOYMENT_ID_INVALID')
@@ -18,7 +19,7 @@ export function createVercelCommands({ scope, projectName }, run) {
 }
 
 export function stageArguments({ scope, localConfig, commit, drillOrigin }) {
-  if (!safe.test(scope ?? '') || !isAbsolute(localConfig ?? '') || !/^[a-f0-9]{40}$/.test(commit ?? '')) throw new Error('STAGE_CONTEXT_INVALID')
+  if (!teamScope.test(scope ?? '') || !isAbsolute(localConfig ?? '') || !/^[a-f0-9]{40}$/.test(commit ?? '')) throw new Error('STAGE_CONTEXT_INVALID')
   if (drillOrigin && !/^https:\/\/[a-z0-9.-]+$/.test(drillOrigin)) throw new Error('DRILL_ORIGIN_INVALID')
   return ['deploy', '--prod', '--skip-domain', '--yes', '--non-interactive', '--json', '--no-color', '--scope', scope,
     '--local-config', localConfig, '--meta', 'githubCommitSha=' + commit,
@@ -108,7 +109,7 @@ export function createExecRunner({ cliEntrypoint, cwd, env, enabled = false,
     let result
     try {
       result = await executeProcess(process.execPath, [cliEntrypoint, ...args],
-        { cwd, env: { ...env, VERCEL_CLI_USE_NATIVE_BINARY: '0' }, shell: false, windowsHide: true, timeout: args[0] === 'deploy' ? 600000 : 40000, maxBuffer: 1024 * 1024 })
+        { cwd, env: { ...env, VERCEL_CLI_USE_NATIVE_BINARY: '0', APP_PRINCIPAL_ENABLED: '1' }, shell: false, windowsHide: true, timeout: args[0] === 'deploy' ? 600000 : 40000, maxBuffer: 1024 * 1024 })
     } catch (error) {
       // Do not propagate CLI output or argv: either can contain credentials.
       report(commandFailureDiagnostic(args[0], error))

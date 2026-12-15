@@ -7,7 +7,7 @@ const env = { CIS3610_RELEASE_ENABLED: 'true', CIS3610_RELEASE_MODE: 'cli-diagno
   GITHUB_REPOSITORY: 'mfalujo23/neighborhood-listing-platform', GITHUB_REF: 'refs/heads/fix/release-verification',
   GITHUB_WORKFLOW: 'Production release', GITHUB_WORKFLOW_REF: 'mfalujo23/neighborhood-listing-platform/.github/workflows/gated-release.yml@refs/heads/fix/release-verification',
   VERCEL_PROJECT_ID: 'prj_OFSQCQVOcHmNAglmklCMsBjWxzdh', VERCEL_ORG_ID: 'team_W2dezAF82VIlwiKARatvn4UE',
-  VERCEL_SCOPE: 'mfalujo23', CIS3610_PREVIOUS_DEPLOYMENT: 'dpl_existing_sample', CIS3610_PREVIOUS_COMMIT: 'a'.repeat(40),
+  VERCEL_SCOPE: 'team_W2dezAF82VIlwiKARatvn4UE', CIS3610_PREVIOUS_DEPLOYMENT: 'dpl_existing_sample', CIS3610_PREVIOUS_COMMIT: 'a'.repeat(40),
   RUNNER_TEMP: resolve('temporary-test-runner'), VERCEL_TOKEN: 'private-canary-token', GH_READ_TOKEN: 'private-canary-github',
   ACTIONS_ID_TOKEN_REQUEST_TOKEN: 'private-canary-oidc', ACTIONS_ID_TOKEN_REQUEST_URL: 'https://example.actions.githubusercontent.com/?secret=private-canary-oidc' }
 const config = diagnosticConfig(env)
@@ -18,6 +18,7 @@ const read = async (_provider, path) => path.startsWith('/v4/aliases/') ? alias 
 test('diagnostic requires its exact mode, repository, branch, workflow and project', () => {
   for (const change of [{ CIS3610_RELEASE_MODE: 'stage-only' }, { CIS3610_RELEASE_ENABLED: 'false' },
     { GITHUB_REPOSITORY: 'other/repository' }, { GITHUB_REF: 'refs/heads/main' }, { VERCEL_PROJECT_ID: 'other-project' },
+    { VERCEL_ORG_ID: 'team_other' }, { VERCEL_SCOPE: 'other-account' },
     { GITHUB_WORKFLOW_REF: 'other/path@main' }, { CIS3610_PREVIOUS_DEPLOYMENT: '--logs' }]) {
     assert.throws(() => diagnosticConfig({ ...env, ...change }))
   }
@@ -29,11 +30,14 @@ test('only inspect is executed after API identity checks; it preserves the Verce
     executeProcess: async (binary, args, options) => {
       calls.push(args)
       assert.equal(binary, process.execPath)
-      assert.deepEqual(args, [config.cliEntrypoint, 'inspect', config.deploymentId, '--json', '--non-interactive', '--no-color', '--scope', config.scope, '--timeout', '30s'])
+      assert.deepEqual(args, [config.cliEntrypoint, 'inspect', config.deploymentId, '--json', '--non-interactive', '--no-color', '--scope', config.teamId, '--timeout', '30s'])
       assert.equal(options.encoding, 'utf8'); assert.equal(options.shell, false); assert.equal(options.timeout, 45000)
       assert.equal(options.env.VERCEL_TOKEN, env.VERCEL_TOKEN)
       assert.equal(options.env.GH_READ_TOKEN, undefined); assert.equal(options.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN, undefined)
       assert.equal(options.env.VERCEL_CLI_USE_NATIVE_BINARY, '0')
+      assert.equal(options.env.APP_PRINCIPAL_ENABLED, '1')
+      assert.equal(options.env.VERCEL_ORG_ID, config.teamId)
+      assert.equal(options.env.VERCEL_PROJECT_ID, config.projectId)
       return { stdout: JSON.stringify({ id: config.deploymentId, readyState: 'READY', target: 'production', routes: ['private-canary'] }) }
     } })
   assert.equal(calls.length, 1); assert.equal(reads.length, 3)
