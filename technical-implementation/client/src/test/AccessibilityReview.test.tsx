@@ -130,10 +130,36 @@ describe('accessibility review regressions', () => {
     render(<App />);
     const status = screen.getByRole('status', { name: 'Sponsor status' });
     await waitFor(() => expect(status).toHaveTextContent('Sponsor information is temporarily unavailable.'));
-    await user.click(screen.getByRole('button', { name: 'Retry sponsor' }));
+    screen.getByRole('button', { name: 'Retry sponsor' }).focus();
+    await user.keyboard('{Enter}');
     await screen.findByRole('complementary', { name: 'Sponsored Content' });
     expect(screen.getByRole('status', { name: 'Sponsor status' })).toBe(status);
-    expect(status).toBeEmptyDOMElement();
+    expect(status).toHaveTextContent('Sponsor information restored.');
+    expect(status).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole('link', { name: /Check Eligibility: Pacific Coast Mortgage/ })).toHaveFocus();
+  });
+
+  it('moves focus to Properties after Enter retries a failed search', async () => {
+    const user = userEvent.setup();
+    let offline = true;
+    vi.stubGlobal('fetch', vi.fn((url: string) => url.includes('/sponsors') ? response(null, 404)
+      : offline ? response({}, 503) : response([property])));
+    render(<App />);
+    const retry = await screen.findByRole('button', { name: 'Retry Connection' });
+    retry.focus();
+    await user.keyboard('{Enter}');
+    await screen.findByRole('alert');
+    const heading = screen.getByRole('heading', { name: 'Properties' });
+    expect(heading).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'Retry Connection' })).toHaveFocus();
+    offline = false;
+    await user.keyboard('{Enter}');
+    const home = await screen.findByRole('link', { name: property.title });
+    expect(heading).toHaveFocus();
+    await user.tab();
+    expect(home).toHaveFocus();
   });
 
   it('keeps the favorites status container through storage failure and recovery', async () => {
