@@ -9,3 +9,4 @@ evidence
 **/evidence
 **/*.log
 ci-results
+**/marketing-outbox

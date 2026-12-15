@@ -2,6 +2,42 @@
 
 Michael Falujo
 
+## Sample placements
+
+Classroom preview for Los Angeles and Pasadena. The examples below use sample listings and offers.
+
+**Search**   |   Any price   |   All property types
+
+| Sponsored · Pacific Coast Mortgage | [Check eligibility](#financing) |
+| --- | --- |
+| Explore loan options for your next home | Pasadena |
+
+| Featured | Featured | Featured |
+| --- | --- | --- |
+| [Pasadena](#pasadena) | Los Angeles | Long Beach |
+| $1,250,000 | $789,000 | $915,000 |
+| 3 beds · 2 baths | 1 bed · 1 bath | 4 beds · 3 baths |
+
+### Pasadena
+
+**1428 Elm Avenue** · Mid-Century Modern Villa · $1,250,000
+
+[Schedule tour](#listing-agent) · [Message agent](#listing-agent)
+
+### Financing
+
+**Sponsored by Pacific Coast Mortgage** · Ask about financing for this property.
+
+### Listing agent
+
+Both buttons lead to the sample Pasadena agent assigned to this home. The demo does not send a message or book a tour.
+
+### Biweekly newsletter
+
+**This week in Pasadena** · See the [three-bedroom villa on Elm Avenue](#pasadena).
+
+**Sponsored** · Planning a purchase? [Explore financing options](#financing).
+
 ## Placement demo
 
 Run `npm run build`, then `npm --prefix server run demo:marketing`. Open `http://127.0.0.1:3066/marketing-demo`.
@@ -21,10 +57,10 @@ The ordinary property-search page and original sample records remain available a
 
 Run `npm --prefix server run report:marketing -- --input ../tools/marketing/sample-events.json`.
 
-The command prints an aggregate sample report. It includes placement impressions, unique outbound clicks, example charges and effective cost per click. A unique click is one sample visitor per placement in the UTC month, linked to a preceding impression in that month. Duplicate event IDs are counted once; conflicting IDs, invalid dates and unmatched clicks are rejected. Zero-click cost is `n.a.`.
+The report shows impressions, unique outbound clicks, sample charges and effective cost per click. Each visitor counts once per placement when both the impression and click occur in the same UTC month. Duplicate events count once. Conflicting IDs, invalid dates and unmatched clicks are rejected. Zero-click cost is `n.a.`.
 
-The report contains no visitor IDs or contact details. Charges and events are clearly labeled examples. The command does not schedule or send reports.
+Append `--dry-run 2027-01-01` to preview December's three separate reports without saving files. Each compares one placement's cost per click with the $2.50–$4.50 course example. Visitor IDs and contact details are excluded.
 
-## Remaining work
+Append `--outbox` to run the local monthly job. It runs only on the first day of the UTC month and requires the prior month's input. Each sample placement gets one file in `server/marketing-outbox/`. Unknown destinations and conflicting drafts stop the job. Repeating the same job skips existing drafts.
 
-Qualify 50 agents with five active local listings and 50 mortgage/home-service prospects. Real placements need approved partners, contact destinations and assets. Actual outreach, replies, agreements, billing, a subscribed newsletter audience and first-of-month report delivery remain unfinished. No sales, customer traffic or participant results are claimed.
+Live delivery is disabled. It requires approved partners, verified destinations and measured results.
