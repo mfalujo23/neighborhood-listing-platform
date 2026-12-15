@@ -65,6 +65,12 @@ One teammate uses only the keyboard with the screen covered. The other records t
 | First home | $1,250,000. Mid-Century Modern Villa, heading 3. 1428 Elm Avenue, Pasadena, CA 91104. 3 beds, 2 baths, 2,100 sqft. Read once. | — | Pending |
 | Favorite | Save 1428 Elm Avenue to favorites, toggle button. Space changes not pressed to pressed. | — | Pending |
 
+### Keyboard recovery
+
+In the December 15 browser test, a failed retry moved focus to Properties. Tab returned to Retry Connection. When the search recovered, Tab reached the first home. Retrying the sponsor moved focus to its status, then Tab reached Check Eligibility.
+
+The [recovery tests](client/src/test/AccessibilityReview.test.tsx) check both paths. A Guidepup simulation verified the five tasks in the browser markup. Spoken announcements still need a listener.
+
 ### Browser checks
 
 On December 15, Tab reached both filters, Search, Reset, the sponsor link, the listing link and Save in order. Space changed the favorite from off to on. It stayed on after a reload. The combined $1,000,000 minimum and Condo filters returned zero homes. Reset restored all three. These checks verified browser behavior only.

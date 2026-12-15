@@ -27,7 +27,9 @@ export function App() {
   const [error, setError] = useState(false);
   const [retry, setRetry] = useState(0);
   const [sponsor, setSponsor] = useState<Sponsor | null>(null);
-  const [sponsorError, setSponsorError] = useState(false);
+  const [sponsorState, setSponsorState] = useState<'loading' | 'ready' | 'error'>('loading');
+  const sponsorStatus = useRef<HTMLParagraphElement>(null);
+  const resultsHeading = useRef<HTMLHeadingElement>(null);
   const [sponsorRetry, setSponsorRetry] = useState(0);
   const [favorites, setFavorites] = useState<string[]>(readFavorites);
   const [sessionOnly, setSessionOnly] = useState(false);
@@ -128,11 +130,13 @@ export function App() {
 
   useEffect(() => {
     const controller = new AbortController();
-    setSponsorError(false);
+    if (sponsorRetry > 0) sponsorStatus.current?.focus();
     void getSponsor(controller.signal).then((data) => {
-      if (!controller.signal.aborted) setSponsor(data);
+      if (controller.signal.aborted) return;
+      setSponsor(data);
+      setSponsorState('ready');
     }).catch(() => {
-      if (!controller.signal.aborted) { setSponsor(null); setSponsorError(true); }
+      if (!controller.signal.aborted) setSponsorState('error');
     });
     return () => controller.abort();
   }, [sponsorRetry]);
@@ -145,6 +149,12 @@ export function App() {
   function toggleFavorite(id: string) {
     setFavorites((previous) => previous.includes(id) ? previous.filter((item) => item !== id) : [...previous, id]);
   }
+
+  const sponsorError = sponsorState === 'error';
+  const sponsorMessage = sponsorError ? 'Sponsor information is temporarily unavailable.'
+    : sponsorRetry === 0 ? ''
+    : sponsorState === 'loading' ? 'Loading sponsor…'
+    : sponsor ? 'Sponsor information restored.' : 'No sponsor available.';
 
   const status = loading ? 'Loading properties…' : error ? ''
     : `Showing ${properties.length} ${properties.length === 1 ? 'property' : 'properties'} matching your filters.`;
@@ -161,18 +171,24 @@ export function App() {
           <button type="button" className="secondary" onClick={() => { closeDetails(); document.getElementById('main-content')?.focus(); }}>Clear property link</button></div>}
         <SearchFilters value={draft} onChange={change} onSubmit={() => apply(draft)}
           onReset={() => { setDraft(defaultFilters); apply(defaultFilters); }} />
-        {sponsor && <SponsorBanner key={sponsor.id} sponsor={sponsor} />}
         <div className={sponsorError ? 'error-panel' : undefined}>
-          <p role="status" aria-label="Sponsor status" aria-atomic="true">{sponsorError ? 'Sponsor information is temporarily unavailable.' : ''}</p>
-          {sponsorError && <button type="button" className="secondary" onClick={() => setSponsorRetry((value) => value + 1)}>Retry sponsor</button>}
+          <p ref={sponsorStatus} tabIndex={-1} role="status" aria-label="Sponsor status" aria-atomic="true">{sponsorMessage}</p>
+          {sponsorError && <button type="button" className="secondary" onClick={() => {
+            setSponsorState('loading');
+            setSponsorRetry((value) => value + 1);
+          }}>Retry sponsor</button>}
         </div>
-        <h2 id="results-title" className="results-heading">Properties</h2>
+        {sponsor && <SponsorBanner key={sponsor.id} sponsor={sponsor} />}
+        <h2 ref={resultsHeading} tabIndex={-1} id="results-title" className="results-heading">Properties</h2>
         <p role="status" aria-live="polite" aria-atomic="true" className="results-status">{status}</p>
         <p role="status" aria-label="Favorites status" aria-atomic="true" className="muted">{sessionOnly ? 'Favorites are saved for this visit only because browser storage is unavailable.' : ''}</p>
         {error && <section aria-labelledby="property-error-title" className="error-panel"><div role="alert">
           <h2 id="property-error-title">Service Temporarily Unavailable</h2>
           <p>We could not load properties. Check your connection and try again.</p></div>
-          <button type="button" onClick={() => setRetry((value) => value + 1)}>Retry Connection</button></section>}
+          <button type="button" onClick={() => {
+            resultsHeading.current?.focus();
+            setRetry((value) => value + 1);
+          }}>Retry Connection</button></section>}
         {!loading && !error && properties.length === 0 && <div className="empty-panel"><p>No properties match these filters.</p></div>}
         <section aria-labelledby="results-title" aria-busy={loading} className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {!loading && !error && properties.map((property) => <PropertyCard key={property.id} property={property}
