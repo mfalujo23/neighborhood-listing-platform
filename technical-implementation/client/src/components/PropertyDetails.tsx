@@ -1,10 +1,11 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { type Property } from '../../../shared/types';
 
-export function PropertyDetails({ property, onClose, trigger }: {
+export function PropertyDetails({ property, onClose, trigger, children }: {
   property: Property;
   onClose: () => void;
   trigger: HTMLElement;
+  children?: ReactNode;
 }) {
   const dialog = useRef<HTMLElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -39,6 +40,7 @@ export function PropertyDetails({ property, onClose, trigger }: {
         <dt>Bathrooms</dt><dd>{property.bathrooms}</dd><dt>Area</dt><dd>{property.squareFeet.toLocaleString('en-US')} sqft</dd>
         <dt>Property type</dt><dd>{property.propertyType}</dd></dl>
       <p className="muted">Professor-provided sample listing for classroom testing.</p>
+      {children}
       <button type="button" onClick={onClose}>Close property details</button>
     </section>
   </div>;

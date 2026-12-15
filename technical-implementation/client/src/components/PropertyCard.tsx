@@ -8,9 +8,10 @@ interface Props {
   favorite: boolean;
   onToggle: (id: string) => void;
   onOpen: (property: Property, trigger: HTMLAnchorElement) => void;
+  featured?: boolean;
 }
 
-export function PropertyCard({ property, favorite, onToggle, onOpen }: Props) {
+export function PropertyCard({ property, favorite, onToggle, onOpen, featured = false }: Props) {
   const [imageFailed, setImageFailed] = useState(false);
   const unavailableId = useId();
   useEffect(() => { setImageFailed(false); }, [property.imageUrl]);
@@ -23,6 +24,7 @@ export function PropertyCard({ property, favorite, onToggle, onOpen }: Props) {
         {imageFailed && <span id={unavailableId} className="sr-only">Property Photo Unavailable</span>}
       </div>
       <div className="card-body">
+        {featured && <p className="featured-badge">Featured · Sample placement</p>}
         <header>
           <p className="price">{new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(property.price)}</p>
           <h3><a id={`property-link-${property.id}`} href={`#property-${encodeURIComponent(property.id)}`}

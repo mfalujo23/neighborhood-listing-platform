@@ -2,7 +2,7 @@ name: Security and Chaos checks
 
 on:
   pull_request:
-    branches: [main, implementation/technical-december]
+    branches: [main, implementation/technical-december, implementation/security-chaos-december]
     paths:
       - 'technical-implementation/**'
       - '.github/workflows/technical-implementation.yml'

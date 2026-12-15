@@ -1,4 +1,5 @@
 import { isProperty, isSponsor, type Property, type Sponsor } from '../../shared/types';
+import { validatedContact, type ContactRecord } from '../../shared/marketing';
 
 const base = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/$/, '');
 
@@ -64,6 +65,18 @@ export async function getSponsor(signal: AbortSignal): Promise<Sponsor | null> {
   const data = response.data;
   if (!isSponsor(data)) throw new Error('Invalid sponsor response.');
   return data;
+}
+
+export async function getMarketingContact(propertyId: string, signal: AbortSignal): Promise<ContactRecord> {
+  const response = await request(`/marketing/contact/${encodeURIComponent(propertyId)}`, signal);
+  if (!response.ok || typeof response.data !== 'object' || response.data === null) throw new Error('Contact unavailable.');
+  const data = response.data as ContactRecord;
+  if (typeof data.agentName !== 'string' || typeof data.destination !== 'string' || typeof data.agentId !== 'string') {
+    throw new Error('Invalid contact response.');
+  }
+  const contact = validatedContact(data, propertyId, 'classroom-demo');
+  if (!contact) throw new Error('No verified contact route.');
+  return contact;
 }
 
 export function safeExternalUrl(value: string): string | null {
