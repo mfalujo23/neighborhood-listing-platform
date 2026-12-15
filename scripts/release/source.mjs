@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { readFile, readdir, mkdir, writeFile } from 'node:fs/promises'
 import { resolve, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { readSourceDiagnostic } from './source-diagnostic.mjs'
 
 export const root = fileURLToPath(new URL('../..', import.meta.url))
 const directories = ['src', 'scripts', 'config', 'data', 'fixtures', 'public', 'styles', 'supabase']
@@ -54,4 +55,11 @@ if (process.argv[1] && relative(root, resolve(process.argv[1])).replaceAll('\\',
   await mkdir(resolve(root, 'config'), { recursive: true })
   await writeFile(resolve(root, 'config/release-source.json'), JSON.stringify(manifest, null, 2) + '\n')
   console.log('Release source digest: ' + manifest.digest)
+  const diagnostic = await readSourceDiagnostic(root, manifest)
+  if (diagnostic) {
+    const { changed, missing, ...summary } = diagnostic
+    console.log('Release source comparison: ' + JSON.stringify({ ...summary, changedFiles: changed.length, missingFiles: missing.length }))
+    for (const file of changed) console.log('Release source changed: ' + JSON.stringify(file))
+    for (const file of missing) console.log('Release source missing: ' + JSON.stringify(file))
+  }
 }
