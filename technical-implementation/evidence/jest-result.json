@@ -1,0 +1,21 @@
+{
+  "source": "client/src/test/PropertyDetails.jest.tsx",
+  "sha256": "b4316e0aa5b913e0a50902c71f68d439d38ab54cfe0a7e58dd78237dc706d578",
+  "suite": "Jest 30.5.2 and React Testing Library",
+  "command": "node node_modules/jest/bin/jest.js --runInBand --json --no-cache",
+  "started": "2026-12-15T19:04:44.1260000Z",
+  "passed": 2,
+  "failed": 0,
+  "tests": [
+    {
+      "title": "Enter opens details, Tab stays inside, and Escape returns to the listing link",
+      "status": "passed",
+      "duration": 245
+    },
+    {
+      "title": "Space saves a favorite independently of the listing link",
+      "status": "passed",
+      "duration": 113
+    }
+  ]
+}

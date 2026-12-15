@@ -8,7 +8,16 @@
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "test": "vitest run"
+    "test": "vitest run && jest --runInBand"
+  },
+  "jest": {
+    "testEnvironment": "jsdom",
+    "testMatch": ["<rootDir>/src/test/*.jest.tsx"],
+    "transform": {
+      "^.+\\.tsx?$": ["ts-jest", {
+        "tsconfig": { "module": "CommonJS", "moduleResolution": "Node", "isolatedModules": true }
+      }]
+    }
   },
   "dependencies": {
     "react": "^18.3.1",
@@ -23,9 +32,12 @@
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "6.3.1",
     "autoprefixer": "^10.4.19",
+    "jest": "30.5.2",
+    "jest-environment-jsdom": "30.5.2",
     "jsdom": "^25.0.1",
     "postcss": "^8.4.38",
     "tailwindcss": "^3.4.3",
+    "ts-jest": "29.4.15",
     "typescript": "^5.4.5",
     "vite": "8.4.3",
     "vitest": "5.1.2"
