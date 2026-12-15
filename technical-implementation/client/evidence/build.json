@@ -1,0 +1,6 @@
+{
+  "exitCode": 0,
+  "finishedAt": "2026-12-14T20:27:36.9976837Z",
+  "command": "node node_modules/vite/bin/vite.js build",
+  "startedAt": "2026-12-14T20:27:25.1592165Z"
+}

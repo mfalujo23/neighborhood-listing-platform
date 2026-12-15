@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-12-14T20:57:03.462353+00:00",
+  "sourceHead": "3bd16ae33ea5f5875fc7aab9eb19af390e1f4033",
+  "scope": "Review of the actual Lighthouse full-page image, axe affected-node report and matching CSS/markup; calculated specified-color contrast. Not a screen-reader test or a claim that axe completed this rule.",
+  "axeRule": "color-contrast",
+  "axeIncompleteNodeCount": 3,
+  "affectedMarkup": "<span aria-hidden=\"true\">\u2661</span>",
+  "visibleText": "Save",
+  "stateAttribute": "aria-pressed",
+  "foreground": "#171717",
+  "normalBackground": "#ffffff",
+  "hoverBackground": "#e5e5e5",
+  "normalRatio": 17.9278402530276,
+  "hoverRatio": 14.231935591755258,
+  "minimumChecked": 4.5,
+  "specifiedColorsPass": true,
+  "axeReportUnchanged": true,
+  "reference": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+  "imageSha256": "43df28935850a126fa0beabcac0f6aeefca2619d48587e3781c13bf7ae6a17bd"
+}

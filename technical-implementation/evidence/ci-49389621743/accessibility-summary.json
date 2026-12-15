@@ -1,0 +1,13 @@
+{
+  "checkedAt": "2026-12-14T20:54:02.189Z",
+  "passed": true,
+  "lighthouseAccessibility": 100,
+  "axeCriticalViolations": 0,
+  "axeViolationCount": 0,
+  "axeIncompleteCount": 1,
+  "violationIds": [],
+  "incompleteIds": [
+    "color-contrast"
+  ],
+  "scope": "Automated initial-page checks only; incomplete rules and screen-reader behavior still require human review."
+}

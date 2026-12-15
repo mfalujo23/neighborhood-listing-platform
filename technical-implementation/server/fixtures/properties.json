@@ -1,0 +1,28 @@
+{
+  "value": [
+    {
+      "id": "prop-101", "title": "Mid-Century Modern Villa",
+      "address": { "street": "1428 Elm Avenue", "city": "Pasadena", "state": "CA", "zipCode": "91104" },
+      "price": 1250000, "bedrooms": 3, "bathrooms": 2, "squareFeet": 2100,
+      "imageUrl": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80",
+      "imageAlt": "White modern house with large windows and a swimming pool",
+      "propertyType": "single-family"
+    },
+    {
+      "id": "prop-102", "title": "Downtown High-Rise Loft",
+      "address": { "street": "400 South Spring St #8B", "city": "Los Angeles", "state": "CA", "zipCode": "90013" },
+      "price": 789000, "bedrooms": 1, "bathrooms": 1, "squareFeet": 950,
+      "imageUrl": "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80",
+      "imageAlt": "Bright living room with large windows and beige sofas",
+      "propertyType": "condo"
+    },
+    {
+      "id": "prop-103", "title": "Craftsman Family Residence",
+      "address": { "street": "2214 Raymond Avenue", "city": "Long Beach", "state": "CA", "zipCode": "90806" },
+      "price": 915000, "bedrooms": 4, "bathrooms": 3, "squareFeet": 2450,
+      "imageUrl": "https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=800&q=80",
+      "imageAlt": "Gray house with a covered porch, gabled roof, and green lawn",
+      "propertyType": "single-family"
+    }
+  ]
+}

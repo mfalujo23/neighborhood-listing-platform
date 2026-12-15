@@ -1,0 +1,128 @@
+{
+  "recordedAt": "2026-12-14T20:06:02.037416+00:00",
+  "scope": "Local source, HTTP and disposable SQL checks; not Docker, real Redis timing or screen-reader evidence.",
+  "checks": [
+    {
+      "directory": "server",
+      "command": "node node_modules/typescript/bin/tsc --noEmit",
+      "startedAt": "2026-12-14T20:05:51.383790+00:00",
+      "finishedAt": "2026-12-14T20:05:52.853167+00:00",
+      "exit": 0
+    },
+    {
+      "directory": "server",
+      "command": "node --import tsx --test test/api.test.ts test/security.test.ts test/ingestion.test.ts",
+      "startedAt": "2026-12-14T20:05:52.853167+00:00",
+      "finishedAt": "2026-12-14T20:05:59.035480+00:00",
+      "exit": 0,
+      "tests": 25,
+      "passed": 25,
+      "database": "Disposable PGlite",
+      "http": "Temporary loopback HTTP servers"
+    },
+    {
+      "directory": "server",
+      "command": "node node_modules/typescript/bin/tsc",
+      "startedAt": "2026-12-14T20:05:59.035480+00:00",
+      "finishedAt": "2026-12-14T20:06:00.645652+00:00",
+      "exit": 0
+    },
+    {
+      "directory": ".",
+      "command": "node node_modules/eslint/bin/eslint.js server/src server/test client/src shared --max-warnings 0",
+      "startedAt": "2026-12-14T20:06:00.645652+00:00",
+      "finishedAt": "2026-12-14T20:06:02.020693+00:00",
+      "exit": 0
+    }
+  ],
+  "frontendTestsPassed": 17,
+  "frontendReceipt": "client/evidence/client-verification.json",
+  "dockerExecuted": false,
+  "realRedisRetriesExecuted": false,
+  "screenReaderExecuted": false,
+  "actualExternalRESOCalls": false,
+  "files": [
+    {
+      "path": "server/src/app.ts",
+      "sha256": "6d11f4eec18f9adea612b076cdd8bc2f11eda124007517cd0eccfb217433f522"
+    },
+    {
+      "path": "server/src/index.ts",
+      "sha256": "ad2ef76bb537ce0d3e230ed0d9ca527295e6dad778b1350da452dc9477b39bc7"
+    },
+    {
+      "path": "server/src/ingestion/fetchListings.ts",
+      "sha256": "35d34d2586690dc40c3d5cf435a00f368fe5741c66e2f3335c4caa08016bcd05"
+    },
+    {
+      "path": "server/src/ingestion/inspectQueue.ts",
+      "sha256": "758a278de7d509cdfd080c52a75e34f62cb5a30930e8a47c31e0abb4fed9e68b"
+    },
+    {
+      "path": "server/src/ingestion/syncWorker.ts",
+      "sha256": "a41a6de3e0c1ec1d8f0a0c087cb87d7a3304a34ebbb6ac594fde6d2d6958bc1a"
+    },
+    {
+      "path": "server/test/api.test.ts",
+      "sha256": "99d16d512b2982314818d960bce3098952dcdeb44a9169549e1db07488a876ce"
+    },
+    {
+      "path": "server/test/ingestion.test.ts",
+      "sha256": "208b0c94d0462ab30e52d67a42c0d2e4f67a37dcd470d8d8f70c2ae7d986477b"
+    },
+    {
+      "path": "server/test/security.test.ts",
+      "sha256": "3471b1fe1f02f13b2975f9b2e7ab56f833332ca6c448707a9591d6e162776fd4"
+    },
+    {
+      "path": "server/fixtures/properties.json",
+      "sha256": "4c853a23f79572906aec3023fe2212772fe485013e0aef14c005b06cdcf154d6"
+    },
+    {
+      "path": "server/db/init.sql",
+      "sha256": "f51433ae3d5b93f9e5ac06b63a42d5ba48e0c8f06c6344fdfa653977946ca50e"
+    },
+    {
+      "path": "shared/types.ts",
+      "sha256": "cec61ac0c0247f3da8a74f8b8f1f9a8af52849ae1fba047c14e00db103313429"
+    },
+    {
+      "path": "tools/controlled-upstream.mjs",
+      "sha256": "93fa6fa0c739489dafc082436d533c1995a856bce5a05d643a9540af76a5de01"
+    },
+    {
+      "path": "tools/create-local-env.mjs",
+      "sha256": "2d5d05edb690d19f009bd5f2635e61ec42264ca3f3f7ca5b746f180d960e5db1"
+    },
+    {
+      "path": "docker-compose.yml",
+      "sha256": "6109b95f448e37814d66556219504304d136810956e3d24194a48aeec0f7ac03"
+    },
+    {
+      "path": "docker-compose.prod.yml",
+      "sha256": "4421a7cc96d17a8379641bf62bcf60879f675fda022095fe9238bd576619d029"
+    },
+    {
+      "path": "server/Dockerfile",
+      "sha256": "8bde2ecdd88bc7667329fe3ee26fd63390da8f8990bc6d268c53254f4ce4a859"
+    },
+    {
+      "path": "client/Dockerfile",
+      "sha256": "016b88d80149b4eda60341b4931e2500cce1a73e7c60d44ed52a14d5ef3041f5"
+    },
+    {
+      "path": "client/nginx.conf",
+      "sha256": "1e5a7f0d815be86737a942341bf1672d8753b24da50fa5cc934fe0d4902f6017"
+    },
+    {
+      "path": "server/package.json",
+      "sha256": "4e1a4421995845225a7b1e757355f78fe495f6dd667135fd97a422f56e73111a"
+    },
+    {
+      "path": "server/package-lock.json",
+      "sha256": "fb83be350de40917514bee7e6e740ff8df6f352387bc2cd165e30e2b66d14a66"
+    }
+  ],
+  "frontendReviewFixesVerifiedAt": "2026-12-14T20:20:23.216150+00:00",
+  "frontendReviewLintReceipt": "evidence/review-fixes-lint.json"
+}

@@ -1,0 +1,146 @@
+{
+  "checkedAt": "2026-12-14T20:54:03.150Z",
+  "sourceCommit": "9de1e764e556b610ea403e6db961ccef04ccf7d9",
+  "sourceHead": "3bd16ae33ea5f5875fc7aab9eb19af390e1f4033",
+  "scope": "Isolated GitHub runner containers with classroom records and a controlled upstream; no Vercel, Supabase, licensed RESO feed, human screen-reader or participant result.",
+  "project": "cis3610-hardening-49389621743-1",
+  "passed": true,
+  "checks": [
+    {
+      "name": "Database and API health",
+      "passed": true,
+      "detail": {
+        "status": "healthy"
+      }
+    },
+    {
+      "name": "Frontend and sample API responses",
+      "passed": true,
+      "detail": {
+        "pageStatus": 200,
+        "propertyCount": 3,
+        "sponsorCount": 1,
+        "frontendHeaders": "nosniff and SAMEORIGIN"
+      }
+    },
+    {
+      "name": "Unprivileged application containers and private data network",
+      "passed": true,
+      "detail": {
+        "api": "node",
+        "client": "nginx",
+        "databasePublishedPorts": 0,
+        "redisPublishedPorts": 0,
+        "dataNetworkInternal": true
+      }
+    },
+    {
+      "name": "Headers, exact-origin CORS, input limits and admin guard",
+      "passed": true,
+      "detail": {
+        "headers": {
+          "contentTypeOptions": "nosniff",
+          "frameOptions": "SAMEORIGIN",
+          "poweredBy": null
+        },
+        "deniedOriginStatus": 403,
+        "allowedOriginStatus": 200,
+        "invalidQueries": 5,
+        "unauthorizedAdminStatuses": [
+          401,
+          401
+        ],
+        "arbitrarySyncInputStatus": 400,
+        "oversizedJsonStatus": 413
+      }
+    },
+    {
+      "name": "Public rate limit: 100 requests, then five rejections",
+      "passed": true,
+      "detail": {
+        "requests": 105,
+        "allowed": 100,
+        "limited": 5,
+        "finalStatuses": [
+          429,
+          429,
+          429,
+          429,
+          429
+        ]
+      }
+    },
+    {
+      "name": "Admin rate limit: five requests, then one rejection",
+      "passed": true,
+      "detail": {
+        "requests": 6,
+        "statuses": [
+          202,
+          202,
+          202,
+          202,
+          202,
+          429
+        ]
+      }
+    },
+    {
+      "name": "Actual database outage, keyboard recovery and broken-image fallback",
+      "passed": true,
+      "detail": {
+        "databaseStoppedAndRestored": true,
+        "browserChecks": 6,
+        "keyboardRetryWithoutReload": true,
+        "svgFallbackRatio": "16:9",
+        "originalAltPreserved": true,
+        "originalUrlRestored": true
+      }
+    },
+    {
+      "name": "BullMQ controlled HTTP 500 retries and retained failure",
+      "passed": true,
+      "detail": {
+        "totalAttempts": 3,
+        "observedRetryWaitsMs": [
+          2142,
+          4021
+        ],
+        "failedJobRetained": true,
+        "reason": "UPSTREAM_HTTP_500",
+        "jobId": "6",
+        "rowsUnchanged": true,
+        "upstream": "Isolated controlled-upstream service, HTTP 500; no real RESO feed.",
+        "recoveryCompleted": true,
+        "recoveryCount": 3
+      }
+    },
+    {
+      "name": "Sample data and named volume survive database recreation",
+      "passed": true,
+      "detail": {
+        "recreated": true,
+        "markerPreserved": true,
+        "propertyCount": 3,
+        "sponsorCount": 1
+      }
+    },
+    {
+      "name": "Docker accessibility thresholds",
+      "passed": true,
+      "detail": {
+        "checkedAt": "2026-12-14T20:54:02.189Z",
+        "passed": true,
+        "lighthouseAccessibility": 100,
+        "axeCriticalViolations": 0,
+        "axeViolationCount": 0,
+        "axeIncompleteCount": 1,
+        "violationIds": [],
+        "incompleteIds": [
+          "color-contrast"
+        ],
+        "scope": "Automated initial-page checks only; incomplete rules and screen-reader behavior still require human review."
+      }
+    }
+  ]
+}

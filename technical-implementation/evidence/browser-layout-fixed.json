@@ -1,0 +1,30 @@
+{
+  "checkedAt": "2026-12-14T20:04:22.629Z",
+  "runtime": "Local preview; not Docker",
+  "layouts": [
+    {
+      "columns": "373.328px 373.328px 373.344px",
+      "display": "grid",
+      "scrollWidth": 1265,
+      "viewport": 1280
+    },
+    {
+      "columns": "348.5px 348.5px",
+      "display": "grid",
+      "scrollWidth": 753,
+      "viewport": 768
+    },
+    {
+      "columns": "328px",
+      "display": "grid",
+      "scrollWidth": 360,
+      "viewport": 375
+    },
+    {
+      "columns": "273px",
+      "display": "grid",
+      "scrollWidth": 305,
+      "viewport": 320
+    }
+  ]
+}

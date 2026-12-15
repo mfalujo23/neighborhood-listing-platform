@@ -1,0 +1,71 @@
+{
+  "status": "Initial local browser checks. Keyboard, filter and favorite observations passed; grid layout failed and was subsequently corrected.",
+  "receipt": {
+    "checkedAt": "2026-12-14T20:01:57.514Z",
+    "source": "work/december-technical-stack",
+    "runtime": "Local Express and Vite with disposable PGlite; not Docker",
+    "checks": [
+      {
+        "check": "Skip link focuses main",
+        "observed": {
+          "id": "main-content",
+          "tag": "MAIN"
+        }
+      },
+      {
+        "check": "Enter opens details with focused close button",
+        "observed": {
+          "dialogCount": 1,
+          "focused": "Close property details"
+        }
+      },
+      {
+        "check": "Tab stays in the dialog",
+        "observed": "Close property details"
+      },
+      {
+        "check": "Escape returns focus to property title",
+        "observed": "Mid-Century Modern Villa"
+      },
+      {
+        "check": "Space toggles favorite and reload preserves it",
+        "observed": "true"
+      },
+      {
+        "check": "Combined minimum price/type filters",
+        "observed": {
+          "url": "http://127.0.0.1:3053/?minPrice=1000000&propertyType=single-family#main-content",
+          "status": "Showing 1 property matching your filters."
+        }
+      },
+      {
+        "check": "Empty result explains next step",
+        "observed": "Featured Real Estate\n\nExplore properties and neighborhood sponsors.\n\nClassroom demonstration using the professor\u00e2\u20ac\u2122s sample records. Listings and offers are not verified.\n\nMin Price\nAny price\n$500,000\n$750,000\n$1,000,000\nProperty Type\nAll types\nSingle-family\nCondo\nTownhouse\nSearch properties\nReset filters\n\nSPONSORED \u00c2\u00b7 CLASSROOM EXAMPLE\n\nPacific Coast Mortgage\n\nLock in 30-year fixed rates under 5.8% this week only.\n\nProfessor-provided sample copy. This is not a verified offer.\n\nCheck Eligibility\n\u00e2\u2020\u2014\nProperties\n\nShowing 0 properties matching your filters.\n\nNo properties match these filters."
+      },
+      {
+        "check": "375px mobile reflow",
+        "observed": {
+          "documentWidth": 360,
+          "grid": "none",
+          "viewport": 375
+        }
+      },
+      {
+        "check": "1280px desktop grid",
+        "observed": {
+          "documentWidth": 1265,
+          "grid": "none",
+          "viewport": 1280
+        }
+      },
+      {
+        "check": "320px narrow reflow",
+        "observed": {
+          "documentWidth": 305,
+          "grid": "none",
+          "viewport": 320
+        }
+      }
+    ]
+  }
+}

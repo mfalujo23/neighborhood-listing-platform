@@ -1,0 +1,7 @@
+api-1  | 2026-12-14T20:53:19.934098012Z Server running on port 5000
+api-1  | 2026-12-14T20:53:26.944225647Z {"at":"2026-12-14T20:53:26.943Z","event":"sync_attempt","jobId":"6","attempt":1}
+api-1  | 2026-12-14T20:53:27.014480135Z {"at":"2026-12-14T20:53:27.014Z","event":"sync_retry","jobId":"6","attempt":1,"nextDelayMs":2000,"reason":"UPSTREAM_HTTP_500"}
+api-1  | 2026-12-14T20:53:29.085291543Z {"at":"2026-12-14T20:53:29.085Z","event":"sync_attempt","jobId":"6","attempt":2}
+api-1  | 2026-12-14T20:53:29.088586153Z {"at":"2026-12-14T20:53:29.088Z","event":"sync_retry","jobId":"6","attempt":2,"nextDelayMs":4000,"reason":"UPSTREAM_HTTP_500"}
+api-1  | 2026-12-14T20:53:33.106904204Z {"at":"2026-12-14T20:53:33.106Z","event":"sync_attempt","jobId":"6","attempt":3}
+api-1  | 2026-12-14T20:53:33.111166293Z {"at":"2026-12-14T20:53:33.111Z","event":"sync_failed","jobId":"6","attempt":3,"nextDelayMs":null,"reason":"UPSTREAM_HTTP_500"}

@@ -1,0 +1,52 @@
+{
+  "buildExit": 0,
+  "testsPassed": 17,
+  "testsExit": 0,
+  "sourceSHA256": {
+    "index.html": "5a66676c05100be54b68754ad8b2ed326dd887bfb52d54aae4646333ace6b180",
+    "package-lock.json": "113a82bb86a24c5f77ec142c51827d0fa88ac933d66b9a5e34304b1138107ef4",
+    "package.json": "da033c6bdbb9cc74d385048699a797c9a11e2e83a82cb22869289fb03e5473f3",
+    "postcss.config.cjs": "1874295adb189d24a1e8fe6ea629afc38e0463e4ec4dbb3436a3b8792ca87157",
+    "src/api.ts": "f3db89e3eb038bd7081736cfd9a72ada6d4d7a97d2bfbb7c003b5407854d0dc8",
+    "src/App.tsx": "153d7d8ba7a2649f3ef95dda2552225269bdceb11f5cfcedd8f6e7b005d346cb",
+    "src/components/PropertyCard.tsx": "f268601a8a7f378bb1c493d63c041485b63dd672ed484e3e764a719772c568ce",
+    "src/components/PropertyDetails.tsx": "9113c2eb038141aef7f9dedb95a18ee84e839098fde7bd8f4b8e57d0ac9603b9",
+    "src/components/SearchFilters.tsx": "960a2d84c7affd6b431348deef3bced4afdebb7c5f8012d3c9d28e72c4d3eecc",
+    "src/components/SponsorBanner.tsx": "a9466eda3446b34b1b32da188d13907ee9d35e2d3af901636a70e091d7825918",
+    "src/main.tsx": "775a932d76a0d923982e2af5ab186c11ae8bedc8ebb00396292ff897f7b84f2b",
+    "src/styles.css": "d920a7c22790e7946597cf8acda21e87b9a92a7d5ed3413a256a82833462ab00",
+    "src/test/AccessibilityReview.test.tsx": "5925642090238bd81dfcf8ebf4e2a57a4e746bd02a030f24e9a76f0b03fadaa9",
+    "src/test/App.test.tsx": "4f39fed2e65ce37944923cbb4d700aa8f75595827122d4a2d45e257332449712",
+    "src/test/ChaosRecovery.test.tsx": "c20a88e6f310054d19a7d1c180f873f05f0724dc401c9ca38f7921272c93ed15",
+    "src/test/setup.ts": "35119cb0079ba1a312b84de2c5c331d193fc89cb5a791aff6093c92556c46fc0",
+    "tailwind.config.cjs": "c455f545914d6e9dbbf8dcb5759a324397c3d5553947a4646bb29de7540ae764",
+    "tsconfig.json": "1795f845a7624a3e934b851dda2a8a73975d67386fc2b0c03ddbd86ba2b5551b",
+    "vite.config.ts": "916498f933b767fcad07691212cf3fb9cbc98518e6c87edbe439b9d4deace7ee"
+  },
+  "verifiedAt": "2026-12-14T19:55:08.0858920Z",
+  "limitations": [
+    "No Docker execution.",
+    "No hardened runtime browser or screen-reader test.",
+    "Broken-image DOM recovery tested; actual fallback pixel dimensions not measured."
+  ],
+  "typecheckExit": 0,
+  "testFiles": 3,
+  "checks": [
+    "TypeScript noEmit",
+    "Vitest mocked HTTP and DOM tests",
+    "Vite production build"
+  ],
+  "followupRecordedAt": "2026-12-14T20:07:59.475713+00:00",
+  "latestBuildReceipt": "build.json",
+  "browserEvidence": "../../evidence/browser-verification.json",
+  "sharedClientBrowserVerified": true,
+  "hardenedRuntimeBrowserVerified": false,
+  "reviewFixesVerifiedAt": "2026-12-14T20:20:23.216150+00:00",
+  "reviewFixesBrowserStatus": "Passed in the Technical preview; see evidence/model-fixes-browser.json. No screen-reader execution.",
+  "latestTypecheckReceipt": "typecheck.json",
+  "latestTestsReceipt": "tests.json",
+  "reviewFixesBrowserReceipt": "../../evidence/model-fixes-browser.json",
+  "chaosAltVerifiedAt": "2026-12-14T20:28:24.814652+00:00",
+  "chaosAltScope": "17 client tests, TypeScript, lint and build passed. SVG preserves original alt and adds unavailable description. Actual hardened browser/reader checks pending.",
+  "latestLintReceipt": "../../evidence/chaos-alt-lint.json"
+}
