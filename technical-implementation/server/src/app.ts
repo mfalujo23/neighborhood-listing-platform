@@ -99,7 +99,11 @@ export function createApp(db: Database, frontendOrigin = 'http://localhost:3000'
   });
   app.get('/api/properties', async (req, res) => {
     const filters = parseFilters(req.query);
-    if (!filters) { res.status(400).json({ error: 'Invalid property filters.' }); return; }
+    if (!filters) {
+      const invalidPrice = req.query.minPrice !== undefined && !parseFilters({ minPrice: req.query.minPrice });
+      res.status(400).json({ error: invalidPrice ? 'Invalid minPrice parameter.' : 'Invalid property filters.' });
+      return;
+    }
     const values: unknown[] = [];
     const clauses: string[] = [];
     if (filters.minPrice !== null) { values.push(filters.minPrice); clauses.push(`price >= $${values.length}`); }

@@ -61,12 +61,14 @@ test('valid no-match filters return an empty collection', async () => {
   assert.deepEqual(await response.json(), []);
 });
 test('malformed, duplicate, unknown and injection-like filters fail before any database read', async () => {
-  for (const query of ['minPrice=-1', 'minPrice=NaN', 'minPrice=1.5', 'minPrice=1&minPrice=2', 'propertyType=castle', 'propertyType=condo%27%20OR%201%3D1', 'extra=1', 'minPrice=100000001']) {
+  for (const query of ['minPrice=-500', 'minPrice=NaN', 'minPrice=1.5', 'minPrice=1&minPrice=2', 'propertyType=castle', 'propertyType=condo%27%20OR%201%3D1', 'extra=1', 'minPrice=100000001', 'minPrice=0&propertyType=castle']) {
     const before = calls;
     const response = await fetch(`${base}/api/properties?${query}`);
     assert.equal(response.status, 400, query);
     assert.equal(calls, before, query);
-    assert.deepEqual(await response.json(), { error: 'Invalid property filters.' });
+    const error = query.startsWith('minPrice=') && query !== 'minPrice=0&propertyType=castle'
+      ? 'Invalid minPrice parameter.' : 'Invalid property filters.';
+    assert.deepEqual(await response.json(), { error });
   }
 });
 test('zero minimum and no property type are valid filter values', () => {

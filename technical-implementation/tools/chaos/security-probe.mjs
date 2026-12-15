@@ -21,7 +21,7 @@ if (mode === 'basic') {
   for (const query of ['minPrice=-500', 'minPrice=1.5', 'minPrice=100000001', 'propertyType=castle', 'minPrice=1&minPrice=2']) {
     const response = await request(`/api/properties?${query}`);
     assert.equal(response.status, 400);
-    assert.deepEqual(await response.json(), { error: 'Invalid property filters.' });
+    assert.deepEqual(await response.json(), { error: query.startsWith('minPrice=') ? 'Invalid minPrice parameter.' : 'Invalid property filters.' });
   }
   for (const key of ['', 'incorrect']) {
     assert.equal((await request('/api/admin/trigger-sync', { method: 'POST', headers: { 'x-admin-api-key': key } })).status, 401);

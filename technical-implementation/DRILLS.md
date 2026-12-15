@@ -13,13 +13,19 @@ docker compose -f docker-compose.prod.yml exec -T api whoami
 docker compose -f docker-compose.prod.yml exec -T client whoami
 docker compose -f docker-compose.prod.yml ps
 curl -i http://localhost:5000/health
-curl -i -H "Origin: https://evil-hacker-site.com" http://localhost:5000/api/properties
-curl -i "http://localhost:5000/api/properties?minPrice=-1000"
+curl -I -H "Origin: https://evil-hacker-site.com" http://localhost:5000/api/properties
+curl -i "http://localhost:5000/api/properties?minPrice=-500"
 ```
 
 Expect `node` and `nginx`, no published database/Redis ports, `nosniff` and `SAMEORIGIN`, no `X-Powered-By`, hostile-origin 403 without allow-origin, and invalid-filter 400. On Windows use `curl.exe`.
 
-Make 105 local properties requests and record final 429 and Retry-After. Restart the API before repeating this fixed-window check. The automated HTTP test covers the exact 100/105 boundary; container evidence is separate.
+Restart the API to clear the fixed-window count, then run:
+
+```sh
+for i in {1..105}; do curl -s -o /dev/null -w "%{http_code}\n" http://localhost:5000/api/properties; done | tail -n 5
+```
+
+The final five status codes should be 429. The invalid-price response should be `{"error":"Invalid minPrice parameter."}`. The CI runner executes actual curl processes, checks the first 100 successes and final five rejections, and makes one additional HEAD request to verify Retry-After. It saves commands and actual output in `ci-results/curl-terminal.txt`, plus `curl-security.json` and `curl-rate-limit.json`. These files are generated during the run; a passing source test alone does not establish a production-container result.
 
 Before publishing, run `git ls-files .env` and `git log -S "postgres_secure_pass" -p`. Empty output covers those particular checks only. Review other secret patterns separately. Coordinate rotation and history cleanup before any shared-history rewrite.
 

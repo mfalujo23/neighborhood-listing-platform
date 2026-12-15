@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
-import { mkdir, readFile, writeFile, unlink } from 'node:fs/promises';
+import { appendFile, mkdir, readFile, writeFile, unlink } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { verifyRetry } from './chaos/verify-retry.mjs';
+import { runCurlSecurity } from './chaos/curl-security.mjs';
 
 const project = process.env.COMPOSE_PROJECT_NAME;
 if (process.env.GITHUB_ACTIONS !== 'true' || process.env.RUNNER_OS !== 'Linux' || !/^cis3610-hardening-\d+-\d+$/.test(project ?? '')) {
@@ -49,6 +50,11 @@ async function record(name, task) {
 }
 async function save(name, value) {
   await writeFile(resolve(reports, name), JSON.stringify(value, null, 2) + '\n');
+}
+async function terminal(text) {
+  const safe = redact(text);
+  console.log(safe);
+  await appendFile(resolve(reports, 'curl-terminal.txt'), safe + '\n');
 }
 async function privateEnvironment(endpoint, initial = false) {
   assert.ok(['properties', 'fail'].includes(endpoint));
@@ -137,6 +143,7 @@ try {
   console.log(`::add-mask::${adminKey}`);
   await privateEnvironment('properties', true);
   envCreated = true;
+  await terminal(`Michael Falujo\nSecurity & Production Hardening Audit\nSource: ${process.env.SOURCE_HEAD_SHA}\nTested commit: ${process.env.GITHUB_SHA}\nIsolated production containers on this GitHub runner.\n`);
   await writeFile(resolve(reports, 'docker-version.txt'), command(['version']).output);
   await writeFile(resolve(reports, 'compose-version.txt'), command(['compose', 'version']).output);
   dc(['config', '--quiet']);
@@ -162,6 +169,7 @@ try {
     const api = dc(['exec', '-T', 'api', 'whoami']).output.trim();
     const client = dc(['exec', '-T', 'client', 'whoami']).output.trim();
     assert.equal(api, 'node'); assert.equal(client, 'nginx');
+    await terminal(`$ docker ${compose.join(' ')} exec -T api whoami\n${api}\n$ docker ${compose.join(' ')} exec -T client whoami\n${client}`);
     for (const service of ['db', 'redis']) {
       const id = dc(['ps', '-q', service]).output.trim();
       assert.match(id, /^[a-f0-9]{12,64}$/);
@@ -175,7 +183,17 @@ try {
   });
   await record('Headers, exact-origin CORS, input limits and admin guard', async () => probe('basic'));
   await restartApi();
-  await record('Public rate limit: 100 requests, then five rejections', async () => probe('public-rate'));
+  await record('Literal curl headers, CORS and invalid price evidence', async () => {
+    const result = await runCurlSecurity('basic', { emit: terminal });
+    await save('curl-security.json', result);
+    return result;
+  });
+  await restartApi();
+  await record('Public rate limit with curl: 100 requests, then five rejections', async () => {
+    const result = await runCurlSecurity('public-rate', { emit: terminal });
+    await save('curl-rate-limit.json', result);
+    return result;
+  });
   await restartApi();
   await record('Admin rate limit: five requests, then one rejection', async () => probe('admin-rate'));
   await restartApi();
